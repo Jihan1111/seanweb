@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b12">
+    <meta name="description" content="An interactive fluid art playground. Drag to stir luminous color through the flow.">
+    <title>Drift — Fluid playground</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <canvas id="fluid-canvas" aria-label="Interactive fluid art canvas"></canvas>
+
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Drift fluid playground home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>drift<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> FLUID PLAYGROUND</div>
+        <a class="about-link" href="#how-to">HOW TO PLAY <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span>01</span> &nbsp; A LITTLE ROOM TO WANDER</p>
+        <h1 id="page-title">Make a little <em>motion.</em></h1>
+        <p class="intro-copy">A living canvas for curious hands.<br>Drag anywhere and see where the color takes you.</p>
+      </section>
+
+      <section class="controls" aria-label="Simulation controls">
+        <label class="control-group palette-control">
+          <span class="control-label">COLOR MOOD</span>
+          <select id="palette-select" aria-label="Color mood">
+            <option value="orchid">Orchid haze</option>
+            <option value="tide">Tidal glass</option>
+            <option value="citrus">Citrus bloom</option>
+          </select>
+        </label>
+        <div class="control-divider" aria-hidden="true"></div>
+        <label class="control-group brush-control" for="brush-size">
+          <span class="control-label">BRUSH <output id="brush-value">28</output></span>
+          <input id="brush-size" type="range" min="10" max="64" value="28" aria-label="Brush size">
+        </label>
+        <label class="control-group flow-control" for="flow-strength">
+          <span class="control-label">FLOW <output id="flow-value">100%</output></span>
+          <input id="flow-strength" type="range" min="35" max="170" value="100" aria-label="Flow strength">
+        </label>
+        <div class="control-actions">
+          <button id="pause-button" class="icon-button" type="button" aria-label="Pause simulation" aria-pressed="false" title="Pause simulation">
+            <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9"/></svg>
+            <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3.5 7 4.5-7 4.5z"/></svg>
+          </button>
+          <button id="save-button" class="icon-button" type="button" aria-label="Save image" title="Save image">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7m-2.5-2.5L8 9.5l2.5-2.5M3 10.5v2h10v-2"/></svg>
+          </button>
+          <button id="clear-button" class="clear-button" type="button"><span aria-hidden="true">↺</span> Clear</button>
+        </div>
+      </section>
+
+      <div class="canvas-caption" aria-hidden="true">
+        <span><span class="caption-dot"></span> LIVE CANVAS</span>
+        <span id="canvas-size">—</span>
+      </div>
+
+      <footer id="how-to" class="footer">
+        <p><span class="footer-number">01</span> Click &amp; drag to stir the fluid</p>
+        <p><span class="footer-number">02</span> Let go and watch it drift</p>
+        <p class="footer-hint">Best enjoyed with a little curiosity <span aria-hidden="true">✳</span></p>
+      </footer>
+    </main>
+    <script src="simulation.js" defer></script>
+  </body>
+</html>

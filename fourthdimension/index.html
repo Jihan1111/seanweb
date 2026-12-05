@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090b10">
+    <meta name="description" content="An interactive, mathematically grounded window into four-dimensional geometry. Rotate a tesseract through six planes and explore its projection.">
+    <title>W-axis — a window into four dimensions</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="W-axis home">
+        <span class="brand-mark" aria-hidden="true">w</span>
+        <span>W—AXIS <span class="brand-divider">/</span> DIMENSION LAB</span>
+      </a>
+      <a class="top-link" href="#about">A note on the impossible <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> A SMALL WINDOW INTO A BIGGER SPACE</p>
+          <h1 id="page-title">What if you could<br>turn <em>another way?</em></h1>
+          <p class="intro-text">We can’t step into four dimensions. But we can build the geometry, rotate it through a fourth axis, and watch its shadow move through our world.</p>
+        </div>
+        <div class="dimension-stamp" aria-label="Four dimensions: x, y, z, and w">
+          <span class="stamp-index">SPATIAL COORDINATES</span>
+          <span class="stamp-coordinates">x <i>·</i> y <i>·</i> z <b>·</b> w</span>
+          <span class="stamp-caption">three familiar, one extra</span>
+        </div>
+      </section>
+
+      <section class="lab" aria-label="Interactive tesseract laboratory">
+        <div class="lab-heading">
+          <div class="lab-title-group">
+            <p class="eyebrow">01 <span class="eyebrow-slash">/</span> THE HYPERCUBE</p>
+            <h2>One shape. <em>Six ways to turn.</em></h2>
+          </div>
+          <div class="shape-facts" aria-label="Tesseract properties">
+            <span><b>16</b> vertices</span>
+            <span><b>32</b> edges</span>
+            <span><b>8</b> cubes</span>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="view-panel">
+            <div class="view-topline">
+              <span><span class="tiny-cross" aria-hidden="true">+</span> PERSPECTIVE PROJECTION</span>
+              <span id="view-readout">ROTATING · 16 NODES</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="hypercube" role="img" aria-label="A rotating, perspective projection of a four-dimensional hypercube. Drag to rotate it through the XW and YW planes.">
+                A four-dimensional hypercube shown as a two-dimensional projection.
+              </canvas>
+              <div class="canvas-hint" aria-hidden="true"><span>↔</span> DRAG TO TURN THROUGH W</div>
+            </div>
+            <div class="view-footline">
+              <span><i class="legend-dot legend-w"></i> W-AXIS DEPTH</span>
+              <span>PROJECTED FROM ℝ⁴ TO ℝ³ TO ℝ²</span>
+            </div>
+          </div>
+
+          <aside class="control-panel" aria-label="Tesseract rotation controls">
+            <div class="control-heading">
+              <div>
+                <p class="eyebrow">THE SIX ROTATION PLANES</p>
+                <p class="control-description">In 4D, a turn happens between any two axes.</p>
+              </div>
+              <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="true">
+                <span class="toggle-indicator" aria-hidden="true"></span>
+                <span id="motion-label">PAUSE</span>
+              </button>
+            </div>
+
+            <div class="sliders">
+              <label class="angle-control" for="angle-xy">
+                <span class="angle-name"><i class="axis axis-x"></i> XY <small>familiar plane</small></span>
+                <output id="value-xy" for="angle-xy">−12°</output>
+                <input id="angle-xy" type="range" min="-180" max="180" value="-12">
+              </label>
+              <label class="angle-control" for="angle-xz">
+                <span class="angle-name"><i class="axis axis-x"></i> XZ <small>familiar plane</small></span>
+                <output id="value-xz" for="angle-xz">18°</output>
+                <input id="angle-xz" type="range" min="-180" max="180" value="18">
+              </label>
+              <label class="angle-control" for="angle-yz">
+                <span class="angle-name"><i class="axis axis-y"></i> YZ <small>familiar plane</small></span>
+                <output id="value-yz" for="angle-yz">−8°</output>
+                <input id="angle-yz" type="range" min="-180" max="180" value="-8">
+              </label>
+              <label class="angle-control angle-fourth" for="angle-xw">
+                <span class="angle-name"><i class="axis axis-w"></i> XW <small>through the extra axis</small></span>
+                <output id="value-xw" for="angle-xw">24°</output>
+                <input id="angle-xw" type="range" min="-180" max="180" value="24">
+              </label>
+              <label class="angle-control angle-fourth" for="angle-yw">
+                <span class="angle-name"><i class="axis axis-w"></i> YW <small>through the extra axis</small></span>
+                <output id="value-yw" for="angle-yw">−14°</output>
+                <input id="angle-yw" type="range" min="-180" max="180" value="-14">
+              </label>
+              <label class="angle-control angle-fourth" for="angle-zw">
+                <span class="angle-name"><i class="axis axis-w"></i> ZW <small>through the extra axis</small></span>
+                <output id="value-zw" for="angle-zw">10°</output>
+                <input id="angle-zw" type="range" min="-180" max="180" value="10">
+              </label>
+            </div>
+
+            <div class="control-actions">
+              <p>Moves in <b>W</b> change the shape’s projection—not its 4D geometry.</p>
+              <button id="reset-button" class="reset-button" type="button"><span aria-hidden="true">↺</span> RESET VIEW</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="math-note" id="about" aria-labelledby="math-title">
+        <div class="math-heading">
+          <p class="eyebrow">02 <span class="eyebrow-slash">/</span> THE TRICK IS HONEST</p>
+          <h2 id="math-title">A shadow, <em>not a shortcut.</em></h2>
+        </div>
+        <div class="math-content">
+          <p>A tesseract is the four-dimensional analogue of a cube: its 16 corners are every combination of <span class="math-inline">x, y, z, w ∈ {−1, +1}</span>. Each control rotates points in one coordinate plane, using the same sine-and-cosine rotation as an ordinary 2D turn.</p>
+          <div class="equation" aria-label="A rotation in the XW plane transforms x and w">
+            <span class="equation-label">FOR EXAMPLE · ROTATION IN XW</span>
+            <span class="equation-main"><i>x′</i> = x cos θ − w sin θ <span class="equation-divider">/</span> <i>w′</i> = x sin θ + w cos θ</span>
+          </div>
+          <p>To draw it here, we perspective-project the rotated 4D points into 3D, then project those into 2D. That result is a real, computable view of 4D geometry—but, like any shadow, it can’t contain the whole thing.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">w</span><span>W—AXIS</span></a>
+      <p>Made of coordinates, rotations, and a little wonder.</p>
+      <a class="back-top" href="#top">BACK TO THE TOP ↑</a>
+    </footer>
+  </body>
+</html>
