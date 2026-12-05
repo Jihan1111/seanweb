@@ -591,8 +591,8 @@
               <h2 class="text-base font-bold">Neural Core Visualizer</h2>
               <p class="text-[11px] opacity-70">Real-time multi-provider inference engine</p>
             </div>
-            <span id="ai-connection-pill" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              Live API Ready
+            <span id="ai-connection-pill" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-slate-500/20 text-slate-300 border border-slate-500/30">
+              Ready to connect
             </span>
           </div>
 
@@ -789,7 +789,7 @@
           <div class="pt-3 border-t border-white/10 space-y-3">
             <div>
               <label class="block text-xs font-semibold opacity-75 mb-1">Groq API Key</label>
-              <input type="password" id="settings-groq-key" onchange="saveApiSettings()" class="liquid-input w-full px-3.5 py-2.5 rounded-2xl text-xs font-mono" />
+              <input type="password" id="settings-groq-key" placeholder="Enter Groq API key" onchange="saveApiSettings()" class="liquid-input w-full px-3.5 py-2.5 rounded-2xl text-xs font-mono" />
             </div>
             <div>
               <label class="block text-xs font-semibold opacity-75 mb-1">Google Gemini API Key</label>
@@ -963,7 +963,7 @@
       settings: {
         provider: 'groq',
         model: 'openai/gpt-oss-120b',
-        groqKey: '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',
+        groqKey: '',
         geminiKey: '',
         ollamaUrl: 'http://localhost:11434/api/chat',
         glassAlpha: 56,
@@ -1363,6 +1363,7 @@
       appState.settings.model = PROVIDER_MODELS[newProvider][0];
       saveSettings();
       syncAllModelSelectors();
+      setAiConnectionStatus('Ready to connect');
       showToast(`Switched AI provider to ${newProvider.toUpperCase()}`, 'info');
     }
 
@@ -1439,7 +1440,9 @@
             <div class="max-w-[85%] rounded-2xl px-4 py-3 text-xs sm:text-sm leading-relaxed ${
               isUser
                 ? 'bg-emerald-500 text-slate-950 font-medium shadow-md shadow-emerald-500/15'
-                : 'liquid-glass-card border border-white/15'
+                : msg.isError
+                  ? 'liquid-glass-card border border-rose-400/40 text-rose-200'
+                  : 'liquid-glass-card border border-white/15'
             }">
               ${!isUser ? `<div class="text-[10px] font-mono text-amber-400 mb-1">${msg.meta || 'AI'}</div>` : ''}
               <div class="whitespace-pre-wrap break-words">${escapeHtml(msg.content)}</div>
@@ -1460,6 +1463,7 @@
       appState.aiHistory.push({ role: 'user', content: prompt });
       appState.aiThinking = true;
       document.getElementById('sphere-state-label').textContent = 'SYNAPSE: COMPUTING...';
+      setAiConnectionStatus('Connecting...');
       renderAiChatHistory();
 
       const includeTelemetry = document.getElementById('share-game-telemetry-chk').checked;
@@ -1476,6 +1480,10 @@
       const model = appState.settings.model;
       let replyText = '';
       let statusLabel = `${provider.toUpperCase()} • ${model}`;
+      let requestFailed = false;
+      const recentMessages = appState.aiHistory
+        .filter(message => !message.isError)
+        .slice(-8);
 
       try {
         if (provider === 'groq') {
@@ -1491,15 +1499,14 @@
               model,
               messages: [
                 { role: 'system', content: systemPrompt },
-                ...appState.aiHistory.slice(-8).map(m => ({ role: m.role, content: m.content }))
+                ...recentMessages.map(m => ({ role: m.role, content: m.content }))
               ],
               temperature: 0.7,
               max_tokens: 1024
             })
           });
-          if (!res.ok) throw new Error(`Groq HTTP ${res.status}`);
-          const data = await res.json();
-          replyText = data.choices?.[0]?.message?.content || 'Empty response from Groq.';
+          const data = await readProviderResponse(res, 'Groq');
+          replyText = requireProviderText(data.choices?.[0]?.message?.content, 'Groq');
         } else if (provider === 'gemini') {
           const key = appState.settings.geminiKey;
           if (!key) throw new Error('Missing Gemini API key');
@@ -1509,17 +1516,25 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: systemPrompt }] },
-              contents: appState.aiHistory.slice(-8).map(m => ({
+              contents: recentMessages.map(m => ({
                 role: m.role === 'user' ? 'user' : 'model',
                 parts: [{ text: m.content }]
               }))
             })
           });
-          if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
-          const data = await res.json();
-          replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Empty response from Gemini.';
+          const data = await readProviderResponse(res, 'Gemini');
+          const candidate = data.candidates?.[0];
+          const candidateText = candidate?.content?.parts?.map(part => part.text || '').join('');
+          const blockReason = data.promptFeedback?.blockReason || candidate?.finishReason;
+          replyText = requireProviderText(
+            candidateText,
+            'Gemini',
+            blockReason ? `No text was returned (${blockReason}).` : undefined
+          );
         } else if (provider === 'ollama') {
-          const res = await fetch(appState.settings.ollamaUrl, {
+          const endpoint = appState.settings.ollamaUrl.trim();
+          if (!endpoint) throw new Error('Missing Ollama endpoint URL');
+          const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -1527,34 +1542,74 @@
               stream: false,
               messages: [
                 { role: 'system', content: systemPrompt },
-                ...appState.aiHistory.slice(-8).map(m => ({ role: m.role, content: m.content }))
+                ...recentMessages.map(m => ({ role: m.role, content: m.content }))
               ]
             })
           });
-          if (!res.ok) throw new Error(`Ollama HTTP ${res.status}`);
-          const data = await res.json();
-          replyText = data.message?.content || 'Empty response from Ollama.';
+          const data = await readProviderResponse(res, 'Ollama');
+          replyText = requireProviderText(data.message?.content, 'Ollama');
+        } else {
+          throw new Error(`Unsupported AI provider: ${provider}`);
         }
       } catch (err) {
-        statusLabel = `OFFLINE FALLBACK (${err.message})`;
-        replyText = generateLocalFallbackReply(prompt, appState.aiChatMode);
+        const detail = err instanceof Error ? err.message : String(err);
+        const networkHint = /failed to fetch|networkerror|load failed/i.test(detail)
+          ? ' Network/CORS request failed.'
+          : '';
+        const setupHint = provider === 'ollama'
+          ? ' Confirm Ollama is running, the endpoint is correct, and its browser CORS settings allow this app.'
+          : ' Check the API key, model availability, quota, and network connection.';
+        statusLabel = `REQUEST FAILED • ${provider.toUpperCase()} • ${model}`;
+        replyText = `${provider.toUpperCase()} request failed: ${detail}.${networkHint}${setupHint}`;
+        appState.aiHistory.push({ role: 'assistant', content: replyText, meta: statusLabel, isError: true });
+        requestFailed = true;
       }
 
       appState.aiThinking = false;
       document.getElementById('sphere-state-label').textContent = 'SYNAPSE: IDLE';
-      appState.aiHistory.push({ role: 'assistant', content: replyText, meta: statusLabel });
+      setAiConnectionStatus(requestFailed ? 'Request failed' : 'Connected');
+      if (!requestFailed) {
+        appState.aiHistory.push({ role: 'assistant', content: replyText, meta: statusLabel });
+      }
       renderAiChatHistory();
     }
 
-    function generateLocalFallbackReply(prompt, mode) {
-      const p = appState.sparring.patterns;
-      if (prompt.toLowerCase().includes('pattern') || prompt.toLowerCase().includes('playstyle')) {
-        return `Based on your local UTS Sparring Telemetry (${p.matchesPlayed} matches recorded):\n• Favored Board Sector: ${getFavoredSector()}\n• Aggression Index: ${p.aggressionScore}%\n\nTactical Advice:\n1. Vary your opening quadrants so adaptive minimax weights cannot pre-block your preferred diagonals.\n2. Establish dual-threat forks before committing stones to the perimeter.\n3. Use the board size slider in Gomoku/Go to practice tight tactical fighting on 9×9 before scaling to 19×19.`;
+    function setAiConnectionStatus(status) {
+      const pill = document.getElementById('ai-connection-pill');
+      if (!pill) return;
+      const colors = {
+        'Ready to connect': 'bg-slate-500/20 text-slate-300 border-slate-500/30',
+        'Connecting...': 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+        Connected: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+        'Request failed': 'bg-rose-500/20 text-rose-300 border-rose-500/30'
+      };
+      pill.textContent = status;
+      pill.className = `text-[11px] font-mono px-2.5 py-1 rounded-full border ${colors[status] || colors['Ready to connect']}`;
+    }
+
+    async function readProviderResponse(res, provider) {
+      const body = await res.text();
+      let data;
+      try {
+        data = body ? JSON.parse(body) : {};
+      } catch {
+        if (!res.ok) {
+          throw new Error(`${provider} HTTP ${res.status}: ${body.slice(0, 400) || res.statusText}`);
+        }
+        throw new Error(`${provider} returned invalid JSON.`);
       }
-      if (mode === 'learning') {
-        return `[Learning Mode Offline Synthesis]\nLet's break down "${prompt}" step-by-step:\n1. Core Principle: Identify the fundamental variables and constraints first.\n2. Structured Approach: Decompose the problem into smaller sub-cases and verify boundary conditions.\n\nCheck-in Question: How would you apply this first principle to a concrete example?`;
+
+      if (!res.ok) {
+        const apiError = typeof data?.error === 'string' ? data.error : data?.error?.message;
+        const detail = apiError || data?.message || body.slice(0, 400) || res.statusText;
+        throw new Error(`${provider} HTTP ${res.status}: ${detail}`);
       }
-      return `[Local Neural Fallback]\nUnable to reach the external API endpoint (check API key in Settings or network CORS). Your prompt "${prompt}" was processed locally. Switch providers in the top bar or configure your Groq/Gemini/Ollama credentials in Settings for live cloud/local inference.`;
+      return data;
+    }
+
+    function requireProviderText(text, provider, emptyMessage = `${provider} returned no text.`) {
+      if (typeof text !== 'string' || !text.trim()) throw new Error(emptyMessage);
+      return text;
     }
 
     function escapeHtml(str) {
