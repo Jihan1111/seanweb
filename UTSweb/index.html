@@ -128,6 +128,20 @@
         inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
     }
 
+    html.dark .liquid-glass {
+      background:
+        radial-gradient(140% 150% at 0% 0%, rgba(255, 255, 255, 0.12), transparent 48%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.018) 56%, rgba(16, 185, 129, 0.045)),
+        rgba(17, 29, 34, calc(var(--glass-alpha) * 0.68));
+      border-color: rgba(226, 255, 246, 0.2);
+      box-shadow:
+        0 18px 52px -18px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 1px 0 0 rgba(255, 255, 255, 0.08),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.055),
+        inset 0 0 36px rgba(45, 212, 191, 0.055);
+    }
+
     .liquid-glass-card {
       background: rgba(18, 30, 27, calc(var(--glass-alpha) * 0.92));
       backdrop-filter: blur(22px) saturate(180%);
@@ -147,9 +161,30 @@
         inset 0 1px 0 rgba(255, 255, 255, 1);
     }
 
+    html.dark .liquid-glass-card {
+      background:
+        radial-gradient(125% 135% at 0% 0%, rgba(255, 255, 255, 0.105), transparent 52%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.012) 62%, rgba(16, 185, 129, 0.04)),
+        rgba(18, 31, 37, calc(var(--glass-alpha) * 0.62));
+      backdrop-filter: blur(24px) saturate(205%);
+      -webkit-backdrop-filter: blur(24px) saturate(205%);
+      border-color: rgba(226, 255, 246, 0.17);
+      box-shadow:
+        0 12px 34px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 0 24px rgba(45, 212, 191, 0.035);
+    }
+
     .liquid-glass-card:hover {
       transform: translateY(-3px);
       border-color: rgba(16, 185, 129, 0.45);
+    }
+    html.dark .liquid-glass-card:hover {
+      border-color: rgba(110, 231, 183, 0.52);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.48),
+        0 0 28px rgba(16, 185, 129, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     .liquid-pill {
@@ -157,6 +192,18 @@
       backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    html.dark .liquid-pill {
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025) 62%),
+        rgba(16, 28, 33, 0.36);
+      backdrop-filter: blur(18px) saturate(190%);
+      -webkit-backdrop-filter: blur(18px) saturate(190%);
+      border-color: rgba(226, 255, 246, 0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.045),
+        0 5px 16px rgba(0, 0, 0, 0.12);
     }
     html.light .liquid-pill {
       background: rgba(255, 255, 255, 0.65);
@@ -171,15 +218,106 @@
       backdrop-filter: blur(12px);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
+    html.dark .liquid-input {
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.055), transparent 70%),
+        rgba(5, 14, 19, 0.48);
+      border-color: rgba(226, 255, 246, 0.17);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075);
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+    }
     .liquid-input:focus {
       outline: none;
       border-color: #10b981;
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
     }
+    html.dark .liquid-input:focus {
+      border-color: rgba(110, 231, 183, 0.8);
+      box-shadow:
+        0 0 0 3px rgba(16, 185, 129, 0.2),
+        0 0 24px rgba(16, 185, 129, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
     html.light .liquid-input {
       background: rgba(255, 255, 255, 0.85);
       border: 1px solid rgba(15, 23, 42, 0.14);
       color: #0f172a;
+    }
+    html.dark #auth-overlay {
+      background-color: rgba(2, 8, 7, 0.38);
+    }
+
+    .ai-visual-tab {
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.035);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .ai-visual-tab[aria-pressed="true"] {
+      color: #a7f3d0;
+      border-color: rgba(52, 211, 153, 0.46);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(56, 189, 248, 0.08));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 18px rgba(16, 185, 129, 0.08);
+    }
+    html.light .ai-visual-tab {
+      border-color: rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.5);
+    }
+    html.light .ai-visual-tab[aria-pressed="true"] {
+      color: #047857;
+      border-color: rgba(5, 150, 105, 0.42);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.08));
+    }
+    .ai-stage-node {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.035);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+    .ai-stage-node[data-stage-state="active"] {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(16, 185, 129, 0.13);
+      transform: translateY(-1px);
+    }
+    .ai-stage-node[data-stage-state="done"] {
+      border-color: rgba(56, 189, 248, 0.34);
+      background: rgba(56, 189, 248, 0.075);
+    }
+    html.light .agent-passive-badge {
+      color: #0369a1;
+      background: rgba(14, 165, 233, 0.09);
+      border-color: rgba(14, 165, 233, 0.24);
+    }
+    html.light .agent-check-indicator[data-status="passed"] { color: #047857; }
+    html.light .agent-check-indicator[data-status="failed"] { color: #be123c; }
+    html.light .voice-input-accent { color: #047857; }
+    html.light .voice-output-accent { color: #7e22ce; }
+    html.light .voice-input-button { color: #047857; }
+    html.light .voice-output-button { color: #7e22ce; }
+    .voice-output-wave {
+      display: flex;
+      height: 72px;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      overflow: hidden;
+    }
+    .voice-output-wave span {
+      width: 4px;
+      height: 44px;
+      border-radius: 999px;
+      transform: scaleY(0.12);
+      background: linear-gradient(180deg, #fda4af, #c084fc 55%, #60a5fa);
+      box-shadow: 0 0 10px rgba(192, 132, 252, 0.32);
+    }
+    .voice-output-wave.is-speaking span {
+      animation: voiceOutputWave 720ms ease-in-out infinite alternate;
+      animation-delay: calc(var(--wave-index) * -31ms);
+    }
+    @keyframes voiceOutputWave {
+      0% { transform: scaleY(0.12); opacity: 0.55; }
+      55% { transform: scaleY(0.9); opacity: 1; }
+      100% { transform: scaleY(0.28); opacity: 0.72; }
     }
 
     /* Blinking AI Search Node Animation */
@@ -328,6 +466,9 @@
         </button>
         <button onclick="switchTab('ai')" data-tab="ai" class="nav-tab-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 liquid-pill hover:border-emerald-400/40">
           <span>✨</span><span>Neural AI</span>
+        </button>
+        <button onclick="switchTab('agentic')" data-tab="agentic" class="nav-tab-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 liquid-pill hover:border-sky-400/40">
+          <span>🧭</span><span>Agentic AI</span>
         </button>
         <button onclick="switchTab('lounge')" data-tab="lounge" class="nav-tab-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 liquid-pill hover:border-emerald-400/40">
           <span>💬</span><span>Lounge</span>
@@ -596,12 +737,103 @@
             </span>
           </div>
 
-          <!-- 3D Golden Neural Sphere Canvas -->
-          <div class="relative rounded-3xl overflow-hidden bg-gradient-to-b from-slate-950/90 via-amber-950/20 to-slate-950/90 border border-amber-500/25 shadow-inner flex items-center justify-center my-2" style="height: 270px;">
-            <canvas id="neural-sphere-canvas" class="w-full h-full block"></canvas>
-            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-amber-300/90 pointer-events-none">
-              <span id="sphere-model-label">openai/gpt-oss-120b</span>
-              <span id="sphere-state-label">SYNAPSE: IDLE</span>
+          <nav class="flex items-center gap-1.5 overflow-x-auto py-1 my-2" aria-label="AI visualizations">
+            <button type="button" class="ai-visual-tab rounded-xl px-2.5 py-2 text-[10px] font-semibold" data-ai-view="sphere" aria-pressed="true" onclick="setAiVisualization('sphere')">Sphere</button>
+            <button type="button" class="ai-visual-tab rounded-xl px-2.5 py-2 text-[10px] font-semibold" data-ai-view="algorithms" aria-pressed="false" onclick="setAiVisualization('algorithms')">Algorithms</button>
+            <button type="button" class="ai-visual-tab rounded-xl px-2.5 py-2 text-[10px] font-semibold" data-ai-view="processes" aria-pressed="false" onclick="setAiVisualization('processes')">Black Box</button>
+            <button type="button" class="ai-visual-tab rounded-xl px-2.5 py-2 text-[10px] font-semibold" data-ai-view="web" aria-pressed="false" onclick="setAiVisualization('web')">Web Ops</button>
+            <button type="button" class="ai-visual-tab rounded-xl px-2.5 py-2 text-[10px] font-semibold" data-ai-view="reasoning" aria-pressed="false" onclick="setAiVisualization('reasoning')">Reasoning</button>
+          </nav>
+
+          <div id="ai-visualization-stage" class="relative rounded-3xl overflow-hidden bg-gradient-to-b from-slate-950/90 via-emerald-950/20 to-slate-950/90 border border-emerald-300/20 shadow-inner my-2" style="height: 270px;">
+            <div id="ai-view-sphere" data-ai-visual-panel class="absolute inset-0">
+              <canvas id="neural-sphere-canvas" class="w-full h-full block cursor-grab touch-none" role="img" aria-label="Interactive 3D neural network sphere; drag to rotate" tabindex="0"></canvas>
+              <div class="absolute top-3 left-3 text-[9px] uppercase tracking-[0.18em] text-cyan-200/75 pointer-events-none">Interactive 3D • drag to orbit</div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-amber-300/90 pointer-events-none">
+                <span id="sphere-model-label">openai/gpt-oss-120b</span>
+                <span id="sphere-state-label">3D SYNAPSE: IDLE</span>
+              </div>
+            </div>
+
+            <div id="ai-view-algorithms" data-ai-visual-panel class="hidden absolute inset-0 p-4">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <div class="text-[10px] uppercase tracking-[0.2em] text-emerald-300/70">Inference pipeline</div>
+                  <div class="font-semibold text-sm">Request algorithm</div>
+                </div>
+                <span class="text-[10px] font-mono text-emerald-300">4 STAGES</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 h-[190px]">
+                <div class="ai-stage-node rounded-2xl p-3" data-ai-stage="prompt">
+                  <div class="text-[10px] font-mono text-emerald-300 mb-2">01 / INPUT</div>
+                  <div class="text-xs font-semibold">Prompt normalized</div>
+                  <div class="text-[10px] opacity-60 mt-1">Text only; no device events</div>
+                </div>
+                <div class="ai-stage-node rounded-2xl p-3" data-ai-stage="scope">
+                  <div class="text-[10px] font-mono text-sky-300 mb-2">02 / SCOPE</div>
+                  <div class="text-xs font-semibold">Read-only policy</div>
+                  <div class="text-[10px] opacity-60 mt-1">No automation tools attached</div>
+                </div>
+                <div class="ai-stage-node rounded-2xl p-3" data-ai-stage="provider">
+                  <div class="text-[10px] font-mono text-amber-300 mb-2">03 / INFERENCE</div>
+                  <div id="ai-algorithm-provider" class="text-xs font-semibold">Provider ready</div>
+                  <div class="text-[10px] opacity-60 mt-1">Single explicit request</div>
+                </div>
+                <div class="ai-stage-node rounded-2xl p-3" data-ai-stage="response">
+                  <div class="text-[10px] font-mono text-purple-300 mb-2">04 / OUTPUT</div>
+                  <div class="text-xs font-semibold">Response rendered</div>
+                  <div class="text-[10px] opacity-60 mt-1">No actions are executed</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="ai-view-processes" data-ai-visual-panel class="hidden absolute inset-0 p-5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] uppercase tracking-[0.2em] text-sky-300/70">Observable process monitor</div>
+                  <div class="font-semibold text-sm">Black box activity</div>
+                </div>
+                <span id="ai-process-state" class="text-[10px] font-mono px-2 py-1 rounded-full bg-white/10">IDLE</span>
+              </div>
+              <div class="mt-5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-3 items-center">
+                <span class="w-2 h-2 rounded-full bg-emerald-300 shadow-[0_0_14px_rgba(52,211,153,0.8)]"></span>
+                <span class="text-xs">Request state <span id="ai-process-detail" class="opacity-60">Waiting for a prompt.</span></span>
+                <span class="w-2 h-2 rounded-full bg-sky-300/70"></span>
+                <span class="text-xs">Selected model <span id="ai-process-model" class="font-mono text-sky-200">—</span></span>
+                <span class="w-2 h-2 rounded-full bg-amber-300/70"></span>
+                <span class="text-xs">Last update <span id="ai-process-time" class="font-mono opacity-60">—</span></span>
+              </div>
+              <div class="absolute bottom-4 right-5 text-[9px] uppercase tracking-[0.18em] opacity-40">Status telemetry only • no hidden thought dump</div>
+            </div>
+
+            <div id="ai-view-web" data-ai-visual-panel class="hidden absolute inset-0 p-5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] uppercase tracking-[0.2em] text-cyan-300/70">Network scope</div>
+                  <div class="font-semibold text-sm">Web operations</div>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-1 rounded-full bg-sky-400/10 text-sky-200">PASSIVE</span>
+              </div>
+              <div class="mt-4 rounded-2xl border border-white/10 bg-black/20 p-3">
+                <div class="text-[10px] opacity-55 mb-1">AI provider destination</div>
+                <div id="ai-network-destination" class="text-xs font-mono text-cyan-200 break-words">Selected provider API only</div>
+              </div>
+              <div class="mt-3 flex items-center gap-2 text-xs">
+                <span class="w-2 h-2 rounded-full bg-rose-300"></span>
+                <span>Browser control and arbitrary site navigation are disabled.</span>
+              </div>
+              <div class="text-[10px] opacity-55 mt-2">This panel reports provider requests; it does not browse the web.</div>
+            </div>
+
+            <div id="ai-view-reasoning" data-ai-visual-panel class="hidden absolute inset-0 p-5">
+              <div class="text-[10px] uppercase tracking-[0.2em] text-purple-300/70">Decision trace</div>
+              <div class="font-semibold text-sm mt-0.5">Observable reasoning summary</div>
+              <p class="text-[10px] opacity-55 mt-1">A concise activity summary, not private chain-of-thought.</p>
+              <ol id="ai-reasoning-steps" class="mt-4 space-y-2 text-xs">
+                <li>1. Waiting for a user prompt.</li>
+                <li>2. No device or browser actions are available.</li>
+                <li>3. No provider request has been sent.</li>
+              </ol>
             </div>
           </div>
 
@@ -676,6 +908,109 @@
           </button>
         </form>
       </div>
+
+      <div class="lg:col-span-12 liquid-glass rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold">Voice Conversation</h2>
+            <p class="text-[11px] opacity-65 mt-1">Start a live session to speak naturally: each recognized phrase goes to your selected AI and its reply is read aloud. Stop anytime.</p>
+          </div>
+          <span id="voice-status" aria-live="polite" class="liquid-pill rounded-full px-3 py-1.5 text-[10px] font-mono">VOICE IDLE</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="liquid-glass-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <div class="voice-input-accent text-[10px] uppercase tracking-[0.18em] text-emerald-300">Incoming • microphone</div>
+                <h3 class="text-sm font-semibold">Your voice</h3>
+              </div>
+              <span class="text-[10px] font-mono opacity-55">INPUT</span>
+            </div>
+            <div class="rounded-xl border border-emerald-300/15 bg-slate-950/45 overflow-hidden">
+              <canvas id="voice-input-canvas" width="720" height="120" class="w-full h-20 block" aria-label="Live microphone waveform"></canvas>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <button id="voice-conversation-start-btn" type="button" onclick="startVoiceConversation()" class="voice-input-button liquid-pill rounded-xl px-3 py-2 text-xs font-semibold text-emerald-200">Start voice conversation</button>
+              <button id="voice-start-btn" type="button" onclick="startVoiceCapture(false)" class="liquid-pill rounded-xl px-3 py-2 text-xs font-semibold">Record one phrase</button>
+              <button id="voice-stop-btn" type="button" onclick="stopVoiceCapture()" disabled class="liquid-pill rounded-xl px-3 py-2 text-xs font-semibold opacity-50">Stop</button>
+            </div>
+            <label for="voice-transcript" class="block text-[10px] font-semibold uppercase tracking-wider opacity-65 mt-4 mb-1.5">Recognized transcript (review first)</label>
+            <textarea id="voice-transcript" rows="2" class="liquid-input w-full rounded-xl px-3 py-2 text-xs resize-y" placeholder="Your recognized words appear here. They are not sent until you choose Use transcript and press Send."></textarea>
+            <button type="button" onclick="useVoiceTranscript()" class="mt-2 text-xs font-semibold text-emerald-300 hover:underline">Use transcript in chat</button>
+            <p class="text-[10px] opacity-50 mt-2">Microphone access starts only after you click Start. Browser speech recognition may use its own service; UTS sends recognized text, not raw audio, to the selected AI.</p>
+          </div>
+
+          <div class="liquid-glass-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <div class="voice-output-accent text-[10px] uppercase tracking-[0.18em] text-purple-300">Outgoing • synthesized speech</div>
+                <h3 class="text-sm font-semibold">AI voice</h3>
+              </div>
+              <span id="voice-output-state" class="text-[10px] font-mono opacity-55">US ENGLISH • READY</span>
+            </div>
+            <div class="rounded-xl border border-purple-300/15 bg-slate-950/45 px-3">
+              <div id="voice-output-wave" class="voice-output-wave" aria-label="Stylized speech synthesis activity visualization"></div>
+            </div>
+            <div class="flex gap-2 mt-3">
+              <button type="button" onclick="speakLatestAssistant()" class="voice-output-button liquid-pill rounded-xl px-3 py-2 text-xs font-semibold text-purple-200">Speak latest answer</button>
+              <button type="button" onclick="stopSpeechOutput()" class="liquid-pill rounded-xl px-3 py-2 text-xs font-semibold">Stop playback</button>
+            </div>
+            <p class="text-[10px] opacity-50 mt-4">Playback prefers an American English voice (en-US). Available voices depend on your browser and operating system.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-agentic" class="tab-section hidden flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-12 liquid-glass rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-bold">Agentic AI</h2>
+              <span class="agent-passive-badge text-[10px] font-mono rounded-full px-2.5 py-1 bg-sky-400/10 border border-sky-300/25 text-sky-200">PASSIVE PLANNER</span>
+            </div>
+            <p class="text-xs opacity-70 mt-1 max-w-3xl">Drafts text-only plans with your selected model. It has no mouse, keyboard, microphone, system, or browser-control tools; nothing is executed.</p>
+          </div>
+          <div class="text-[10px] font-mono opacity-60">3-CHECK REVIEW • NO AUTOMATION</div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 liquid-glass rounded-3xl p-5 space-y-4">
+        <form onsubmit="draftAgentPlan(event)" class="space-y-4">
+          <div>
+            <label for="agent-plan-goal" class="block text-xs font-semibold mb-1.5">What would you like a plan for?</label>
+            <textarea id="agent-plan-goal" maxlength="1600" rows="5" class="liquid-input w-full rounded-2xl px-4 py-3 text-sm resize-y" placeholder="Describe a study or UTS task. The AI will only return a written plan."></textarea>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2">
+              <span>1. Goal is present and within the size limit</span><span id="agent-check-goal" class="agent-check-indicator font-mono text-slate-400">WAITING</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2">
+              <span>2. Selected provider is configured</span><span id="agent-check-provider" class="agent-check-indicator font-mono text-slate-400">WAITING</span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2">
+              <span>3. No actions will run; request approved</span><span id="agent-check-consent" class="agent-check-indicator font-mono text-slate-400">WAITING</span>
+            </div>
+          </div>
+          <label class="flex items-start gap-2 text-[11px] leading-relaxed opacity-75">
+            <input id="agent-plan-consent" type="checkbox" class="mt-0.5 accent-emerald-500" />
+            <span>I approve sending this goal alone to the selected AI provider for a text-only plan. No chat history, game telemetry, or device actions are included.</span>
+          </label>
+          <button type="submit" class="w-full rounded-2xl bg-gradient-to-r from-sky-300 to-emerald-300 px-4 py-3 text-xs font-bold text-slate-950 shadow-lg shadow-sky-500/10">Run 3 checks & draft plan</button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-7 liquid-glass rounded-3xl p-5 flex flex-col min-h-[420px]">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <div>
+            <h3 class="text-sm font-bold">Plan preview</h3>
+            <p id="agent-plan-status" aria-live="polite" class="text-[10px] opacity-60 mt-1">No plan requested. No actions have been taken.</p>
+          </div>
+          <span class="text-xl" aria-hidden="true">⌘</span>
+        </div>
+        <div id="agent-plan-output" class="flex-1 overflow-y-auto whitespace-pre-wrap break-words py-4 text-sm leading-relaxed opacity-80">Enter a goal, review the three checks, and explicitly approve one text-only request.</div>
+      </div>
     </section>
 
     <!-- ========================================================= -->
@@ -688,7 +1023,7 @@
           <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
             <div>
               <h2 class="font-bold text-sm">UTS Student Campus</h2>
-              <p class="text-[11px] text-emerald-400">Verified Students Only • 0 Bots</p>
+              <p class="text-[11px] text-emerald-400">Local preview • not synced between devices</p>
             </div>
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
           </div>
@@ -717,7 +1052,7 @@
             <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-400 to-sky-400 flex items-center justify-center text-slate-950 font-bold text-xs" id="lounge-self-avatar">S</div>
             <div>
               <div id="lounge-self-name" class="text-xs font-bold">Student</div>
-              <div class="text-[10px] text-emerald-400">Online • Studying</div>
+              <div class="text-[10px] text-emerald-400">This browser • local</div>
             </div>
           </div>
         </div>
@@ -728,14 +1063,14 @@
         <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
           <div>
             <h3 id="lounge-active-title" class="font-bold text-sm"># general-study</h3>
-            <p id="lounge-active-desc" class="text-[11px] opacity-70">Peer-to-peer student collaboration & notes</p>
+            <p id="lounge-active-desc" class="text-[11px] opacity-70">Local channel history • cloud chat is not connected</p>
           </div>
         </div>
 
         <div id="lounge-messages" class="flex-1 overflow-y-auto space-y-3 pr-2"></div>
 
         <form onsubmit="sendLoungeMessage(event)" class="mt-3 pt-3 border-t border-white/10 flex gap-2">
-          <input type="text" id="lounge-input" placeholder="Message fellow students..." class="liquid-input flex-1 px-4 py-2.5 rounded-2xl text-sm" />
+          <input type="text" id="lounge-input" placeholder="Write a local channel message..." class="liquid-input flex-1 px-4 py-2.5 rounded-2xl text-sm" />
           <button type="submit" class="px-4 py-2.5 rounded-2xl bg-emerald-500 text-slate-950 font-bold text-xs hover:brightness-110 transition">
             Send
           </button>
@@ -744,7 +1079,7 @@
 
       <!-- Right Sidebar: Human Members List (Strictly Zero Bots) -->
       <div class="lg:col-span-3 liquid-glass rounded-3xl p-4 flex flex-col">
-        <div class="text-[10px] font-bold uppercase tracking-wider opacity-60 mb-3">Online Students (Human Only)</div>
+        <div class="text-[10px] font-bold uppercase tracking-wider opacity-60 mb-3">Current Device Account</div>
         <div id="lounge-members-list" class="space-y-2.5 overflow-y-auto flex-1"></div>
       </div>
     </section>
@@ -927,6 +1262,7 @@
       LOUNGE: 'uts_lounge_messages_v4',
       THEME: 'uts_theme_v4'
     };
+    const LOUNGE_DEMO_SENDERS = new Set(['Maya Lin', 'Jordan Vance', 'Elena Rostova', 'Devon Brooks']);
 
     // Verification credential stored strictly in logic layer
     const _0x9a2f = ['0506', '2013', '8601'].join('');
@@ -960,6 +1296,23 @@
       aiChatMode: 'freeform', // 'freeform' | 'learning'
       aiThinking: false,
       aiHistory: [],
+      voice: {
+        recognition: null,
+        recognitionActive: false,
+        stream: null,
+        analyser: null,
+        audioContext: null,
+        frame: null,
+        speechActive: false,
+        conversationMode: false,
+        processing: false,
+        pendingTranscript: '',
+        turnTimer: null,
+        restartTimer: null,
+        restartAttempts: 0,
+        startingCapture: false,
+        americanVoiceNoticeShown: false
+      },
       settings: {
         provider: 'groq',
         model: 'openai/gpt-oss-120b',
@@ -984,24 +1337,11 @@
       lounge: {
         activeChannel: 'general-study',
         channels: {
-          'general-study': [
-            { id: 1, sender: 'Maya Lin', role: 'CS Sophomore', time: '09:14 AM', text: 'Anyone up for a quick 13x13 Go sparring session before Algorithms lecture?' },
-            { id: 2, sender: 'Jordan Vance', role: 'Physics Major', time: '09:18 AM', text: 'I switched the global model to openai/gpt-oss-120b in Learning Mode—super clear step-by-step derivations.' }
-          ],
-          'strategy-games': [
-            { id: 3, sender: 'Elena Rostova', role: 'Math Club', time: '10:02 AM', text: 'Watch out when playing Gomoku on Grandmaster Adaptive—it noticed I always open near the center-right and started blocking my diagonals!' }
-          ],
-          'homework-help': [
-            { id: 4, sender: 'Devon Brooks', role: 'Engineering', time: '11:30 AM', text: 'Tip: You can toggle between Free-Form Chat and Socratic Learning Mode on the left panel of Neural AI.' }
-          ],
+          'general-study': [],
+          'strategy-games': [],
+          'homework-help': [],
           'system-inbox': []
-        },
-        members: [
-          { name: 'Maya Lin', status: 'In Gomoku Arena', online: true },
-          { name: 'Jordan Vance', status: 'Studying Physics', online: true },
-          { name: 'Elena Rostova', status: 'Analyzing Go Board', online: true },
-          { name: 'Devon Brooks', status: 'Online', online: true }
-        ]
+        }
       }
     };
 
@@ -1010,11 +1350,20 @@
     --------------------------------------------------------------------- */
     window.addEventListener('DOMContentLoaded', () => {
       loadPersistedState();
+      applyLauncherOptions();
       applyTheme(appState.theme);
       syncAllModelSelectors();
       updatePatternTelemetryUI();
       initAuthGate();
       initNeuralSphere();
+      initVoiceOutputWave();
+      setAiVisualization('sphere');
+      updateAiNetworkDestination();
+      updateAiActivity('idle', 'Waiting for a user prompt.');
+      window.addEventListener('pagehide', () => {
+        stopVoiceCapture();
+        stopSpeechOutput();
+      });
       renderAiChatHistory();
       renderLounge();
 
@@ -1051,7 +1400,20 @@
         if (savedPatterns) Object.assign(appState.sparring.patterns, savedPatterns);
 
         const savedLounge = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOUNGE));
-        if (savedLounge) appState.lounge.channels = savedLounge;
+        if (savedLounge && typeof savedLounge === 'object' && !Array.isArray(savedLounge)) {
+          const channels = { ...appState.lounge.channels };
+          for (const [channel, messages] of Object.entries(savedLounge)) {
+            if (!Object.prototype.hasOwnProperty.call(channels, channel) || !Array.isArray(messages)) continue;
+            channels[channel] = messages.filter(message =>
+              message && typeof message === 'object' &&
+              typeof message.sender === 'string' &&
+              !LOUNGE_DEMO_SENDERS.has(message.sender) &&
+              typeof message.text === 'string'
+            );
+          }
+          appState.lounge.channels = channels;
+          localStorage.setItem(STORAGE_KEYS.LOUNGE, JSON.stringify(channels));
+        }
       } catch (e) {
         console.warn('State restore warning:', e);
       }
@@ -1061,6 +1423,21 @@
       document.getElementById('settings-ollama-url').value = appState.settings.ollamaUrl || 'http://localhost:11434/api/chat';
       updateGlassAlpha(appState.settings.glassAlpha);
       updateGlassBlur(appState.settings.glassBlur);
+    }
+
+    function applyLauncherOptions() {
+      const url = new URL(window.location.href);
+      const provider = url.searchParams.get('provider');
+      if (!provider || !Object.prototype.hasOwnProperty.call(PROVIDER_MODELS, provider)) return;
+
+      appState.settings.provider = provider;
+      if (!PROVIDER_MODELS[provider].includes(appState.settings.model)) {
+        appState.settings.model = PROVIDER_MODELS[provider][0];
+      }
+      saveSettings();
+
+      url.searchParams.delete('provider');
+      window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
     }
 
     function saveSettings() {
@@ -1315,6 +1692,8 @@
     --------------------------------------------------------------------- */
     function switchTab(tabName) {
       appState.currentTab = tabName;
+      if (tabName !== 'ai' && (appState.voice.stream || appState.voice.conversationMode || appState.voice.startingCapture)) stopVoiceCapture();
+      if (tabName !== 'ai' && appState.voice.speechActive) stopSpeechOutput();
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(`tab-${tabName}`);
       if (target) target.classList.remove('hidden');
@@ -1356,6 +1735,95 @@
 
       const sphereLbl = document.getElementById('sphere-model-label');
       if (sphereLbl) sphereLbl.textContent = `${provider.toUpperCase()} • ${appState.settings.model}`;
+      updateAiNetworkDestination();
+    }
+
+    function setAiVisualization(view) {
+      const selectedButton = document.querySelector(`[data-ai-view="${view}"]`);
+      const selectedPanel = document.getElementById(`ai-view-${view}`);
+      if (!selectedButton || !selectedPanel) return;
+
+      document.querySelectorAll('[data-ai-view]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button === selectedButton));
+      });
+      document.querySelectorAll('[data-ai-visual-panel]').forEach(panel => {
+        panel.classList.toggle('hidden', panel !== selectedPanel);
+      });
+    }
+
+    function updateAiNetworkDestination() {
+      const destination = document.getElementById('ai-network-destination');
+      const algorithmProvider = document.getElementById('ai-algorithm-provider');
+      if (!destination) return;
+
+      const provider = appState.settings.provider;
+      const labels = {
+        groq: 'Groq cloud chat API • one request per message',
+        gemini: 'Google Gemini API • one request per message',
+        ollama: 'User-configured Ollama endpoint • local service'
+      };
+      destination.textContent = labels[provider] || 'Selected provider API only';
+      if (algorithmProvider) {
+        algorithmProvider.textContent = `${provider.toUpperCase()} • ${appState.settings.model}`;
+      }
+    }
+
+    function updateAiActivity(stage, detail) {
+      const processState = document.getElementById('ai-process-state');
+      const processDetail = document.getElementById('ai-process-detail');
+      const processModel = document.getElementById('ai-process-model');
+      const processTime = document.getElementById('ai-process-time');
+      const reasoningSteps = document.getElementById('ai-reasoning-steps');
+      if (!processState) return;
+
+      const stateLabels = {
+        idle: 'IDLE',
+        processing: 'INFERENCE',
+        success: 'COMPLETE',
+        error: 'REQUEST FAILED'
+      };
+      processState.textContent = stateLabels[stage] || 'IDLE';
+      processDetail.textContent = detail;
+      processModel.textContent = `${appState.settings.provider} / ${appState.settings.model}`;
+      processTime.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      const progress = {
+        idle: -1,
+        processing: 2,
+        success: 3,
+        error: 2
+      }[stage] ?? -1;
+      document.querySelectorAll('[data-ai-stage]').forEach((node, index) => {
+        const state = stage === 'error' && index === progress
+          ? 'active'
+          : index < progress
+            ? 'done'
+            : index === progress && stage === 'processing'
+              ? 'active'
+              : '';
+        node.dataset.stageState = state;
+      });
+
+      if (reasoningSteps) {
+        const requestLine = stage === 'idle'
+          ? '1. Waiting for a user prompt.'
+          : '1. User submitted a text prompt.';
+        const providerLine = `2. Selected ${appState.settings.provider} with model ${appState.settings.model}.`;
+        const resultLine = stage === 'success'
+          ? '3. Provider returned a response; it was rendered in chat.'
+          : stage === 'error'
+            ? '3. The request failed; no alternate action was attempted.'
+            : stage === 'processing'
+              ? '3. Waiting for the provider response.'
+              : '3. No provider request has been sent.';
+        reasoningSteps.replaceChildren(
+          ...[requestLine, providerLine, resultLine].map(text => {
+            const item = document.createElement('li');
+            item.textContent = text;
+            return item;
+          })
+        );
+      }
     }
 
     function handleGlobalProviderChange(newProvider) {
@@ -1408,6 +1876,59 @@
       }
     }
 
+    function updateAgentCheck(id, passed) {
+      const indicator = document.getElementById(id);
+      if (!indicator) return;
+      indicator.textContent = passed ? 'PASSED' : 'FAILED';
+      indicator.dataset.status = passed ? 'passed' : 'failed';
+      indicator.className = passed
+        ? 'agent-check-indicator font-mono text-emerald-300'
+        : 'agent-check-indicator font-mono text-rose-300';
+    }
+
+    function isAgentProviderConfigured() {
+      if (!appState.settings.model || appState.aiThinking) return false;
+      const hasText = value => typeof value === 'string' && value.trim().length > 0;
+      if (appState.settings.provider === 'groq') return hasText(appState.settings.groqKey);
+      if (appState.settings.provider === 'gemini') return hasText(appState.settings.geminiKey);
+      if (appState.settings.provider === 'ollama') return hasText(appState.settings.ollamaUrl);
+      return false;
+    }
+
+    async function draftAgentPlan(e) {
+      e.preventDefault();
+      const goal = document.getElementById('agent-plan-goal').value.trim();
+      const goalPassed = goal.length > 0 && goal.length <= 1600;
+      const providerPassed = isAgentProviderConfigured();
+      const consentPassed = document.getElementById('agent-plan-consent').checked;
+
+      updateAgentCheck('agent-check-goal', goalPassed);
+      updateAgentCheck('agent-check-provider', providerPassed);
+      updateAgentCheck('agent-check-consent', consentPassed);
+
+      const output = document.getElementById('agent-plan-output');
+      const status = document.getElementById('agent-plan-status');
+      if (!goalPassed || !providerPassed || !consentPassed) {
+        status.textContent = 'Review the failed checks. No request was sent and no action was taken.';
+        output.textContent = 'The three checks did not pass. Complete each item above to request a text-only plan.';
+        return;
+      }
+
+      status.textContent = `Checks passed. Sending only this goal to ${appState.settings.provider}.`;
+      output.textContent = 'Waiting for the selected AI provider to draft a plan...';
+      const result = await sendAiMessage(new Event('submit'), {
+        prompt: goal,
+        isolated: true,
+        includeTelemetry: false,
+        systemPrompt: 'You are UTS Agentic AI in passive planning mode. Create a concise, useful text-only plan for the user goal. Never claim to execute actions, control devices, browse websites, or access the operating system. Include a short verification checklist and note uncertainty where relevant.'
+      });
+
+      output.textContent = result.text || 'No plan was returned.';
+      status.textContent = result.success
+        ? 'Plan received. It has not been executed.'
+        : 'Plan request failed. No actions were taken.';
+    }
+
     function injectQuickPrompt(text) {
       document.getElementById('ai-chat-input').value = text;
       sendAiMessage(new Event('submit'));
@@ -1453,37 +1974,40 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    async function sendAiMessage(e) {
+    async function sendAiMessage(e, options = {}) {
       e.preventDefault();
       const input = document.getElementById('ai-chat-input');
-      const prompt = input.value.trim();
-      if (!prompt || appState.aiThinking) return;
+      const prompt = (typeof options.prompt === 'string' ? options.prompt : input.value).trim();
+      if (!prompt || appState.aiThinking) return { success: false, text: '' };
 
-      input.value = '';
+      if (typeof options.prompt !== 'string') input.value = '';
       appState.aiHistory.push({ role: 'user', content: prompt });
       appState.aiThinking = true;
       document.getElementById('sphere-state-label').textContent = 'SYNAPSE: COMPUTING...';
       setAiConnectionStatus('Connecting...');
       renderAiChatHistory();
 
-      const includeTelemetry = document.getElementById('share-game-telemetry-chk').checked;
+      const includeTelemetry = options.includeTelemetry !== undefined
+        ? options.includeTelemetry
+        : document.getElementById('share-game-telemetry-chk').checked;
       const p = appState.sparring.patterns;
       const telemetryContext = includeTelemetry
         ? `\n[Student Strategy Game Telemetry: Matches=${p.matchesPlayed}, Favored Quadrant=${getFavoredSector()}, Aggression=${p.aggressionScore}%]`
         : '';
-
-      const systemPrompt = appState.aiChatMode === 'learning'
+      const defaultSystemPrompt = appState.aiChatMode === 'learning'
         ? `You are UTS Learning Mode Tutor, an encouraging Socratic academic mentor. Explain concepts clearly step-by-step, highlight key formulas/takeaways, and end with a short check-for-understanding question.${telemetryContext}`
         : `You are UTS Neural Assistant, a versatile, unrestricted AI assistant like ChatGPT and Gemini. Provide direct, accurate, well-structured answers.${telemetryContext}`;
+      const systemPrompt = options.systemPrompt || defaultSystemPrompt;
 
       const provider = appState.settings.provider;
       const model = appState.settings.model;
       let replyText = '';
       let statusLabel = `${provider.toUpperCase()} • ${model}`;
       let requestFailed = false;
-      const recentMessages = appState.aiHistory
-        .filter(message => !message.isError)
-        .slice(-8);
+      const recentMessages = options.isolated
+        ? [{ role: 'user', content: prompt }]
+        : appState.aiHistory.filter(message => !message.isError).slice(-8);
+      updateAiActivity('processing', `Sending one text request to ${provider}.`);
 
       try {
         if (provider === 'groq') {
@@ -1532,7 +2056,9 @@
             blockReason ? `No text was returned (${blockReason}).` : undefined
           );
         } else if (provider === 'ollama') {
-          const endpoint = appState.settings.ollamaUrl.trim();
+          const endpoint = typeof appState.settings.ollamaUrl === 'string'
+            ? appState.settings.ollamaUrl.trim()
+            : '';
           if (!endpoint) throw new Error('Missing Ollama endpoint URL');
           const res = await fetch(endpoint, {
             method: 'POST',
@@ -1572,6 +2098,427 @@
         appState.aiHistory.push({ role: 'assistant', content: replyText, meta: statusLabel });
       }
       renderAiChatHistory();
+      updateAiActivity(
+        requestFailed ? 'error' : 'success',
+        requestFailed ? 'Provider request failed; no alternate action was attempted.' : 'Provider returned a response.'
+      );
+      return { success: !requestFailed, text: replyText };
+    }
+
+    function initVoiceOutputWave() {
+      const wave = document.getElementById('voice-output-wave');
+      if (!wave) return;
+      wave.innerHTML = Array.from({ length: 28 }, (_, index) =>
+        `<span style="--wave-index:${index}"></span>`
+      ).join('');
+    }
+
+    function setVoiceStatus(status) {
+      const label = document.getElementById('voice-status');
+      if (label) label.textContent = status;
+    }
+
+    async function startVoiceConversation() {
+      const voice = appState.voice;
+      if (voice.startingCapture || voice.stream) return;
+      voice.conversationMode = true;
+      voice.processing = false;
+      voice.pendingTranscript = '';
+      document.getElementById('voice-transcript').value = '';
+      await startVoiceCapture(true);
+    }
+
+    async function startVoiceCapture(conversational = false) {
+      const voice = appState.voice;
+      if (voice.startingCapture || voice.stream) return;
+      if (!conversational) {
+        voice.conversationMode = false;
+        voice.processing = false;
+      }
+
+      const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+        voice.conversationMode = false;
+        setVoiceStatus('MICROPHONE UNAVAILABLE');
+        showToast('Microphone capture requires a secure page. Use the UTS localhost launcher.', 'error');
+        return;
+      }
+      if (!Recognition) {
+        voice.conversationMode = false;
+        setVoiceStatus('SPEECH RECOGNITION UNAVAILABLE');
+        showToast('This browser does not support speech recognition. You can still type and use speech playback.', 'error');
+        return;
+      }
+
+      voice.startingCapture = true;
+      const conversationButton = document.getElementById('voice-conversation-start-btn');
+      const phraseButton = document.getElementById('voice-start-btn');
+      if (conversationButton) conversationButton.disabled = true;
+      if (phraseButton) phraseButton.disabled = true;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (!voice.startingCapture) {
+          stream.getTracks().forEach(track => track.stop());
+          return;
+        }
+        voice.stream = stream;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) throw new Error('Web Audio visualizer is not supported in this browser.');
+
+        const audioContext = new AudioContextClass();
+        voice.audioContext = audioContext;
+        const analyser = audioContext.createAnalyser();
+        voice.analyser = analyser;
+        analyser.fftSize = 1024;
+        audioContext.createMediaStreamSource(stream).connect(analyser);
+        await audioContext.resume();
+        if (!voice.startingCapture) return;
+
+        const recognition = new Recognition();
+        recognition.lang = 'en-US';
+        recognition.continuous = conversational;
+        recognition.interimResults = true;
+        recognition.onstart = () => {
+          voice.recognitionActive = true;
+          setVoiceStatus(voice.conversationMode
+            ? 'LISTENING • SPEAK NATURALLY'
+            : 'LISTENING • REVIEW BEFORE SEND');
+        };
+        recognition.onresult = event => {
+          let finalText = '';
+          let interimText = '';
+          const firstResult = conversational ? Math.max(0, event.resultIndex || 0) : 0;
+          for (let index = firstResult; index < event.results.length; index++) {
+            const result = event.results[index];
+            if (result.isFinal) finalText += result[0].transcript;
+            else interimText += result[0].transcript;
+          }
+          const transcript = document.getElementById('voice-transcript');
+          if (voice.conversationMode) {
+            if (finalText.trim()) {
+              voice.pendingTranscript = [voice.pendingTranscript, finalText.trim()].filter(Boolean).join(' ');
+              if (voice.turnTimer) clearTimeout(voice.turnTimer);
+              voice.turnTimer = setTimeout(submitVoiceTurn, 900);
+            }
+            transcript.value = [voice.pendingTranscript, interimText.trim()].filter(Boolean).join(' ');
+            setVoiceStatus(voice.processing
+              ? 'THINKING • WAIT FOR AI'
+              : 'LISTENING • SPEAK NATURALLY');
+          } else {
+            transcript.value = `${finalText}${interimText}`.trim();
+            setVoiceStatus(finalText ? 'TRANSCRIPT READY • REVIEW' : 'LISTENING • REVIEW BEFORE SEND');
+          }
+        };
+        recognition.onerror = event => {
+          const reason = event.error || 'unknown error';
+          if (reason === 'no-speech' && voice.conversationMode) {
+            voice.recognitionActive = false;
+            setVoiceStatus('LISTENING • SPEAK NATURALLY');
+            restartVoiceRecognition(recognition);
+            return;
+          }
+          voice.conversationMode = false;
+          voice.processing = false;
+          releaseVoiceCapture(false);
+          setVoiceStatus(`VOICE ERROR • ${reason.toUpperCase()}`);
+          showToast(`Speech recognition error: ${reason}`, 'error');
+        };
+        recognition.onend = () => {
+          voice.recognitionActive = false;
+          if (voice.conversationMode) {
+            if (!voice.processing) restartVoiceRecognition(recognition);
+            return;
+          }
+          releaseVoiceCapture(false);
+          setVoiceStatus(document.getElementById('voice-transcript').value.trim()
+            ? 'TRANSCRIPT READY • REVIEW'
+            : 'VOICE IDLE');
+        };
+
+        voice.recognition = recognition;
+        voice.recognitionActive = false;
+        document.getElementById('voice-conversation-start-btn').disabled = true;
+        document.getElementById('voice-start-btn').disabled = true;
+        document.getElementById('voice-stop-btn').disabled = false;
+        document.getElementById('voice-stop-btn').classList.remove('opacity-50');
+        renderVoiceInputWaveform();
+        recognition.start();
+        voice.startingCapture = false;
+        setVoiceStatus(conversational
+          ? 'LISTENING • SPEAK NATURALLY'
+          : 'LISTENING • REVIEW BEFORE SEND');
+      } catch (error) {
+        const requestWasCancelled = !voice.startingCapture;
+        voice.conversationMode = false;
+        releaseVoiceCapture(true);
+        if (requestWasCancelled) return;
+        const reason = error instanceof Error ? error.message : String(error);
+        setVoiceStatus('VOICE SETUP FAILED');
+        showToast(`Could not start voice capture: ${reason}`, 'error');
+      }
+    }
+
+    function restartVoiceRecognition(recognition) {
+      const voice = appState.voice;
+      if (voice.restartTimer) clearTimeout(voice.restartTimer);
+      voice.restartTimer = setTimeout(() => {
+        voice.restartTimer = null;
+        if (!voice.conversationMode || voice.processing || voice.recognition !== recognition || voice.recognitionActive) return;
+        try {
+          recognition.start();
+          voice.restartAttempts = 0;
+        } catch (error) {
+          if (error.name === 'InvalidStateError' && voice.restartAttempts < 2) {
+            voice.restartAttempts++;
+            restartVoiceRecognition(recognition);
+            return;
+          }
+          voice.conversationMode = false;
+          releaseVoiceCapture(false);
+          setVoiceStatus('VOICE RESTART FAILED');
+          showToast(`Could not resume speech recognition: ${error.message}`, 'error');
+        }
+      }, 450);
+    }
+
+    async function submitVoiceTurn() {
+      const voice = appState.voice;
+      if (voice.turnTimer) clearTimeout(voice.turnTimer);
+      voice.turnTimer = null;
+      const prompt = voice.pendingTranscript.trim();
+      if (!prompt || !voice.conversationMode || voice.processing) return;
+
+      voice.pendingTranscript = '';
+      voice.processing = true;
+      setVoiceStatus('THINKING • WAIT FOR AI');
+      if (voice.recognition && voice.recognitionActive) {
+        try {
+          voice.recognition.stop();
+        } catch (error) {
+          if (error.name !== 'InvalidStateError') {
+            showToast(`Could not pause speech recognition: ${error.message}`, 'error');
+          }
+        }
+      }
+
+      const result = await sendAiMessage(new Event('submit'), {
+        prompt,
+        includeTelemetry: false
+      });
+      if (!voice.conversationMode) return;
+      if (result.success) {
+        speakText(result.text, true);
+      } else {
+        resumeVoiceConversation();
+      }
+    }
+
+    function releaseVoiceCapture(stopRecognition) {
+      const voice = appState.voice;
+      const recognition = voice.recognition;
+      const recognitionWasActive = voice.recognitionActive;
+      voice.recognition = null;
+      voice.recognitionActive = false;
+      voice.startingCapture = false;
+      if (voice.turnTimer) clearTimeout(voice.turnTimer);
+      if (voice.restartTimer) clearTimeout(voice.restartTimer);
+      voice.turnTimer = null;
+      voice.restartTimer = null;
+      if (recognition) {
+        recognition.onresult = null;
+        recognition.onerror = null;
+        recognition.onend = null;
+        if (stopRecognition && recognitionWasActive) {
+          try {
+            recognition.stop();
+          } catch (error) {
+            if (error.name !== 'InvalidStateError') {
+              showToast(`Could not stop speech recognition: ${error.message}`, 'error');
+            }
+          }
+        }
+      }
+
+      if (voice.stream) {
+        voice.stream.getTracks().forEach(track => track.stop());
+        voice.stream = null;
+      }
+      voice.analyser = null;
+      if (voice.audioContext) {
+        const audioContext = voice.audioContext;
+        voice.audioContext = null;
+        if (audioContext.state !== 'closed') {
+          audioContext.close().catch(error => console.error('Could not close voice audio context:', error));
+        }
+      }
+      if (voice.frame !== null) {
+        cancelAnimationFrame(voice.frame);
+        voice.frame = null;
+      }
+
+      const canvas = document.getElementById('voice-input-canvas');
+      if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+      const startButton = document.getElementById('voice-start-btn');
+      const conversationButton = document.getElementById('voice-conversation-start-btn');
+      const stopButton = document.getElementById('voice-stop-btn');
+      if (startButton) startButton.disabled = false;
+      if (conversationButton) conversationButton.disabled = false;
+      if (stopButton) {
+        stopButton.disabled = true;
+        stopButton.classList.add('opacity-50');
+      }
+    }
+
+    function stopVoiceCapture() {
+      appState.voice.conversationMode = false;
+      appState.voice.processing = false;
+      releaseVoiceCapture(true);
+      stopSpeechOutput();
+      setVoiceStatus(document.getElementById('voice-transcript')?.value.trim()
+        ? 'TRANSCRIPT READY • REVIEW'
+        : 'VOICE IDLE');
+    }
+
+    function renderVoiceInputWaveform() {
+      const canvas = document.getElementById('voice-input-canvas');
+      const analyser = appState.voice.analyser;
+      if (!canvas || !analyser || !appState.voice.stream) return;
+
+      const rect = canvas.getBoundingClientRect();
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.max(1, Math.floor(rect.width));
+      const height = Math.max(1, Math.floor(rect.height));
+      if (canvas.width !== width * pixelRatio || canvas.height !== height * pixelRatio) {
+        canvas.width = width * pixelRatio;
+        canvas.height = height * pixelRatio;
+      }
+
+      const context = canvas.getContext('2d');
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      context.clearRect(0, 0, width, height);
+      const samples = new Uint8Array(analyser.fftSize);
+      analyser.getByteTimeDomainData(samples);
+      const gradient = context.createLinearGradient(0, 0, width, 0);
+      gradient.addColorStop(0, '#34d399');
+      gradient.addColorStop(0.52, '#67e8f9');
+      gradient.addColorStop(1, '#60a5fa');
+      context.beginPath();
+      context.lineWidth = 2;
+      context.strokeStyle = gradient;
+      context.shadowColor = 'rgba(52, 211, 153, 0.55)';
+      context.shadowBlur = 12;
+      for (let index = 0; index < samples.length; index++) {
+        const x = (index / (samples.length - 1)) * width;
+        const y = (samples[index] / 255) * height;
+        if (index === 0) context.moveTo(x, y);
+        else context.lineTo(x, y);
+      }
+      context.stroke();
+      appState.voice.frame = requestAnimationFrame(renderVoiceInputWaveform);
+    }
+
+    function useVoiceTranscript() {
+      const transcript = document.getElementById('voice-transcript').value.trim();
+      if (!transcript) {
+        showToast('There is no transcript to use yet.', 'warn');
+        return;
+      }
+      const input = document.getElementById('ai-chat-input');
+      input.value = transcript;
+      input.focus();
+      showToast('Transcript copied to chat. Review it and press Send when ready.', 'info');
+    }
+
+    function resumeVoiceConversation() {
+      const voice = appState.voice;
+      if (!voice.conversationMode) return;
+      voice.processing = false;
+      voice.pendingTranscript = '';
+      document.getElementById('voice-transcript').value = '';
+      setVoiceStatus('LISTENING • SPEAK TO CONTINUE');
+      if (voice.recognition) restartVoiceRecognition(voice.recognition);
+    }
+
+    function speakLatestAssistant() {
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        showToast('Speech playback is not supported in this browser.', 'error');
+        return;
+      }
+      const latest = [...appState.aiHistory].reverse().find(message =>
+        message.role === 'assistant' && !message.isError
+      );
+      if (!latest) {
+        showToast('There is no AI response to speak yet.', 'warn');
+        return;
+      }
+
+      const resumeConversation = appState.voice.conversationMode;
+      if (resumeConversation) {
+        appState.voice.processing = true;
+        if (appState.voice.recognition && appState.voice.recognitionActive) {
+          try {
+            appState.voice.recognition.stop();
+          } catch (error) {
+            if (error.name !== 'InvalidStateError') {
+              showToast(`Could not pause speech recognition: ${error.message}`, 'error');
+            }
+          }
+        }
+      }
+      speakText(latest.content, resumeConversation);
+    }
+
+    function speakText(text, resumeConversation = false) {
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        showToast('Speech playback is not supported in this browser.', 'error');
+        if (resumeConversation) resumeVoiceConversation();
+        return;
+      }
+
+      const voices = window.speechSynthesis.getVoices();
+      const americanVoice = voices.find(voice => /^en-US$/i.test(voice.lang));
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      if (americanVoice) utterance.voice = americanVoice;
+      const wave = document.getElementById('voice-output-wave');
+      const outputState = document.getElementById('voice-output-state');
+      outputState.textContent = americanVoice ? 'US ENGLISH' : 'US ENGLISH PREFERRED';
+      if (!americanVoice && !appState.voice.americanVoiceNoticeShown) {
+        appState.voice.americanVoiceNoticeShown = true;
+        showToast('No US English system voice was found. UTS requests en-US; install an American English voice in your system speech settings for a guaranteed accent.', 'warn');
+      }
+      utterance.onstart = () => {
+        appState.voice.speechActive = true;
+        wave.classList.add('is-speaking');
+        outputState.textContent = 'SPEAKING • US ENGLISH';
+        setVoiceStatus('SPEAKER ACTIVE');
+      };
+      utterance.onend = () => {
+        appState.voice.speechActive = false;
+        wave.classList.remove('is-speaking');
+        outputState.textContent = 'US ENGLISH • READY';
+        setVoiceStatus('VOICE IDLE');
+        if (resumeConversation) resumeVoiceConversation();
+      };
+      utterance.onerror = event => {
+        appState.voice.speechActive = false;
+        wave.classList.remove('is-speaking');
+        outputState.textContent = 'PLAYBACK ERROR';
+        setVoiceStatus('PLAYBACK ERROR');
+        showToast(`Speech playback error: ${event.error || 'unknown error'}`, 'error');
+        if (resumeConversation) resumeVoiceConversation();
+      };
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeechOutput() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      appState.voice.speechActive = false;
+      document.getElementById('voice-output-wave')?.classList.remove('is-speaking');
+      const outputState = document.getElementById('voice-output-state');
+      if (outputState) outputState.textContent = 'US ENGLISH • READY';
+      if (appState.voice.conversationMode && appState.voice.processing) resumeVoiceConversation();
     }
 
     function setAiConnectionStatus(status) {
@@ -1622,118 +2569,214 @@
     function initNeuralSphere() {
       const canvas = document.getElementById('neural-sphere-canvas');
       if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-
-      const particles = [];
-      const count = 190;
-      for (let i = 0; i < count; i++) {
-        const phi = Math.acos(-1 + (2 * i) / count);
-        const theta = Math.sqrt(count * Math.PI) * phi;
-        particles.push({
-          x: Math.cos(theta) * Math.sin(phi),
-          y: Math.sin(theta) * Math.sin(phi),
-          z: Math.cos(phi),
-          size: Math.random() * 1.8 + 0.8,
-          phase: Math.random() * Math.PI * 2
-        });
+      const gl = canvas.getContext('webgl', { alpha: true, antialias: true });
+      if (!gl) {
+        document.getElementById('sphere-state-label').textContent = '3D GRAPHICS UNAVAILABLE';
+        showToast('This browser does not support WebGL 3D graphics.', 'error');
+        return;
       }
 
-      let angleY = 0;
-      let angleX = 0.25;
-
-      function render() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
-          canvas.width = Math.floor(rect.width);
-          canvas.height = Math.floor(rect.height);
+      const vertexSource = `
+        attribute vec3 aPosition;
+        uniform float uTime;
+        uniform float uDragX;
+        uniform float uDragY;
+        uniform float uActivity;
+        uniform float uPointMode;
+        uniform vec2 uResolution;
+        varying float vDepth;
+        varying float vPointMode;
+        varying float vActivity;
+        void main() {
+          float angleY = uTime * 0.18 + uDragY;
+          float angleX = 0.24 + uDragX;
+          float cosY = cos(angleY);
+          float sinY = sin(angleY);
+          float x = aPosition.x * cosY - aPosition.z * sinY;
+          float z1 = aPosition.z * cosY + aPosition.x * sinY;
+          float cosX = cos(angleX);
+          float sinX = sin(angleX);
+          float y = aPosition.y * cosX - z1 * sinX;
+          float z = z1 * cosX + aPosition.y * sinX;
+          float perspective = 1.42 / (2.15 - z * 0.42);
+          float aspect = min(1.0, uResolution.y / uResolution.x);
+          gl_Position = vec4(x * perspective * aspect, y * perspective, z * 0.24, 1.0);
+          gl_PointSize = uPointMode > 0.5
+            ? (2.0 + max(z, 0.0) * 2.6 + uActivity * 1.4) * max(1.0, uResolution.y / 270.0)
+            : 1.0;
+          vDepth = z;
+          vPointMode = uPointMode;
+          vActivity = uActivity;
         }
-
-        const w = canvas.width;
-        const h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        const cx = w / 2;
-        const cy = h / 2;
-        const radius = Math.min(w, h) * 0.34;
-        const speed = appState.aiThinking ? 0.032 : 0.007;
-        angleY += speed;
-
-        // Core Golden Glow
-        const coreGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, radius * 1.25);
-        coreGrad.addColorStop(0, appState.aiThinking ? 'rgba(251, 191, 36, 0.55)' : 'rgba(245, 158, 11, 0.28)');
-        coreGrad.addColorStop(0.55, 'rgba(217, 119, 6, 0.08)');
-        coreGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = coreGrad;
-        ctx.fillRect(0, 0, w, h);
-
-        // Orbital Wireframe Rings
-        ctx.strokeStyle = 'rgba(251, 191, 36, 0.24)';
-        ctx.lineWidth = 1;
-        for (let r = 0; r < 3; r++) {
-          ctx.beginPath();
-          ctx.ellipse(
-            cx,
-            cy,
-            radius * (0.95 + r * 0.08),
-            radius * (0.35 + r * 0.14),
-            angleY * (r % 2 === 0 ? 0.5 : -0.4) + r,
-            0,
-            Math.PI * 2
-          );
-          ctx.stroke();
-        }
-
-        // Project 3D Nodes
-        const projected = particles.map(p => {
-          const cosY = Math.cos(angleY);
-          const sinY = Math.sin(angleY);
-          const x1 = p.x * cosY - p.z * sinY;
-          const z1 = p.z * cosY + p.x * sinY;
-
-          const cosX = Math.cos(angleX);
-          const sinX = Math.sin(angleX);
-          const y2 = p.y * cosX - z1 * sinX;
-          const z2 = z1 * cosX + p.y * sinX;
-
-          const scale = 2.4 / (2.4 - z2);
-          return {
-            sx: cx + x1 * radius * scale,
-            sy: cy + y2 * radius * scale,
-            z: z2,
-            scale,
-            size: p.size
-          };
-        });
-
-        // Connect Nearby Synapses
-        for (let i = 0; i < projected.length; i += 2) {
-          for (let j = i + 1; j < projected.length; j += 5) {
-            const dx = projected[i].sx - projected[j].sx;
-            const dy = projected[i].sy - projected[j].sy;
-            const dist = Math.hypot(dx, dy);
-            if (dist < radius * 0.42 && projected[i].z > -0.2) {
-              ctx.strokeStyle = `rgba(251, 191, 36, ${(1 - dist / (radius * 0.42)) * 0.35})`;
-              ctx.lineWidth = 0.8;
-              ctx.beginPath();
-              ctx.moveTo(projected[i].sx, projected[i].sy);
-              ctx.lineTo(projected[j].sx, projected[j].sy);
-              ctx.stroke();
-            }
+      `;
+      const fragmentSource = `
+        precision mediump float;
+        varying float vDepth;
+        varying float vPointMode;
+        varying float vActivity;
+        void main() {
+          float front = clamp((vDepth + 0.35) / 1.35, 0.0, 1.0);
+          vec3 color = mix(vec3(0.12, 0.78, 0.82), vec3(1.0, 0.72, 0.28), front);
+          float alpha = 0.18 + front * 0.3;
+          if (vPointMode > 0.5) {
+            float distanceFromCenter = length(gl_PointCoord - vec2(0.5));
+            if (distanceFromCenter > 0.5) discard;
+            float glow = 1.0 - smoothstep(0.08, 0.5, distanceFromCenter);
+            float core = 1.0 - smoothstep(0.0, 0.18, distanceFromCenter);
+            color += vec3(1.0, 0.48, 0.16) * vActivity * core;
+            alpha = glow * (0.42 + front * 0.52);
           }
+          gl_FragColor = vec4(color, alpha);
         }
+      `;
 
-        // Draw Glowing Golden Particles
-        projected.forEach(pt => {
-          const alpha = Math.max(0.18, (pt.z + 1.2) / 2.2);
-          ctx.fillStyle = pt.z > 0.3 ? `rgba(254, 243, 199, ${alpha})` : `rgba(245, 158, 11, ${alpha})`;
-          ctx.beginPath();
-          ctx.arc(pt.sx, pt.sy, pt.size * pt.scale, 0, Math.PI * 2);
-          ctx.fill();
-        });
+      function compileShader(type, source) {
+        const shader = gl.createShader(type);
+        if (!shader) throw new Error('Could not allocate a WebGL shader.');
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          const detail = gl.getShaderInfoLog(shader) || 'Unknown shader compilation error.';
+          gl.deleteShader(shader);
+          throw new Error(detail);
+        }
+        return shader;
+      }
 
+      let program;
+      try {
+        const vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource);
+        const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
+        program = gl.createProgram();
+        if (!program) throw new Error('Could not allocate a WebGL program.');
+        gl.attachShader(program, vertexShader);
+        gl.attachShader(program, fragmentShader);
+        gl.linkProgram(program);
+        gl.deleteShader(vertexShader);
+        gl.deleteShader(fragmentShader);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          throw new Error(gl.getProgramInfoLog(program) || 'Unknown WebGL program link error.');
+        }
+      } catch (error) {
+        document.getElementById('sphere-state-label').textContent = '3D INITIALIZATION FAILED';
+        console.error('Neural sphere WebGL initialization failed:', error);
+        showToast('Could not initialize the 3D neural visualization.', 'error');
+        return;
+      }
+
+      const points = [];
+      const count = 220;
+      for (let index = 0; index < count; index++) {
+        const y = 1 - 2 * (index + 0.5) / count;
+        const radius = Math.sqrt(1 - y * y);
+        const angle = Math.PI * (3 - Math.sqrt(5)) * index;
+        points.push([Math.cos(angle) * radius * 0.78, y * 0.78, Math.sin(angle) * radius * 0.78]);
+      }
+      const edges = [];
+      for (let i = 0; i < points.length; i++) {
+        for (let j = i + 1; j < points.length; j++) {
+          const dot = points[i][0] * points[j][0] + points[i][1] * points[j][1] + points[i][2] * points[j][2];
+          if (dot > 0.94) edges.push(...points[i], ...points[j]);
+        }
+      }
+
+      const pointBuffer = gl.createBuffer();
+      const edgeBuffer = gl.createBuffer();
+      if (!pointBuffer || !edgeBuffer) {
+        document.getElementById('sphere-state-label').textContent = '3D INITIALIZATION FAILED';
+        showToast('Could not allocate the neural visualization buffers.', 'error');
+        return;
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, pointBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(points.flat()), gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, edgeBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(edges), gl.STATIC_DRAW);
+
+      const positionLocation = gl.getAttribLocation(program, 'aPosition');
+      const timeLocation = gl.getUniformLocation(program, 'uTime');
+      const dragXLocation = gl.getUniformLocation(program, 'uDragX');
+      const dragYLocation = gl.getUniformLocation(program, 'uDragY');
+      const activityLocation = gl.getUniformLocation(program, 'uActivity');
+      const pointModeLocation = gl.getUniformLocation(program, 'uPointMode');
+      const resolutionLocation = gl.getUniformLocation(program, 'uResolution');
+      let dragX = 0;
+      let dragY = 0;
+      let activePointer = null;
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+
+      canvas.addEventListener('pointerdown', event => {
+        activePointer = event.pointerId;
+        lastPointerX = event.clientX;
+        lastPointerY = event.clientY;
+        canvas.setPointerCapture(event.pointerId);
+        canvas.classList.remove('cursor-grab');
+        canvas.classList.add('cursor-grabbing');
+      });
+      canvas.addEventListener('pointermove', event => {
+        if (event.pointerId !== activePointer) return;
+        dragY += (event.clientX - lastPointerX) * 0.008;
+        dragX = Math.max(-1.1, Math.min(1.1, dragX + (event.clientY - lastPointerY) * 0.008));
+        lastPointerX = event.clientX;
+        lastPointerY = event.clientY;
+      });
+      const releasePointer = event => {
+        if (event.pointerId !== activePointer) return;
+        activePointer = null;
+        canvas.classList.remove('cursor-grabbing');
+        canvas.classList.add('cursor-grab');
+      };
+      canvas.addEventListener('pointerup', releasePointer);
+      canvas.addEventListener('pointercancel', releasePointer);
+      canvas.addEventListener('keydown', event => {
+        const step = 0.12;
+        if (event.key === 'ArrowLeft') dragY -= step;
+        else if (event.key === 'ArrowRight') dragY += step;
+        else if (event.key === 'ArrowUp') dragX = Math.max(-1.1, dragX - step);
+        else if (event.key === 'ArrowDown') dragX = Math.min(1.1, dragX + step);
+        else return;
+        event.preventDefault();
+      });
+
+      gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      gl.useProgram(program);
+
+      function render(timestamp) {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width < 1 || rect.height < 1) {
+          requestAnimationFrame(render);
+          return;
+        }
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        const width = Math.max(1, Math.floor(rect.width * pixelRatio));
+        const height = Math.max(1, Math.floor(rect.height * pixelRatio));
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+        }
+        gl.viewport(0, 0, width, height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.useProgram(program);
+        gl.uniform1f(timeLocation, timestamp * 0.001);
+        gl.uniform1f(dragXLocation, dragX);
+        gl.uniform1f(dragYLocation, dragY);
+        gl.uniform1f(activityLocation, appState.aiThinking ? 1 : 0.18);
+        gl.uniform2f(resolutionLocation, width, height);
+        gl.uniform1f(pointModeLocation, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, edgeBuffer);
+        gl.enableVertexAttribArray(positionLocation);
+        gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.LINES, 0, edges.length / 3);
+        gl.uniform1f(pointModeLocation, 1);
+        gl.bindBuffer(gl.ARRAY_BUFFER, pointBuffer);
+        gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.POINTS, 0, points.length);
         requestAnimationFrame(render);
       }
-      render();
+      render(0);
     }
 
     /* ---------------------------------------------------------------------
@@ -1753,10 +2796,10 @@
       });
 
       const titles = {
-        'general-study': ['# general-study', 'Peer-to-peer student collaboration & notes'],
-        'strategy-games': ['# strategy-games', 'Discuss Go joseki, Gomoku forks, and Chess tactics'],
-        'homework-help': ['# homework-help', 'Ask fellow students for study tips and concept reviews'],
-        'system-inbox': ['📩 Direct Messages', 'Private messages and official system notices']
+        'general-study': ['# general-study', 'Local channel history • cloud chat is not connected'],
+        'strategy-games': ['# strategy-games', 'Local channel history • cloud chat is not connected'],
+        'homework-help': ['# homework-help', 'Local channel history • cloud chat is not connected'],
+        'system-inbox': ['📩 Direct Messages', 'Local inbox • messages are not synced between devices']
       };
       document.getElementById('lounge-active-title').textContent = titles[ch][0];
       document.getElementById('lounge-active-desc').textContent = titles[ch][1];
@@ -1769,7 +2812,7 @@
       const container = document.getElementById('lounge-messages');
 
       if (msgs.length === 0) {
-        container.innerHTML = `<div class="text-xs opacity-60 text-center py-10">No messages in this channel yet. Start the student conversation!</div>`;
+        container.innerHTML = `<div class="text-xs opacity-60 text-center py-10">No messages in this local channel yet.</div>`;
       } else {
         container.innerHTML = msgs.map(m => `
           <div class="p-3 rounded-2xl bg-black/20 border border-white/10">
@@ -1786,14 +2829,13 @@
         container.scrollTop = container.scrollHeight;
       }
 
-      // Render strictly human members (including currently logged in student)
       const acc = getStoredAccount();
-      const allHumans = [
-        ...(acc ? [{ name: `${acc.displayName} (You)`, status: 'Active Now', online: true }] : []),
-        ...appState.lounge.members
-      ];
-
-      document.getElementById('lounge-members-list').innerHTML = allHumans.map(member => `
+      const activeSession = acc && sessionStorage.getItem(STORAGE_KEYS.SESSION) === acc.username;
+      const members = activeSession
+        ? [{ name: `${acc.displayName} (You)`, status: 'Active on this device' }]
+        : [];
+      const membersList = document.getElementById('lounge-members-list');
+      membersList.innerHTML = members.length ? members.map(member => `
         <div class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/5 transition">
           <div class="relative">
             <div class="w-8 h-8 rounded-full bg-emerald-500/25 border border-emerald-500/40 flex items-center justify-center text-xs font-bold text-emerald-300">
@@ -1806,7 +2848,7 @@
             <div class="text-[10px] opacity-65 truncate">${escapeHtml(member.status)}</div>
           </div>
         </div>
-      `).join('');
+      `).join('') : `<p class="text-xs opacity-60">No device account is signed in. Other students will appear here only after live cloud chat is configured.</p>`;
     }
 
     function sendLoungeMessage(e) {
