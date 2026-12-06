@@ -21,12 +21,12 @@
     ],
     "extraResources": [
       {
-        "from": "UTSweb",
-        "to": "UTSweb"
+        "from": "web",
+        "to": "web"
       }
     ],
     "directories": {
-      "output": "release"
+      "output": "../release"
     },
     "win": {
       "target": [

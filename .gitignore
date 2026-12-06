@@ -1,3 +1,5 @@
 node_modules/
 release/
 dist/
+UTSfolder/node_modules/
+UTSfolder/release/

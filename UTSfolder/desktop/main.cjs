@@ -43,8 +43,8 @@ ipcMain.handle('uts:ollama-chat', (event, request) => {
 
 function getWebRoot() {
   return app.isPackaged
-    ? path.join(process.resourcesPath, 'UTSweb')
-    : path.resolve(__dirname, '..', 'UTSweb');
+    ? path.join(process.resourcesPath, 'web')
+    : path.resolve(__dirname, '..', 'web');
 }
 
 function startStaticServer() {

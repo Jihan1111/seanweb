@@ -2,7 +2,7 @@
 v4.1 입니다.
 ---
 
-<img src="../.github/asset/img/image.png" width="600" style="margin-left: 30px; border-radius: 15px;">
+<img src="assets/image.png" width="600" style="margin-left: 30px; border-radius: 15px;">
 
 
 이 웹은 작은 미니게임,대화,부드러운 UI를 제공합니다.  

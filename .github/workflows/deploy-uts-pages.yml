@@ -4,9 +4,9 @@ on:
   push:
     branches: [main]
     paths:
-      - "UTSweb/**"
+      - "UTSfolder/web/**"
       - ".github/workflows/deploy-uts-pages.yml"
-      - "scripts/inject-supabase-config.cjs"
+      - "UTSfolder/scripts/inject-supabase-config.cjs"
   workflow_dispatch:
 
 permissions:
@@ -33,11 +33,12 @@ jobs:
           UTS_SUPABASE_URL: ${{ secrets.UTS_SUPABASE_URL }}
           UTS_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.UTS_SUPABASE_PUBLISHABLE_KEY }}
         run: node scripts/inject-supabase-config.cjs
+        working-directory: UTSfolder
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: UTSweb
+          path: UTSfolder/web
 
   deploy:
     environment:
