@@ -1,0 +1,47 @@
+# seanweb
+
+<p align="center">
+  <strong>호기심에서 시작한 아이디어를 직접 탐험해 보세요.</strong><br>
+  인터랙티브 실험과 학습 도구, 웹의 작은 가능성을 모은 프로젝트 컬렉션입니다.
+</p>
+
+<p align="center">
+  <strong>한국어</strong> · <a href="./README_en.md">English</a>
+</p>
+
+<p align="center">
+  <img src="./.github/asset/img/image.png" alt="seanweb 프로젝트 미리보기: Drift, Ultimate Tool for Student, W-axis" width="100%">
+</p>
+
+## 프로젝트 둘러보기
+
+| 프로젝트 | 소개 | 바로가기 |
+| --- | --- | --- |
+| **Drift** | 드래그로 색의 흐름을 만들고, 브러시와 흐름을 조절해 이미지로 저장하는 유체 아트 캔버스입니다. | [Drift 열기](./flowsim/index.html) |
+| **Ultimate Tool for Student (UTS)** | 학생을 위한 웹 앱입니다. 데스크톱 실행기와 설정 안내는 `UTSfolder/`에 있습니다. | [UTS 열기](./UTSfolder/web/index.html) |
+| **W-axis** | 6개 좌표 평면에서 회전하는 테서랙트를 통해 4차원 기하를 탐험합니다. | [W-axis 열기](./fourthdimension/index.html) |
+| **seanweb** | 프로젝트 컬렉션을 한곳에서 둘러볼 수 있는 랜딩 페이지입니다. | [컬렉션 열기](./justweb/index.html) |
+
+## 시작하기
+
+브라우저에서 [`justweb/index.html`](./justweb/index.html)을 열면 전체 프로젝트를 둘러볼 수 있습니다. 각 프로젝트는 독립적으로 실행되는 웹 경험입니다.
+
+UTS 데스크톱 앱을 실행하려면 [`UTSfolder/`](./UTSfolder/)에서 터미널을 열고 다음 명령을 실행하세요.
+
+```powershell
+npm ci
+npm start
+```
+
+데스크톱 테스트와 패키징 명령, 배포 안내는 [UTS 프로젝트 가이드](./UTSfolder/README.md)와 [웹 배포 안내](./UTSfolder/웹_배포_안내.txt)를 참고하세요.
+
+## 저장소 구성
+
+- [`flowsim/`](./flowsim/) — Drift 유체 시뮬레이션
+- [`fourthdimension/`](./fourthdimension/) — W-axis 4차원 기하 탐험
+- [`justweb/`](./justweb/) — seanweb 프로젝트 컬렉션 랜딩 페이지
+- [`UTSfolder/`](./UTSfolder/) — UTS 웹 앱, 데스크톱 앱, 실행기와 설정 안내
+
+---
+
+호기심이 이끄는 곳으로, 마음에 드는 프로젝트부터 시작해 보세요.
