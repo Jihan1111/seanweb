@@ -394,8 +394,9 @@
           </div>
           <div>
             <h1 class="text-xl font-bold tracking-tight">Ultimate Tool for Student</h1>
-            <p class="text-xs opacity-70">Liquid Glass Workspace • Device Locked</p>
+            <p class="text-xs opacity-70">Liquid Glass Workspace</p>
           </div>
+
         </div>
         <button onclick="toggleTheme()" class="liquid-pill p-2.5 rounded-xl text-xs font-medium hover:scale-105 transition" title="Toggle Theme">
           <span id="auth-theme-icon">☀️</span>
@@ -414,7 +415,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider opacity-75 mb-1.5">Student ID / Username</label>
+          <label id="auth-username-label" class="block text-xs font-semibold uppercase tracking-wider opacity-75 mb-1.5">Student ID / Username</label>
           <input type="text" id="auth-username" required placeholder="Enter student handle" class="liquid-input w-full px-4 py-3 rounded-2xl text-sm" />
         </div>
 
@@ -425,6 +426,9 @@
 
         <button type="submit" id="auth-submit-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/25 hover:brightness-110 active:scale-[0.99] transition">
           Register & Launch UTS
+        </button>
+        <button type="button" id="auth-mode-toggle" onclick="toggleAuthMode()" class="hidden w-full py-2 text-xs font-semibold text-emerald-300 hover:text-emerald-200">
+          Already registered? Sign in
         </button>
       </form>
 
@@ -494,6 +498,10 @@
           <select id="topbar-model-select" onchange="handleGlobalModelChange(this.value)" class="bg-transparent text-xs font-mono text-emerald-400 focus:outline-none max-w-[170px] truncate cursor-pointer">
           </select>
         </div>
+
+        <button id="sound-toggle-button" onclick="toggleSoundEffects()" class="liquid-pill p-2.5 rounded-2xl text-xs font-semibold hover:scale-105 transition" title="Toggle sound effects" aria-label="Toggle sound effects" aria-pressed="true">
+          <span id="sound-toggle-icon">🔊</span>
+        </button>
 
         <button onclick="toggleTheme()" class="liquid-pill p-2.5 rounded-2xl text-xs font-semibold hover:scale-105 transition" title="Switch Light / Enhanced Liquid Glass Dark">
           <span id="theme-toggle-icon">☀️</span>
@@ -1023,7 +1031,7 @@
           <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
             <div>
               <h2 class="font-bold text-sm">UTS Student Campus</h2>
-              <p class="text-[11px] text-emerald-400">Local preview • not synced between devices</p>
+              <p id="lounge-connection-status" class="text-[11px] text-emerald-400">Local preview • not synced between devices</p>
             </div>
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
           </div>
@@ -1052,7 +1060,7 @@
             <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-emerald-400 to-sky-400 flex items-center justify-center text-slate-950 font-bold text-xs" id="lounge-self-avatar">S</div>
             <div>
               <div id="lounge-self-name" class="text-xs font-bold">Student</div>
-              <div class="text-[10px] text-emerald-400">This browser • local</div>
+              <div id="lounge-self-status" class="text-[10px] text-emerald-400">This browser • local</div>
             </div>
           </div>
         </div>
@@ -1070,16 +1078,16 @@
         <div id="lounge-messages" class="flex-1 overflow-y-auto space-y-3 pr-2"></div>
 
         <form onsubmit="sendLoungeMessage(event)" class="mt-3 pt-3 border-t border-white/10 flex gap-2">
-          <input type="text" id="lounge-input" placeholder="Write a local channel message..." class="liquid-input flex-1 px-4 py-2.5 rounded-2xl text-sm" />
+          <input type="text" id="lounge-input" placeholder="Write a local channel message..." maxlength="2000" class="liquid-input flex-1 px-4 py-2.5 rounded-2xl text-sm" />
           <button type="submit" class="px-4 py-2.5 rounded-2xl bg-emerald-500 text-slate-950 font-bold text-xs hover:brightness-110 transition">
             Send
           </button>
         </form>
       </div>
 
-      <!-- Right Sidebar: Human Members List (Strictly Zero Bots) -->
+      <!-- Right Sidebar: Presence-backed human members -->
       <div class="lg:col-span-3 liquid-glass rounded-3xl p-4 flex flex-col">
-        <div class="text-[10px] font-bold uppercase tracking-wider opacity-60 mb-3">Current Device Account</div>
+        <div class="text-[10px] font-bold uppercase tracking-wider opacity-60 mb-3">Online Students</div>
         <div id="lounge-members-list" class="space-y-2.5 overflow-y-auto flex-1"></div>
       </div>
     </section>
@@ -1182,6 +1190,27 @@
           </button>
         </div>
       </div>
+
+      <div class="liquid-glass rounded-3xl p-6 space-y-4 lg:col-span-2">
+        <div>
+          <h2 class="text-lg font-bold">Cloud Lounge Connection</h2>
+          <p class="text-xs opacity-70">Enter your Supabase project URL and browser-safe publishable key for local testing. Cloud chat requires the setup SQL and GitHub Pages secrets described in the project setup guide.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold opacity-75 mb-1">Supabase Project URL</label>
+            <input id="settings-supabase-url" type="url" placeholder="https://your-project.supabase.co" class="liquid-input w-full px-3.5 py-2.5 rounded-2xl text-xs font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold opacity-75 mb-1">Supabase Publishable Key</label>
+            <input id="settings-supabase-key" type="password" placeholder="sb_publishable_..." class="liquid-input w-full px-3.5 py-2.5 rounded-2xl text-xs font-mono" />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="saveSupabaseConfig()" class="liquid-pill px-4 py-2.5 rounded-xl text-xs font-bold text-emerald-300 hover:border-emerald-400/50">Save & Connect</button>
+          <span class="text-[11px] opacity-60">This browser only. Never enter a Supabase service-role/secret key.</span>
+        </div>
+      </div>
     </section>
 
     <!-- ========================================================= -->
@@ -1194,7 +1223,7 @@
           🛡️
         </div>
         <h2 class="text-xl font-bold mb-1">Administrator Verification</h2>
-        <p class="text-xs opacity-70 mb-5">Enter administrator credentials to manage device accounts and system broadcasts.</p>
+        <p class="text-xs opacity-70 mb-5">This panel manages local device accounts. Cloud activity is shown only when the signed-in Supabase account has the protected administrator role.</p>
         <div class="space-y-3">
           <input type="password" id="admin-tab-password" placeholder="Administrator Passcode" class="liquid-input w-full px-4 py-3 rounded-2xl text-sm text-center" onkeydown="if(event.key==='Enter'){verifyAdminAccess('admin-tab-password');}" />
           <button onclick="verifyAdminAccess('admin-tab-password')" class="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 hover:brightness-110 transition">
@@ -1243,6 +1272,18 @@
             </button>
           </form>
         </div>
+
+        <div id="cloud-admin-panel" class="hidden lg:col-span-12 liquid-glass rounded-3xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+            <div>
+              <h2 class="text-lg font-bold text-emerald-300">Cloud Activity Monitor</h2>
+              <p class="text-xs opacity-70">Live online status and last-seen records for Supabase accounts.</p>
+            </div>
+            <button onclick="refreshCloudAdminUsers()" class="liquid-pill px-3.5 py-2 rounded-xl text-xs font-bold">Refresh</button>
+          </div>
+          <p id="cloud-admin-status" class="text-xs opacity-65">Loading cloud accounts...</p>
+          <div id="cloud-admin-users-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+        </div>
       </div>
     </section>
   </div>
@@ -1250,6 +1291,8 @@
   <!-- ===================================================================== -->
   <!-- JAVASCRIPT ARCHITECTURE: STATE, AUTH, AI PROVIDERS, SPARRING & GAMES  -->
   <!-- ===================================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>window.UTS_SUPABASE_CONFIG = null;</script>
   <script>
     /* ---------------------------------------------------------------------
        1. CORE APPLICATION STATE & STORAGE KEYS
@@ -1257,6 +1300,8 @@
     const STORAGE_KEYS = {
       ACCOUNT: 'uts_device_account_v4',
       SESSION: 'uts_active_session_v4',
+      CLOUD_DEVICE_USER: 'uts_cloud_device_user_v1',
+      SUPABASE_CONFIG: 'uts_supabase_config_v1',
       SETTINGS: 'uts_ai_settings_v4',
       PATTERNS: 'uts_opponent_patterns_v4',
       LOUNGE: 'uts_lounge_messages_v4',
@@ -1320,7 +1365,8 @@
         geminiKey: '',
         ollamaUrl: 'http://localhost:11434/api/chat',
         glassAlpha: 56,
-        glassBlur: 28
+        glassBlur: 28,
+        soundEffects: true
       },
       sparring: {
         difficulty: 'tactical',
@@ -1342,8 +1388,17 @@
           'homework-help': [],
           'system-inbox': []
         }
+      },
+      cloud: {
+        account: null,
+        user: null,
+        onlineUsers: [],
+        messageChannel: null,
+        presenceChannel: null
       }
     };
+    let supabaseClient = null;
+    let authMode = 'signup';
 
     /* ---------------------------------------------------------------------
        2. INITIALIZATION & TOAST NOTIFICATIONS
@@ -1360,9 +1415,12 @@
       setAiVisualization('sphere');
       updateAiNetworkDestination();
       updateAiActivity('idle', 'Waiting for a user prompt.');
+      installSoundEffects();
+      void initializeSupabase();
       window.addEventListener('pagehide', () => {
         stopVoiceCapture();
         stopSpeechOutput();
+        disconnectCloudChannels();
       });
       renderAiChatHistory();
       renderLounge();
@@ -1421,8 +1479,17 @@
       document.getElementById('settings-groq-key').value = appState.settings.groqKey || '';
       document.getElementById('settings-gemini-key').value = appState.settings.geminiKey || '';
       document.getElementById('settings-ollama-url').value = appState.settings.ollamaUrl || 'http://localhost:11434/api/chat';
+      let supabaseConfig = window.UTS_SUPABASE_CONFIG;
+      try {
+        supabaseConfig = JSON.parse(localStorage.getItem(STORAGE_KEYS.SUPABASE_CONFIG) || 'null') || supabaseConfig;
+      } catch (error) {
+        showToast(`Saved Supabase settings are invalid: ${error.message}`, 'error');
+      }
+      document.getElementById('settings-supabase-url').value = supabaseConfig?.url || '';
+      document.getElementById('settings-supabase-key').value = supabaseConfig?.anonKey || '';
       updateGlassAlpha(appState.settings.glassAlpha);
       updateGlassBlur(appState.settings.glassBlur);
+      updateSoundToggle();
     }
 
     function applyLauncherOptions() {
@@ -1442,6 +1509,80 @@
 
     function saveSettings() {
       localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appState.settings));
+    }
+
+    let soundAudioContext = null;
+    let lastAiScanAudioAt = 0;
+    let aiTelemetryThinking = false;
+
+    function installSoundEffects() {
+      document.addEventListener('click', event => {
+        const target = event.target instanceof Element ? event.target.closest('button,[onclick]') : null;
+        if (!target || target.disabled || target.dataset.sound === 'none') return;
+        playSoundEffect(target.dataset.sound || 'click');
+      }, true);
+    }
+
+    function playSoundEffect(kind = 'click') {
+      if (!appState.settings.soundEffects) return;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+
+      try {
+        soundAudioContext ||= new AudioContext();
+        const context = soundAudioContext;
+        if (context.state === 'suspended') void context.resume();
+        const presets = {
+          click: { start: 720, end: 560, duration: 0.045, volume: 0.035, type: 'sine' },
+          place: { start: 320, end: 520, duration: 0.11, volume: 0.07, type: 'triangle' },
+          aiMove: { start: 440, end: 260, duration: 0.14, volume: 0.06, type: 'triangle' },
+          scan: { start: 840, end: 640, duration: 0.055, volume: 0.022, type: 'sine' },
+          compute: { start: 190, end: 460, duration: 0.2, volume: 0.045, type: 'sine' },
+          complete: { start: 480, end: 720, duration: 0.16, volume: 0.045, type: 'sine' },
+          fly: { start: 240, end: 300, duration: 0.06, volume: 0.025, type: 'triangle' },
+          shoot: { start: 500, end: 260, duration: 0.07, volume: 0.018, type: 'square' }
+        };
+        const preset = presets[kind] || presets.click;
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        const start = context.currentTime;
+        oscillator.type = preset.type;
+        oscillator.frequency.setValueAtTime(preset.start, start);
+        oscillator.frequency.exponentialRampToValueAtTime(preset.end, start + preset.duration);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(preset.volume, start + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + preset.duration);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start(start);
+        oscillator.stop(start + preset.duration);
+      } catch (error) {
+        console.warn('Sound effect could not play:', error);
+      }
+    }
+
+    function playAiScanSound() {
+      const now = performance.now();
+      if (now - lastAiScanAudioAt < 120) return;
+      lastAiScanAudioAt = now;
+      playSoundEffect('scan');
+    }
+
+    function toggleSoundEffects() {
+      appState.settings.soundEffects = !appState.settings.soundEffects;
+      saveSettings();
+      updateSoundToggle();
+      if (appState.settings.soundEffects) playSoundEffect('click');
+    }
+
+    function updateSoundToggle() {
+      const enabled = appState.settings.soundEffects !== false;
+      const button = document.getElementById('sound-toggle-button');
+      const icon = document.getElementById('sound-toggle-icon');
+      if (!button || !icon) return;
+      icon.textContent = enabled ? '🔊' : '🔇';
+      button.title = enabled ? 'Mute sound effects' : 'Enable sound effects';
+      button.setAttribute('aria-pressed', String(enabled));
     }
 
     /* ---------------------------------------------------------------------
@@ -1497,12 +1638,38 @@
     }
 
     function initAuthGate() {
+      if (supabaseClient) {
+        const overlay = document.getElementById('auth-overlay');
+        const statusBox = document.getElementById('auth-device-status');
+        const modeToggle = document.getElementById('auth-mode-toggle');
+        if (localStorage.getItem(STORAGE_KEYS.CLOUD_DEVICE_USER)) authMode = 'signin';
+        if (appState.cloud.account) {
+          overlay.classList.add('hidden');
+          updateUserHeader(appState.cloud.account);
+          return;
+        }
+
+        overlay.classList.remove('hidden');
+        modeToggle.classList.remove('hidden');
+        updateAuthModeUI();
+        statusBox.className = 'mb-5 p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-xs';
+        statusBox.textContent = authMode === 'signup'
+          ? 'Create a cloud account to join live student channels. Use an email address and a password of at least six characters.'
+          : 'Sign in with your cloud account to load your profile and live student channels.';
+        renderLounge();
+        return;
+      }
+
       const account = getStoredAccount();
       const session = sessionStorage.getItem(STORAGE_KEYS.SESSION);
       const overlay = document.getElementById('auth-overlay');
       const statusBox = document.getElementById('auth-device-status');
       const nameGroup = document.getElementById('auth-name-group');
       const submitBtn = document.getElementById('auth-submit-btn');
+      document.getElementById('auth-mode-toggle').classList.add('hidden');
+      document.getElementById('auth-username').type = 'text';
+      document.getElementById('auth-username-label').textContent = 'Student ID / Username';
+      document.getElementById('auth-username').placeholder = 'Enter student handle';
 
       if (account && session === account.username && !account.banned) {
         overlay.classList.add('hidden');
@@ -1533,20 +1700,96 @@
       }
     }
 
-    function handleAuthSubmit(e) {
+    function updateAuthModeUI() {
+      if (!supabaseClient) return;
+      const signup = authMode === 'signup';
+      const nameGroup = document.getElementById('auth-name-group');
+      const userInput = document.getElementById('auth-username');
+      const statusBox = document.getElementById('auth-device-status');
+      nameGroup.classList.toggle('hidden', !signup);
+      userInput.type = 'email';
+      userInput.autocomplete = 'email';
+      userInput.readOnly = false;
+      userInput.placeholder = 'you@example.com';
+      document.getElementById('auth-username-label').textContent = 'Email Address';
+      document.getElementById('auth-submit-btn').textContent = signup ? 'Create Cloud Account' : 'Sign In';
+      document.getElementById('auth-mode-toggle').textContent = signup
+        ? 'Already registered? Sign in'
+        : 'New here? Create an account';
+      document.getElementById('auth-password').autocomplete = signup ? 'new-password' : 'current-password';
+      if (statusBox) {
+        statusBox.textContent = signup
+          ? 'Create a cloud account to join live student channels. Use an email address and a password of at least six characters.'
+          : 'Sign in with your cloud account to load your profile and live student channels.';
+      }
+    }
+
+    function toggleAuthMode() {
+      if (!supabaseClient) return;
+      authMode = authMode === 'signup' ? 'signin' : 'signup';
+      document.getElementById('auth-password').value = '';
+      updateAuthModeUI();
+    }
+
+    async function handleAuthSubmit(e) {
       e.preventDefault();
       const password = document.getElementById('auth-password').value.trim();
       const username = document.getElementById('auth-username').value.trim();
       const displayName = document.getElementById('auth-display-name').value.trim() || username;
 
-      // Special reset sequence entered in login password field wipes all device accounts
+      // The reset sequence clears this browser's account links, not remote Supabase users.
       if (password === _0x9a2f) {
+        if (supabaseClient && appState.cloud.user) {
+          const { error } = await supabaseClient.auth.signOut();
+          if (error) {
+            showToast(`Could not sign out the cloud account: ${error.message}`, 'error');
+            return;
+          }
+        }
         localStorage.removeItem(STORAGE_KEYS.ACCOUNT);
+        localStorage.removeItem(STORAGE_KEYS.CLOUD_DEVICE_USER);
         sessionStorage.removeItem(STORAGE_KEYS.SESSION);
         document.getElementById('auth-password').value = '';
-        showToast('Device account registry cleared. You may register a new account.', 'warn');
+        showToast('This device’s account lock was cleared. Cloud accounts remain in Supabase Auth.', 'warn');
         initAuthGate();
         renderAdminAccounts();
+        return;
+      }
+
+      if (supabaseClient) {
+        const lockedUserId = localStorage.getItem(STORAGE_KEYS.CLOUD_DEVICE_USER);
+        if (authMode === 'signup' && lockedUserId) {
+          showToast('This device is already linked to a cloud account. Sign in to that account or clear the device lock first.', 'error');
+          return;
+        }
+        if (!username || !password || (authMode === 'signup' && !displayName)) {
+          showToast('Enter your email, password, and display name to continue.', 'error');
+          return;
+        }
+        try {
+          const result = authMode === 'signup'
+            ? await supabaseClient.auth.signUp({
+                email: username,
+                password,
+                options: { data: { display_name: displayName } }
+              })
+            : await supabaseClient.auth.signInWithPassword({ email: username, password });
+          if (result.error) throw result.error;
+          if (authMode === 'signup' && !result.data.session && result.data.user?.id) {
+            localStorage.setItem(STORAGE_KEYS.CLOUD_DEVICE_USER, result.data.user.id);
+          }
+          if (result.data.session) {
+            await applySupabaseSession(result.data.session);
+          } else if (authMode === 'signup') {
+            showToast('Account created. Check your email to confirm it, then sign in.', 'info');
+            authMode = 'signin';
+            updateAuthModeUI();
+          } else {
+            showToast('Sign-in completed, but no session was returned. Check your Supabase Auth settings.', 'error');
+          }
+        } catch (error) {
+          showToast(`Cloud authentication failed: ${error.message || 'unknown error'}`, 'error');
+        }
         return;
       }
 
@@ -1584,14 +1827,166 @@
       }
     }
 
+    function saveSupabaseConfig() {
+      const url = document.getElementById('settings-supabase-url').value.trim();
+      const anonKey = document.getElementById('settings-supabase-key').value.trim();
+      if (!url && !anonKey) {
+        if (window.UTS_SUPABASE_CONFIG) {
+          showToast('Hosted Supabase settings are managed by the deployment. Enter a local override to change them.', 'warn');
+          return;
+        }
+        localStorage.removeItem(STORAGE_KEYS.SUPABASE_CONFIG);
+        showToast('Local Supabase configuration cleared. Reloading in local mode.', 'info');
+        window.location.reload();
+        return;
+      }
+      if (!url || !anonKey) {
+        showToast('Enter both the Supabase project URL and publishable key.', 'error');
+        return;
+      }
+      try {
+        const parsedUrl = new URL(url);
+        const isLocalHttp = parsedUrl.protocol === 'http:' &&
+          ['localhost', '127.0.0.1'].includes(parsedUrl.hostname);
+        if (parsedUrl.protocol !== 'https:' && !isLocalHttp) {
+          showToast('Use an HTTPS Supabase URL (HTTP is allowed only for localhost).', 'error');
+          return;
+        }
+      } catch {
+        showToast('Enter a valid Supabase project URL.', 'error');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.SUPABASE_CONFIG, JSON.stringify({ url, anonKey }));
+      showToast('Supabase settings saved on this browser. Reloading to connect.', 'info');
+      window.location.reload();
+    }
+
+    async function initializeSupabase() {
+      let config;
+      try {
+        config = JSON.parse(localStorage.getItem(STORAGE_KEYS.SUPABASE_CONFIG) || 'null') || window.UTS_SUPABASE_CONFIG;
+      } catch (error) {
+        showToast(`Saved Supabase settings are invalid: ${error.message}`, 'error');
+        return;
+      }
+      if (!config?.url || !config.anonKey) return;
+      if (!window.supabase?.createClient) {
+        showToast('Supabase SDK did not load. Check your internet connection and reload.', 'error');
+        return;
+      }
+
+      try {
+        supabaseClient = window.supabase.createClient(config.url, config.anonKey);
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        supabaseClient.auth.onAuthStateChange((event, session) => {
+          if (event === 'SIGNED_OUT') {
+            setTimeout(() => void clearSupabaseSession(), 0);
+          } else if (session && (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED')) {
+            setTimeout(() => {
+              void applySupabaseSession(session).catch((sessionError) => {
+                showToast(`Cloud profile could not load: ${sessionError.message || 'unknown error'}`, 'error');
+              });
+            }, 0);
+          }
+        });
+        if (data.session) {
+          await applySupabaseSession(data.session);
+        } else {
+          initAuthGate();
+          renderLounge();
+        }
+      } catch (error) {
+        supabaseClient = null;
+        showToast(`Cloud connection failed: ${error.message || 'check Supabase configuration'}`, 'error');
+        initAuthGate();
+      }
+    }
+
+    async function applySupabaseSession(session) {
+      if (!supabaseClient || !session?.user) return;
+      if (appState.cloud.account?.id === session.user.id) return;
+      const user = session.user;
+      const lockedUserId = localStorage.getItem(STORAGE_KEYS.CLOUD_DEVICE_USER);
+      if (lockedUserId && lockedUserId !== user.id) {
+        await supabaseClient.auth.signOut();
+        throw new Error('This device is linked to a different cloud account. Clear its device lock before switching accounts.');
+      }
+      const fallbackName = user.user_metadata?.display_name || user.email?.split('@')[0] || 'Student';
+      let { data: profile, error } = await supabaseClient
+        .from('uts_profiles')
+        .select('display_name, is_admin')
+        .eq('user_id', user.id)
+        .maybeSingle();
+      if (error) throw error;
+      if (!profile) {
+        const result = await supabaseClient
+          .from('uts_profiles')
+          .insert({ user_id: user.id, display_name: fallbackName })
+          .select('display_name, is_admin')
+          .single();
+        if (result.error) throw result.error;
+        profile = result.data;
+      }
+
+      if (!lockedUserId) {
+        localStorage.setItem(STORAGE_KEYS.CLOUD_DEVICE_USER, user.id);
+      }
+      appState.cloud.user = user;
+      appState.cloud.account = {
+        id: user.id,
+        email: user.email,
+        username: user.email,
+        displayName: profile.display_name,
+        isAdmin: profile.is_admin === true
+      };
+      const { error: lastSeenError } = await supabaseClient.rpc('uts_touch_last_seen');
+      if (lastSeenError) {
+        showToast(`Cloud last-seen status could not update: ${lastSeenError.message}`, 'error');
+      }
+      document.getElementById('auth-password').value = '';
+      document.getElementById('auth-overlay').classList.add('hidden');
+      updateUserHeader(appState.cloud.account);
+      try {
+        await connectCloudPresence();
+      } catch (error) {
+        showToast(`Live presence could not start: ${error.message || 'network error'}`, 'error');
+      }
+      selectLoungeChannel(appState.lounge.activeChannel);
+      showToast(`Welcome, ${profile.display_name}. Live chat is connected.`, 'info');
+    }
+
+    async function clearSupabaseSession() {
+      disconnectCloudChannels();
+      appState.cloud.user = null;
+      appState.cloud.account = null;
+      appState.cloud.onlineUsers = [];
+      renderCloudAdminUsers();
+      authMode = 'signin';
+      initAuthGate();
+      renderLounge();
+    }
+
     function updateUserHeader(account) {
       document.getElementById('header-username').textContent = account.displayName;
       document.getElementById('lounge-self-name').textContent = account.displayName;
       document.getElementById('lounge-self-avatar').textContent = account.displayName.charAt(0).toUpperCase();
+      document.getElementById('lounge-self-status').textContent = account.id
+        ? 'Cloud account • live'
+        : 'This browser • local';
       renderLounge();
     }
 
-    function logoutSession() {
+    async function logoutSession() {
+      if (supabaseClient && appState.cloud.user) {
+        try {
+          const { error } = await supabaseClient.auth.signOut();
+          if (error) showToast(`Sign out failed: ${error.message}`, 'error');
+        } catch (error) {
+          showToast(`Sign out failed: ${error.message || 'network error'}`, 'error');
+        }
+        return;
+      }
       sessionStorage.removeItem(STORAGE_KEYS.SESSION);
       document.getElementById('auth-password').value = '';
       initAuthGate();
@@ -1619,13 +2014,14 @@
       appState.adminUnlocked = false;
       document.getElementById('admin-lock-gate').classList.remove('hidden');
       document.getElementById('admin-dashboard-content').classList.add('hidden');
-      if (!sessionStorage.getItem(STORAGE_KEYS.SESSION)) {
+      if (!sessionStorage.getItem(STORAGE_KEYS.SESSION) && !appState.cloud.user) {
         initAuthGate();
       }
     }
 
     function renderAdminAccounts() {
       const container = document.getElementById('admin-accounts-list');
+      void renderCloudAdminUsers();
       const acc = getStoredAccount();
       if (!acc) {
         container.innerHTML = `<div class="p-4 rounded-2xl bg-black/20 border border-white/10 text-xs opacity-75">No student account is currently registered on this device.</div>`;
@@ -1652,6 +2048,53 @@
       `;
     }
 
+    async function refreshCloudAdminUsers() {
+      await renderCloudAdminUsers();
+    }
+
+    async function renderCloudAdminUsers() {
+      const panel = document.getElementById('cloud-admin-panel');
+      const status = document.getElementById('cloud-admin-status');
+      const container = document.getElementById('cloud-admin-users-list');
+      if (!panel || !status || !container) return;
+      const isCloudAdmin = Boolean(
+        appState.adminUnlocked && appState.cloud.account?.isAdmin && supabaseClient
+      );
+      panel.classList.toggle('hidden', !isCloudAdmin);
+      if (!isCloudAdmin) {
+        container.replaceChildren();
+        return;
+      }
+
+      status.textContent = 'Loading cloud accounts...';
+      const { data, error } = await supabaseClient.rpc('uts_admin_list_users');
+      if (error) {
+        status.textContent = 'Cloud activity could not be loaded.';
+        container.replaceChildren();
+        showToast(`Cloud admin list failed: ${error.message}`, 'error');
+        return;
+      }
+
+      const onlineIds = new Set(appState.cloud.onlineUsers.map(user => user.id));
+      status.textContent = `${data.length} account${data.length === 1 ? '' : 's'} • ${onlineIds.size} currently online`;
+      container.innerHTML = data.map(user => {
+        const online = onlineIds.has(user.user_id);
+        const lastSeen = user.last_seen_at
+          ? new Date(user.last_seen_at).toLocaleString()
+          : 'Never';
+        return `
+          <div class="p-4 rounded-2xl bg-black/20 border border-white/10">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-sm truncate">${escapeHtml(user.display_name)}</span>
+              <span class="text-[10px] px-2 py-1 rounded-full ${online ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 opacity-70'}">${online ? 'ONLINE' : 'OFFLINE'}</span>
+            </div>
+            <p class="text-[10px] opacity-60 font-mono mt-2 break-all">${escapeHtml(user.user_id)}</p>
+            <p class="text-[11px] opacity-70 mt-2">Last seen: ${escapeHtml(lastSeen)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
     function adminToggleBan() {
       const acc = getStoredAccount();
       if (!acc) return;
@@ -1661,11 +2104,24 @@
       showToast(acc.banned ? 'Account suspended.' : 'Account restored.', 'warn');
     }
 
-    function adminWipeAllAccounts() {
+    async function adminWipeAllAccounts() {
+      if (supabaseClient && appState.cloud.user) {
+        try {
+          const { error } = await supabaseClient.auth.signOut();
+          if (error) {
+            showToast(`Could not sign out the cloud account: ${error.message}`, 'error');
+            return;
+          }
+        } catch (error) {
+          showToast(`Could not sign out the cloud account: ${error.message || 'network error'}`, 'error');
+          return;
+        }
+      }
       localStorage.removeItem(STORAGE_KEYS.ACCOUNT);
+      localStorage.removeItem(STORAGE_KEYS.CLOUD_DEVICE_USER);
       sessionStorage.removeItem(STORAGE_KEYS.SESSION);
       renderAdminAccounts();
-      showToast('All device accounts wiped. Registration unlocked.', 'warn');
+      showToast('Local account links cleared. Supabase Auth accounts were not deleted.', 'warn');
     }
 
     function adminSendDirectMessage(e) {
@@ -1684,7 +2140,7 @@
       document.getElementById('admin-dm-body').value = '';
       document.getElementById('dm-unread-badge').classList.remove('hidden');
       renderLounge();
-      showToast('Direct Message delivered to Student Lounge inbox.', 'info');
+      showToast('Message saved to this browser’s local inbox.', 'info');
     }
 
     /* ---------------------------------------------------------------------
@@ -1983,6 +2439,7 @@
       if (typeof options.prompt !== 'string') input.value = '';
       appState.aiHistory.push({ role: 'user', content: prompt });
       appState.aiThinking = true;
+      playSoundEffect('compute');
       document.getElementById('sphere-state-label').textContent = 'SYNAPSE: COMPUTING...';
       setAiConnectionStatus('Connecting...');
       renderAiChatHistory();
@@ -2092,6 +2549,7 @@
       }
 
       appState.aiThinking = false;
+      playSoundEffect(requestFailed ? 'click' : 'complete');
       document.getElementById('sphere-state-label').textContent = 'SYNAPSE: IDLE';
       setAiConnectionStatus(requestFailed ? 'Request failed' : 'Connected');
       if (!requestFailed) {
@@ -2782,6 +3240,167 @@
     /* ---------------------------------------------------------------------
        8. STUDENT LOUNGE (DISCORD-STYLE, STRICTLY ZERO BOTS)
     --------------------------------------------------------------------- */
+    function disconnectCloudChannels() {
+      disconnectCloudMessageChannel();
+      if (appState.cloud.presenceChannel) {
+        void appState.cloud.presenceChannel.unsubscribe();
+        appState.cloud.presenceChannel = null;
+      }
+    }
+
+    function disconnectCloudMessageChannel() {
+      if (!appState.cloud.messageChannel) return;
+      void appState.cloud.messageChannel.unsubscribe();
+      appState.cloud.messageChannel = null;
+    }
+
+    async function connectCloudPresence() {
+      if (!supabaseClient || !appState.cloud.user) return;
+      if (appState.cloud.presenceChannel) {
+        await appState.cloud.presenceChannel.unsubscribe();
+      }
+
+      const { id } = appState.cloud.user;
+      const channel = supabaseClient.channel('uts-online-users', {
+        config: { private: true, presence: { key: id } }
+      });
+      appState.cloud.presenceChannel = channel;
+      channel.on('presence', { event: 'sync' }, () => {
+        void syncCloudPresence(channel, id).catch((error) => {
+          showToast(`Could not refresh online students: ${error.message || 'network error'}`, 'error');
+        });
+      });
+      channel.subscribe(async (status) => {
+        if (status === 'SUBSCRIBED') {
+          try {
+            const { error } = await channel.track({ user_id: id });
+            if (error) showToast(`Presence could not start: ${error.message}`, 'error');
+          } catch (error) {
+            showToast(`Presence could not start: ${error.message || 'network error'}`, 'error');
+          }
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          showToast('Live presence failed. Check the Supabase Realtime policies and connection.', 'error');
+        }
+      });
+    }
+
+    async function syncCloudPresence(channel, currentUserId) {
+      const userIds = [...new Set(
+        Object.values(channel.presenceState())
+          .flat()
+          .map((presence) => presence.user_id)
+          .filter(Boolean)
+      )];
+      if (userIds.length === 0) {
+        appState.cloud.onlineUsers = [];
+        renderLounge();
+        return;
+      }
+
+      const { data, error } = await supabaseClient
+        .from('uts_profiles')
+        .select('user_id, display_name')
+        .in('user_id', userIds);
+      if (error) throw error;
+      const profiles = new Map(data.map((profile) => [profile.user_id, profile.display_name]));
+      const uniqueUsers = new Map();
+      for (const userId of userIds) {
+        const displayName = profiles.get(userId);
+        if (displayName) {
+          uniqueUsers.set(userId, {
+            id: userId,
+            name: displayName,
+            status: userId === currentUserId ? 'Online • You' : 'Online'
+          });
+        }
+      }
+      appState.cloud.onlineUsers = [...uniqueUsers.values()];
+      renderLounge();
+      if (appState.adminUnlocked) void renderCloudAdminUsers();
+    }
+
+    function mapCloudMessage(row, senderName) {
+      return {
+        id: row.id,
+        sender: senderName || 'Student',
+        senderId: row.sender_id,
+        role: 'Student',
+        time: new Date(row.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        text: row.content
+      };
+    }
+
+    async function loadCloudMessages(channelName) {
+      const { data, error } = await supabaseClient
+        .from('uts_messages')
+        .select('id, channel, sender_id, content, created_at, sender:uts_profiles!uts_messages_sender_profile_fkey(display_name)')
+        .eq('channel', channelName)
+        .order('created_at', { ascending: true })
+        .limit(100);
+      if (error) throw error;
+      if (appState.lounge.activeChannel !== channelName) return;
+      appState.lounge.channels[channelName] = data.map((row) =>
+        mapCloudMessage(row, row.sender?.display_name)
+      );
+      renderLounge();
+    }
+
+    async function handleRealtimeCloudMessage(row) {
+      if (appState.lounge.channels[row.channel]?.some((message) => message.id === row.id)) return;
+      let senderName = appState.cloud.account?.id === row.sender_id
+        ? appState.cloud.account.displayName
+        : '';
+      if (!senderName) {
+        const { data, error } = await supabaseClient
+          .from('uts_profiles')
+          .select('display_name')
+          .eq('user_id', row.sender_id)
+          .maybeSingle();
+        if (error) {
+          showToast(`Could not load a sender profile: ${error.message}`, 'error');
+          return;
+        }
+        senderName = data?.display_name || 'Student';
+      }
+      if (!appState.lounge.channels[row.channel]) return;
+      appState.lounge.channels[row.channel].push(mapCloudMessage(row, senderName));
+      if (appState.lounge.activeChannel === row.channel) renderLounge();
+    }
+
+    async function connectCloudMessages(channelName) {
+      if (!supabaseClient || !appState.cloud.user || channelName === 'system-inbox') return;
+      try {
+        if (appState.cloud.messageChannel) {
+          await appState.cloud.messageChannel.unsubscribe();
+        }
+
+        const channel = supabaseClient
+          .channel(`uts-room-${channelName}`, { config: { private: true } })
+          .on('postgres_changes', {
+            event: 'INSERT',
+            schema: 'public',
+            table: 'uts_messages',
+            filter: `channel=eq.${channelName}`
+          }, (payload) => {
+            void handleRealtimeCloudMessage(payload.new).catch((error) => {
+              showToast(`Could not process a live message: ${error.message || 'unknown error'}`, 'error');
+            });
+          });
+        appState.cloud.messageChannel = channel;
+        channel.subscribe((status) => {
+          if (status === 'SUBSCRIBED') {
+            void loadCloudMessages(channelName).catch((error) => {
+              showToast(`Could not load cloud messages: ${error.message}`, 'error');
+            });
+          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+            showToast('Live channel failed. Check Supabase Realtime and database policies.', 'error');
+          }
+        });
+      } catch (error) {
+        showToast(`Could not join live channel: ${error.message || 'network error'}`, 'error');
+      }
+    }
+
     function selectLoungeChannel(ch) {
       appState.lounge.activeChannel = ch;
       if (ch === 'system-inbox') {
@@ -2795,14 +3414,27 @@
         }
       });
 
+      const liveChannel = Boolean(supabaseClient && appState.cloud.account && ch !== 'system-inbox');
       const titles = {
-        'general-study': ['# general-study', 'Local channel history • cloud chat is not connected'],
-        'strategy-games': ['# strategy-games', 'Local channel history • cloud chat is not connected'],
-        'homework-help': ['# homework-help', 'Local channel history • cloud chat is not connected'],
-        'system-inbox': ['📩 Direct Messages', 'Local inbox • messages are not synced between devices']
+        'general-study': '# general-study',
+        'strategy-games': '# strategy-games',
+        'homework-help': '# homework-help',
+        'system-inbox': '📩 Direct Messages'
       };
-      document.getElementById('lounge-active-title').textContent = titles[ch][0];
-      document.getElementById('lounge-active-desc').textContent = titles[ch][1];
+      document.getElementById('lounge-active-title').textContent = titles[ch];
+      document.getElementById('lounge-active-desc').textContent = ch === 'system-inbox'
+        ? 'Local inbox • messages are not synced between devices'
+        : liveChannel
+          ? 'Live cloud channel • Supabase Realtime'
+          : 'Local channel history • cloud chat is not connected';
+      document.getElementById('lounge-input').placeholder = liveChannel
+        ? 'Write a live channel message...'
+        : 'Write a local channel message...';
+      if (liveChannel) {
+        void connectCloudMessages(ch);
+      } else {
+        disconnectCloudMessageChannel();
+      }
       renderLounge();
     }
 
@@ -2812,7 +3444,8 @@
       const container = document.getElementById('lounge-messages');
 
       if (msgs.length === 0) {
-        container.innerHTML = `<div class="text-xs opacity-60 text-center py-10">No messages in this local channel yet.</div>`;
+        const isLiveChannel = Boolean(supabaseClient && appState.cloud.account && ch !== 'system-inbox');
+        container.innerHTML = `<div class="text-xs opacity-60 text-center py-10">${isLiveChannel ? 'No messages in this channel yet.' : 'No messages in this local channel yet.'}</div>`;
       } else {
         container.innerHTML = msgs.map(m => `
           <div class="p-3 rounded-2xl bg-black/20 border border-white/10">
@@ -2821,7 +3454,7 @@
                 <span class="font-bold text-xs text-emerald-400">${escapeHtml(m.sender)}</span>
                 <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 opacity-75">${escapeHtml(m.role)}</span>
               </div>
-              <span class="text-[10px] opacity-55 font-mono">${m.time}</span>
+              <span class="text-[10px] opacity-55 font-mono">${escapeHtml(m.time)}</span>
             </div>
             <p class="text-xs leading-relaxed">${escapeHtml(m.text)}</p>
           </div>
@@ -2829,11 +3462,23 @@
         container.scrollTop = container.scrollHeight;
       }
 
-      const acc = getStoredAccount();
-      const activeSession = acc && sessionStorage.getItem(STORAGE_KEYS.SESSION) === acc.username;
-      const members = activeSession
-        ? [{ name: `${acc.displayName} (You)`, status: 'Active on this device' }]
-        : [];
+      const cloudAccount = appState.cloud.account;
+      const acc = cloudAccount || getStoredAccount();
+      const activeSession = cloudAccount || (acc && sessionStorage.getItem(STORAGE_KEYS.SESSION) === acc.username);
+      const liveConnection = Boolean(supabaseClient && cloudAccount);
+      document.getElementById('lounge-connection-status').textContent = liveConnection
+        ? 'Live chat • Supabase Realtime'
+        : supabaseClient
+          ? 'Sign in to join live chat'
+          : 'Local preview • not synced between devices';
+      document.getElementById('lounge-self-status').textContent = cloudAccount
+        ? 'Cloud account • live'
+        : 'This browser • local';
+      const members = cloudAccount
+        ? appState.cloud.onlineUsers
+        : activeSession
+          ? [{ name: `${acc.displayName} (You)`, status: 'Active on this device' }]
+          : [];
       const membersList = document.getElementById('lounge-members-list');
       membersList.innerHTML = members.length ? members.map(member => `
         <div class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/5 transition">
@@ -2848,21 +3493,48 @@
             <div class="text-[10px] opacity-65 truncate">${escapeHtml(member.status)}</div>
           </div>
         </div>
-      `).join('') : `<p class="text-xs opacity-60">No device account is signed in. Other students will appear here only after live cloud chat is configured.</p>`;
+      `).join('') : `<p class="text-xs opacity-60">${cloudAccount ? 'No students are online yet.' : supabaseClient ? 'Sign in to see students who are online.' : 'No device account is signed in. Other students appear after cloud chat is configured.'}</p>`;
     }
 
-    function sendLoungeMessage(e) {
+    async function sendLoungeMessage(e) {
       e.preventDefault();
       const input = document.getElementById('lounge-input');
       const text = input.value.trim();
       if (!text) return;
+      if (text.length > 2000) {
+        showToast('Messages must be 2,000 characters or fewer.', 'error');
+        return;
+      }
+
+      const ch = appState.lounge.activeChannel;
+      if (supabaseClient && appState.cloud.user && ch !== 'system-inbox') {
+        try {
+          const { data, error } = await supabaseClient
+            .from('uts_messages')
+            .insert({ channel: ch, sender_id: appState.cloud.user.id, content: text })
+            .select('id, channel, sender_id, content, created_at')
+            .single();
+          if (error) throw error;
+          if (!appState.lounge.channels[ch].some((message) => message.id === data.id)) {
+            appState.lounge.channels[ch].push(
+              mapCloudMessage(data, appState.cloud.account.displayName)
+            );
+          }
+          input.value = '';
+          renderLounge();
+        } catch (error) {
+          showToast(`Message could not be sent: ${error.message || 'network error'}`, 'error');
+          return;
+        }
+        return;
+      }
+
       const acc = getStoredAccount();
       const sender = acc ? acc.displayName : 'Student';
-      const ch = appState.lounge.activeChannel;
       appState.lounge.channels[ch].push({
         id: Date.now(),
         sender,
-        role: 'Verified Student',
+        role: 'Student',
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         text
       });
@@ -2995,6 +3667,9 @@
     }
 
     function setAiTelemetryStatus(thinking, thought, nodes = 0, adaptPct = 0) {
+      if (thinking && !aiTelemetryThinking) playSoundEffect('compute');
+      else if (!thinking && aiTelemetryThinking) playSoundEffect('complete');
+      aiTelemetryThinking = thinking;
       const badge = document.getElementById('ai-thinking-badge');
       badge.textContent = thinking ? 'SCANNING NODES...' : 'Idle';
       badge.className = thinking
@@ -3088,7 +3763,7 @@
           }
 
           intersections += `
-            <button type="button"
+            <button type="button" data-sound="none"
               onclick="${onClickFnName}(${r}, ${c})"
               style="position:absolute; left:${left}%; top:${top}%; width:${stonePct}%; height:${stonePct}%; transform:translate(-50%, -50%);"
               class="flex items-center justify-center cursor-pointer focus:outline-none z-10"
@@ -3153,6 +3828,7 @@
 
       const player = gomokuState.turn;
       gomokuState.board[r][c] = player;
+      playSoundEffect('place');
       gomokuState.lastMove = { r, c };
 
       if (player === 1) {
@@ -3236,6 +3912,7 @@
         }
         gomokuState.blinking = [topNodes[step % topNodes.length]];
         renderGomoku();
+        playAiScanSound();
         step++;
 
         if (step >= 5) {
@@ -3243,6 +3920,7 @@
           gomokuState.blinking = [];
           const chosen = topNodes[0];
           gomokuState.board[chosen.r][chosen.c] = 2;
+          playSoundEffect('aiMove');
           gomokuState.lastMove = { r: chosen.r, c: chosen.c };
           setAiTelemetryStatus(false, `Committed White stone at (${chosen.r + 1}, ${chosen.c + 1}) with adaptive sector weighting.`, candidates.length, adaptBonus);
           logGameEvent(`AI White placed at (${chosen.r + 1}, ${chosen.c + 1})`);
@@ -3408,6 +4086,7 @@
       }
 
       goState.board = res.board;
+      playSoundEffect('place');
       goState.captures[player] += res.capturedCount;
       goState.lastMove = { r, c };
       goState.passes = 0;
@@ -3484,12 +4163,14 @@
         }
         goState.blinking = [top[step % top.length]];
         renderGo();
+        playAiScanSound();
         step++;
         if (step >= 5) {
           clearInterval(timer);
           goState.blinking = [];
           const best = top[0];
           goState.board = best.sim.board;
+          playSoundEffect('aiMove');
           goState.captures[2] += best.sim.capturedCount;
           goState.lastMove = { r: best.r, c: best.c };
           goState.passes = 0;
@@ -3546,7 +4227,7 @@
       const blinkSet = new Set(chessState.blinkingSquares.map(s => `${s.r},${s.c}`));
       const validSet = new Set(chessState.validTargets.map(m => `${m.toR},${m.toC}`));
 
-      let html = `<div class="grid grid-cols-8 w-full max-w-[490px] aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/20">`;
+      let html = `<div class="grid grid-cols-8 aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/20" style="width:min(640px, calc(100vw - 48px));">`;
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
           const isLight = (r + c) % 2 === 0;
@@ -3556,7 +4237,7 @@
           const isBlink = blinkSet.has(`${r},${c}`);
 
           html += `
-            <button type="button" onclick="handleChessSquareClick(${r}, ${c})"
+            <button type="button" data-sound="none" onclick="handleChessSquareClick(${r}, ${c})"
               class="relative flex items-center justify-center text-3xl sm:text-4xl select-none transition
               ${isLight ? 'chess-sq-light' : 'chess-sq-dark'}
               ${isSel ? 'chess-sq-selected' : ''}
@@ -3655,6 +4336,7 @@
 
       const move = chessState.validTargets.find(m => m.toR === r && m.toC === c);
       if (move) {
+        playSoundEffect('place');
         const captured = chessState.board[r][c];
         chessState.board = applyChessMove(chessState.board, move);
         chessState.selected = null;
@@ -3685,6 +4367,7 @@
 
       const piece = chessState.board[r][c];
       if (piece && piece.startsWith(chessState.turn)) {
+        playSoundEffect('click');
         chessState.selected = { r, c };
         chessState.validTargets = getPseudoChessMoves(chessState.board, r, c);
       } else {
@@ -3744,6 +4427,7 @@
         const cand = top[step % top.length].move;
         chessState.blinkingSquares = [{ r: cand.fromR, c: cand.fromC }, { r: cand.toR, c: cand.toC }];
         renderChess();
+        playAiScanSound();
         step++;
 
         if (step >= 5) {
@@ -3752,6 +4436,7 @@
           const bestMove = top[0].move;
           const captured = chessState.board[bestMove.toR][bestMove.toC];
           chessState.board = applyChessMove(chessState.board, bestMove);
+          playSoundEffect('aiMove');
           chessState.turn = 'w';
           setAiTelemetryStatus(false, `Executed ${String.fromCharCode(97 + bestMove.toC)}${8 - bestMove.toR} after evaluating ${nodesEvaluated} nodes.`, nodesEvaluated, 18);
           logGameEvent(`AI Black moved to ${String.fromCharCode(97 + bestMove.toC)}${8 - bestMove.toR}`);
@@ -3802,7 +4487,10 @@
         frame: 0
       };
 
-      const onKeyDown = e => { state.keys[e.key] = true; };
+      const onKeyDown = e => {
+        state.keys[e.key] = true;
+        if (!e.repeat && ['ArrowLeft', 'ArrowRight', 'a', 'A', 'd', 'D'].includes(e.key)) playSoundEffect('fly');
+      };
       const onKeyUp = e => { state.keys[e.key] = false; };
       window.addEventListener('keydown', onKeyDown);
       window.addEventListener('keyup', onKeyUp);
@@ -3835,6 +4523,7 @@
         // Auto fire
         if (state.frame % 11 === 0) {
           state.bullets.push({ x: state.player.x, y: state.player.y - 22, vy: -9 });
+          if (state.frame % 33 === 0) playSoundEffect('shoot');
         }
 
         // Spawn adaptive enemies biased toward player's favored lane
@@ -3939,6 +4628,7 @@
 
         if (state.hp <= 0) {
           state.running = false;
+          setAiTelemetryStatus(false, 'Flight simulation ended.', state.enemies.length, 22);
           recordMatchCompleted();
           ctx.fillStyle = 'rgba(0,0,0,0.75)';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -3958,6 +4648,7 @@
       animId = requestAnimationFrame(loop);
       activeCleanupFn = () => {
         state.running = false;
+        setAiTelemetryStatus(false, 'Flight simulation ended.', state.enemies.length, 22);
         cancelAnimationFrame(animId);
         window.removeEventListener('keydown', onKeyDown);
         window.removeEventListener('keyup', onKeyUp);
@@ -4021,7 +4712,7 @@
           const isValid = validSet.has(`${r},${c}`);
           const isBlink = blinkSet.has(`${r},${c}`);
           html += `
-            <button type="button" onclick="handleReversiClick(${r},${c})"
+            <button type="button" data-sound="none" onclick="handleReversiClick(${r},${c})"
               class="rounded-xl bg-emerald-800/45 hover:bg-emerald-700/55 flex items-center justify-center relative transition ${isBlink ? 'ai-node-blink !bg-amber-400/70' : ''}">
               ${val === 1 ? '<div class="w-4/5 h-4/5 rounded-full bg-slate-950 border border-white/20 shadow"></div>' : ''}
               ${val === 2 ? '<div class="w-4/5 h-4/5 rounded-full bg-white shadow"></div>' : ''}
@@ -4039,6 +4730,7 @@
       const flips = getReversiFlips(reversiState.board, r, c, 1);
       if (flips.length === 0) return;
 
+      playSoundEffect('place');
       reversiState.board[r][c] = 1;
       flips.forEach(([fr, fc]) => { reversiState.board[fr][fc] = 1; });
       recordHumanSpatialMove(r, c, 8, flips.length >= 3);
@@ -4069,11 +4761,13 @@
       const timer = setInterval(() => {
         reversiState.blinking = [aiMoves[step % aiMoves.length]];
         renderReversi();
+        playAiScanSound();
         step++;
         if (step >= 4) {
           clearInterval(timer);
           reversiState.blinking = [];
           const best = aiMoves[0];
+          playSoundEffect('aiMove');
           reversiState.board[best.r][best.c] = 2;
           best.flips.forEach(([fr, fc]) => { reversiState.board[fr][fc] = 2; });
           reversiState.turn = 1;
@@ -4153,6 +4847,7 @@
         }
       }
       if (JSON.stringify(grid2048) !== prev) {
+        playSoundEffect('place');
         spawn2048Tile();
         render2048();
       }

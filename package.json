@@ -1,0 +1,62 @@
+{
+  "name": "uts-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "author": "UTS",
+  "description": "Portable desktop wrapper for Ultimate Tool for Student",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "package:windows": "electron-builder --win portable --x64",
+    "package:chromeos": "electron-builder --linux AppImage --x64"
+  },
+  "build": {
+    "appId": "org.uts.student",
+    "productName": "Ultimate Tool for Student",
+    "files": [
+      "desktop/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "UTSweb",
+        "to": "UTSweb"
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "UTS-Portable-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "UTS-ChromeOS-Crostini-${version}.${ext}",
+      "category": "Education"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "overrides": {
+    "glob": "14.0.6",
+    "minimatch": "11.0.10",
+    "tar": "8.1.3"
+  }
+}
