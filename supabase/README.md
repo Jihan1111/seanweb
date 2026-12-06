@@ -35,11 +35,18 @@ Enable GitHub Pages with **GitHub Actions** as the build/deployment source. The 
 
 The Supabase publishable key is intentionally delivered to the browser. RLS policies—not secrecy of that key—protect user data. Never use a Supabase `service_role` or secret key in this frontend or its workflow.
 
-## 4. Portable desktop builds
+## 4. Desktop builds and first-run setup
 
-The Electron wrapper serves the existing `UTSweb/` files locally and bundles Chromium, so users do not need Python or a browser installation:
+The Electron wrapper serves the existing `UTSweb/` files locally and bundles Chromium, so users do not need Python or a browser installation. Each operating system needs its own build; a Windows `.exe` cannot run natively on macOS or ChromeOS:
 
 - **Windows:** `npm ci` followed by `npm run package:windows` produces a portable x64 `.exe` in `release/`.
 - **Chromebook:** `npm ci` followed by `npm run package:chromeos` produces an x64 AppImage in `release/`. This bundle is for ChromeOS devices with the Linux development environment (Crostini) enabled; ChromeOS does not run Linux AppImages natively. Extract the workflow's `.tar.gz` bundle in Crostini and run the AppImage with `--appimage-extract-and-run` if FUSE is unavailable. The existing browser/PWA route remains the no-install option for Chromebooks and ARM devices.
+- **macOS:** `npm ci` followed by `npm run package:mac` produces x64 and arm64 `.dmg` files in `release/`. The macOS app is unsigned unless signing credentials are configured; macOS may require the user to approve opening it.
 
-The workflow at [`.github/workflows/package-uts.yml`](../.github/workflows/package-uts.yml) builds both downloadable artifacts when manually dispatched or when a `uts-v*` tag is pushed. It uses the same Supabase Actions secrets as the Pages workflow; local builds can instead be configured in UTS Settings. Ollama remains an optional separately installed service.
+The workflow at [`.github/workflows/package-uts.yml`](../.github/workflows/package-uts.yml) builds platform-specific artifacts when manually dispatched or when a `uts-v*` tag is pushed. If the matching Supabase Actions secrets are set, CI uses them to override the embedded browser-safe configuration. Local builds also use the embedded configuration or can be changed in UTS Settings.
+
+The Supabase URL and publishable key are browser-safe configuration and are embedded in the current app build. Keep the GitHub Actions secrets set if you want CI to override them for a different Supabase project. Do not embed a service-role or secret key. A portable executable built without a project URL/key cannot sync accounts or chat between devices.
+
+On first launch, UTS offers to download and install Ollama from the official Ollama GitHub release. The launcher checks the release's published SHA-256 digest and deletes its temporary installer files after setup; the installed Ollama runtime and downloaded models remain on the device. The Ollama software and model weights are not embedded in the UTS downloads. Installing the default local model (or the currently selected Ollama model) requires a separate confirmation because it can consume multiple gigabytes of data and storage. UTS verifies the local API, confirms the model is installed, and sends a small test prompt. If an OS installer needs interactive elevated privileges that are not available from the desktop session, install Ollama using its official instructions and restart UTS.
+
+The launcher separately checks the configured Supabase Auth health endpoint and records the result in `launcher.log` under the app's per-user data directory. This only tests network reachability; it does not verify that a user can authenticate, that the database migration has been applied, or that Realtime is configured. Those are separate Supabase setup requirements. The desktop bridge avoids browser CORS restrictions for the local `http://localhost:11434/api/chat` endpoint. Remote Ollama endpoints are not routed through that bridge.

@@ -1292,7 +1292,7 @@
   <!-- JAVASCRIPT ARCHITECTURE: STATE, AUTH, AI PROVIDERS, SPARRING & GAMES  -->
   <!-- ===================================================================== -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>window.UTS_SUPABASE_CONFIG = null;</script>
+  <script>window.UTS_SUPABASE_CONFIG = {"url":"https://xhkpnpiziuoezhxwjfie.supabase.co","anonKey":"sb_publishable_BnkD04hLF3AvficXCGhWSA_bdBqZ0Nb"};</script>
   <script>
     /* ---------------------------------------------------------------------
        1. CORE APPLICATION STATE & STORAGE KEYS
@@ -2517,18 +2517,32 @@
             ? appState.settings.ollamaUrl.trim()
             : '';
           if (!endpoint) throw new Error('Missing Ollama endpoint URL');
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              model,
-              stream: false,
-              messages: [
-                { role: 'system', content: systemPrompt },
-                ...recentMessages.map(m => ({ role: m.role, content: m.content }))
-              ]
-            })
-          });
+          const payload = {
+            model,
+            stream: false,
+            messages: [
+              { role: 'system', content: systemPrompt },
+              ...recentMessages.map(m => ({ role: m.role, content: m.content }))
+            ]
+          };
+          const parsedEndpoint = new URL(endpoint);
+          const isLocalEndpoint =
+            parsedEndpoint.protocol === 'http:' &&
+            ['localhost', '127.0.0.1', '[::1]'].includes(parsedEndpoint.hostname) &&
+            parsedEndpoint.port === '11434';
+          const res = window.utsDesktop?.ollamaChat && isLocalEndpoint
+            ? await (async () => {
+                const result = await window.utsDesktop.ollamaChat({ endpoint, payload });
+                return new Response(result.body, {
+                  status: result.status,
+                  statusText: result.statusText
+                });
+              })()
+            : await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
           const data = await readProviderResponse(res, 'Ollama');
           replyText = requireProviderText(data.message?.content, 'Ollama');
         } else {
@@ -2540,7 +2554,7 @@
           ? ' Network/CORS request failed.'
           : '';
         const setupHint = provider === 'ollama'
-          ? ' Confirm Ollama is running, the endpoint is correct, and its browser CORS settings allow this app.'
+          ? ' Confirm Ollama is running and the selected model is installed. Browser/PWA use may also require Ollama CORS configuration.'
           : ' Check the API key, model availability, quota, and network connection.';
         statusLabel = `REQUEST FAILED • ${provider.toUpperCase()} • ${model}`;
         replyText = `${provider.toUpperCase()} request failed: ${detail}.${networkHint}${setupHint}`;
