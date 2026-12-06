@@ -86,3 +86,79 @@ Supabase URL이나 테이블이 잘못되면 로그인, 공유 채팅, 온라인
    설정을 확인합니다. 화면에 보이는 오류 문구와 공개 사이트 URL은 공유해도 되지만 비밀 키는 공유하지 마세요.
 
 이 파일에 실제 비밀번호나 API key를 적지 말고, 값은 GitHub/Supabase의 공식 설정 화면에 직접 입력하세요.
+
+Guide to Deploying UTS on the Web (Running as a Public Web App Without VS Code)
+=============================================================================
+
+This guide outlines the process for deploying UTS via GitHub Pages and integrating features such as user accounts, chat, and connection status using Supabase.
+VS Code is only required when you need to modify the code. Once deployed, the application can be accessed via a public URL in any web browser.
+
+1. UTS File Structure
+---------------------
+web/                 Public web pages, PWA files, and images
+desktop/             Electron desktop app and Ollama integration code
+supabase/            Database SQL scripts and Supabase configuration guides
+scripts/             Supabase setup tools for deployment
+launchers/windows/   Local execution scripts for Windows
+.github/workflows/   GitHub Actions automated deployment configuration (must be located at the repository root)
+
+2. Prerequisites (Outside of VS Code)
+------------------------------------
+Required:
+- A GitHub account with permissions to push changes to this repository (Jihan1111/seanweb).
+- Access to the repository’s Settings, Actions secrets, and Pages configuration.
+- Access to your Supabase project dashboard.
+- Your Supabase Project URL and Publishable/anon key (these must be configured as GitHub Actions secrets).
+- A trusted Supabase administrator with the authority to execute `supabase/setup.sql`.
+
+Optional:
+- API keys for external AI services (e.g., Groq, Gemini) if you intend to use them within the web app; enter your personal keys in the UTS settings screen.
+- A custom domain and access to its DNS management settings (if you choose not to use the default GitHub Pages URL).
+
+Never share passwords, Supabase `service_role` (secret) keys, or AI API keys in chats or support requests.
+Note that the `Publishable/anon` key and the `service_role` key are different; the `service_role` key must never be included in browser-side code or hosted on GitHub Pages. The Supabase Publishable key is a key that can be safely exposed to the browser, provided that Row-Level Security (RLS) policies are in place.
+
+3. Deploying to GitHub Pages
+---------------------------
+1) Open the `Jihan1111/seanweb` repository on GitHub and navigate to **Settings > Pages**.
+2) Under **Build and deployment**, select "GitHub Actions" as the source.
+3) Go to **Settings > Secrets and variables > Actions** and add the following repository secrets:
+`UTS_SUPABASE_URL` = Supabase Project URL
+`UTS_SUPABASE_PUBLISHABLE_KEY` = Supabase Publishable/anon key
+4) Push changes to the default branch (`main`), or go to **Actions > "Deploy UTS to GitHub Pages"** and select **Run workflow**.
+5) Once the deployment job in Actions completes successfully, you can access your site at the following URL:
+Default URL: https://jihan1111.github.io/seanweb/
+
+The web files are located in the `UTSfolder/web/` directory. You can modify these files using the GitHub web editor and commit them to the `main` branch to trigger a deployment; there is no need to keep VS Code running. GitHub Pages serves as a static web hosting service. If there are any changes to the repository's Actions permissions or Pages settings, please consult the repository administrator.
+
+4. Supabase Account & Realtime Features
+---------------------------------------
+1) Open the **SQL Editor** in your Supabase dashboard and execute the entire contents of `UTSfolder/supabase/setup.sql`. 
+This SQL script sets up the necessary objects for the UTS profile/message tables, RLS policies, and Realtime configurations.
+2) Under **Authentication > URL Configuration**, set the **Site URL** to your actual GitHub Pages URL. 
+Example URL: https://jihan1111.github.io/seanweb/
+3) Register the same URL under **Redirect URLs** as well. https://jihan1111.github.io/seanweb/**
+For local testing, use http://localhost:8000/**
+If using a custom domain, use https://your-custom-domain/**
+4) If email verification is enabled, new users must click the link in the verification email before they can log in.
+5) Ensure that Realtime and RLS (Row-Level Security) are enabled. Do not set your database to "public" or disable RLS. Administrative roles should only be granted to trusted accounts via Supabase SQL.
+
+If the Supabase URL or table configuration is incorrect, features such as login, shared chats, and online status indicators will not function.
+Simply having the site load does not mean that the database or authentication settings are correctly configured.
+
+5. Using AI and Ollama on a Public Web Application
+------------------------------
+- Users must enter their own Groq/Gemini API keys into the UTS settings. Since browsers expose the source code of static web pages to visitors, never hardcode API keys directly into your HTML or JavaScript.
+- If you wish to provide a single shared AI API key to all visitors, you must implement a separate backend or serverless proxy. This proxy should store the key as a server-side secret and include mechanisms for authentication, request rate limiting, and cost controls.
+- Such a proxy is not included in the current UTS static Pages deployment.
+- Ollama is a local AI that runs on your own device; GitHub Pages does not transform Ollama into a cloud-based server. You must set up Ollama locally—for instance, via the Windows/macOS application or within a Crostini environment.
+- Do not expose Ollama’s port (11434) to the internet or configure port forwarding on your router. To access Ollama from a remote web application, you must operate a separate, secure backend proxy that includes proper authentication. - Large-scale models must be downloaded separately for each device; these downloads can be several gigabytes (GB) in size.
+
+6. Post-deployment Verification Steps
+--------------------
+1) Check the "Actions" tab to ensure the Pages deployment was successful.
+2) Open the public URL in an incognito/private window or on a different device to verify that the login screen appears.
+3) Test the sign-up, email verification, and login processes; then, confirm that chat functionality and connection status work correctly across two different accounts or devices.
+4) If any issues arise, check the browser developer tools (Console/Network tabs), the execution logs in "Actions," and your Supabase Auth/Realtime settings. You may share any error messages displayed on the screen or the public site URL, but never share your secret keys.
+
+Do not include actual passwords or API keys in this file; instead, enter these values ​​directly into the official configuration settings on GitHub or Supabase.
