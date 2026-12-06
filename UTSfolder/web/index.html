@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Ultimate Tool for Student (UTS)</title>
-  <meta name="theme-color" content="#061a12" />
+  <meta name="theme-color" content="#06121e" />
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -372,6 +372,987 @@
     input[type="range"] {
       accent-color: #10b981;
     }
+
+    /* UTS command-deck visual system */
+    :root {
+      --uts-cyan: #35dcff;
+      --uts-blue: #128dff;
+      --uts-ice: #b7f5ff;
+      --uts-line: rgba(57, 205, 255, 0.19);
+      --uts-panel: rgba(5, 18, 30, 0.84);
+      --uts-panel-raised: rgba(7, 27, 43, 0.88);
+    }
+
+    html.dark body {
+      background-color: #030812;
+      background-image:
+        radial-gradient(ellipse at 48% -14%, rgba(12, 118, 198, 0.26), transparent 43%),
+        radial-gradient(ellipse at 4% 48%, rgba(0, 211, 255, 0.085), transparent 33%),
+        radial-gradient(ellipse at 96% 74%, rgba(25, 100, 206, 0.1), transparent 35%),
+        linear-gradient(145deg, #030812 0%, #06111e 52%, #030812 100%);
+    }
+
+    html.dark body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.2;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 3px, rgba(97, 197, 255, 0.025) 4px),
+        linear-gradient(90deg, transparent calc(50% - 0.5px), rgba(54, 185, 255, 0.065) 50%, transparent calc(50% + 0.5px));
+      mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 88%, transparent);
+    }
+
+    html.dark .bg-grid-overlay {
+      opacity: 0.52;
+      background-size: 34px 34px;
+      background-image:
+        linear-gradient(to right, rgba(73, 185, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(73, 185, 255, 0.055) 1px, transparent 1px);
+      mask-image: linear-gradient(to bottom, #000, transparent 92%);
+    }
+
+    html.dark .aurora-orb {
+      opacity: 0.32;
+      filter: blur(100px);
+    }
+
+    #app-shell {
+      width: min(100%, 1880px);
+      max-width: 1880px;
+      padding-left: clamp(12px, 2.2vw, 36px);
+      padding-right: clamp(12px, 2.2vw, 36px);
+    }
+
+    html.dark .liquid-glass {
+      background:
+        radial-gradient(120% 150% at 2% 0%, rgba(148, 230, 255, 0.105), transparent 46%),
+        linear-gradient(125deg, rgba(11, 40, 61, 0.9), rgba(4, 17, 30, 0.94) 56%, rgba(5, 27, 43, 0.9));
+      border-color: rgba(83, 205, 255, 0.22);
+      box-shadow:
+        0 18px 58px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(207, 245, 255, 0.19),
+        inset 0 0 38px rgba(21, 148, 216, 0.045),
+        0 0 0 1px rgba(12, 96, 153, 0.08);
+    }
+
+    html.dark .liquid-glass-card {
+      background:
+        radial-gradient(120% 125% at 0% 0%, rgba(91, 214, 255, 0.09), transparent 48%),
+        linear-gradient(150deg, rgba(9, 33, 51, 0.93), rgba(4, 16, 29, 0.95));
+      border-color: rgba(80, 194, 238, 0.17);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(205, 242, 255, 0.13);
+    }
+
+    html.dark .liquid-glass-card:hover {
+      border-color: rgba(53, 220, 255, 0.48);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42), 0 0 28px rgba(0, 176, 255, 0.11), inset 0 1px 0 rgba(205, 242, 255, 0.2);
+    }
+
+    html.dark .liquid-pill {
+      background: linear-gradient(145deg, rgba(51, 147, 186, 0.11), rgba(4, 19, 32, 0.54));
+      border-color: rgba(74, 190, 235, 0.2);
+    }
+
+    html.dark .liquid-input {
+      background: linear-gradient(145deg, rgba(77, 165, 203, 0.075), transparent 68%), rgba(3, 13, 24, 0.78);
+      border-color: rgba(76, 182, 226, 0.24);
+    }
+
+    html.dark #auth-overlay > div {
+      background:
+        radial-gradient(120% 130% at 0% 0%, rgba(52, 200, 255, 0.12), transparent 50%),
+        linear-gradient(145deg, rgba(8, 29, 47, 0.98), rgba(3, 13, 26, 0.98));
+      border-color: rgba(84, 204, 255, 0.28);
+      box-shadow: 0 28px 100px rgba(0, 0, 0, 0.58), 0 0 42px rgba(0, 159, 255, 0.1), inset 0 1px 0 rgba(220, 247, 255, 0.2);
+    }
+
+    #auth-overlay .bg-gradient-to-r.from-emerald-400 {
+      background-image: linear-gradient(100deg, #7beaff, #31bde8 52%, #2288dc) !important;
+      box-shadow: 0 12px 30px rgba(15, 154, 223, 0.22) !important;
+    }
+
+    #auth-overlay .bg-gradient-to-br.from-emerald-400 {
+      color: #04121d !important;
+      background-image: linear-gradient(140deg, #8cf1ff, #168bdf) !important;
+      box-shadow: 0 0 24px rgba(31, 184, 255, 0.22) !important;
+    }
+
+    html.dark [class~="bg-emerald-500/20"] {
+      background-color: rgba(25, 173, 224, 0.2) !important;
+    }
+
+    html.dark [class~="border-emerald-500/30"] {
+      border-color: rgba(71, 199, 244, 0.34) !important;
+    }
+
+    #auth-overlay .text-emerald-300,
+    #auth-overlay .text-emerald-400 {
+      color: #8deaff !important;
+    }
+
+    html.dark .text-emerald-300,
+    html.dark .text-emerald-400 {
+      color: #62ddff !important;
+    }
+
+    html.dark [class~="bg-emerald-500"] {
+      background-color: #27b8e4 !important;
+    }
+
+    html.dark #mode-freeform-btn.bg-emerald-500,
+    html.dark #ai-send-btn {
+      color: #04121d !important;
+      background: linear-gradient(120deg, #8cf1ff, #31c5ee 55%, #168be1) !important;
+      box-shadow: 0 10px 28px rgba(18, 147, 220, 0.21) !important;
+    }
+
+    #settings-custom-model {
+      border-color: rgba(76, 182, 226, 0.24);
+    }
+
+    html.dark .liquid-input:focus {
+      border-color: rgba(53, 220, 255, 0.82);
+      box-shadow: 0 0 0 3px rgba(19, 170, 230, 0.15), 0 0 24px rgba(18, 141, 255, 0.16);
+    }
+
+    #app-shell > header {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      border-radius: 20px;
+      backdrop-filter: blur(26px) saturate(170%);
+    }
+
+    #app-shell > header > div:first-child > div:first-child {
+      border-radius: 13px;
+      background: linear-gradient(145deg, #83edff, #168bdf 70%, #1059a5) !important;
+      box-shadow: 0 0 24px rgba(31, 184, 255, 0.22) !important;
+    }
+
+    .nav-tab-btn {
+      border: 1px solid transparent;
+      letter-spacing: 0.025em;
+    }
+
+    .nav-tab-btn[aria-current="page"] {
+      color: #04121d !important;
+      background: linear-gradient(135deg, #8cf1ff, #31c5ee 55%, #168be1) !important;
+      border-color: rgba(175, 247, 255, 0.56);
+      box-shadow: 0 0 25px rgba(20, 171, 238, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+    }
+
+    .uts-command-ribbon {
+      display: grid;
+      grid-template-columns: minmax(210px, 1.4fr) repeat(3, minmax(120px, 0.7fr));
+      align-items: center;
+      gap: 12px;
+      padding: 11px 18px;
+      border-radius: 16px;
+    }
+
+    .uts-ribbon-label {
+      color: rgba(132, 220, 255, 0.65);
+      font: 600 9px var(--font-mono);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .uts-ribbon-value {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 3px;
+      color: #d7f6ff;
+      font: 600 11px var(--font-mono);
+      letter-spacing: 0.035em;
+    }
+
+    #system-cloud-label .uts-signal {
+      display: inline-block;
+    }
+
+    .uts-ribbon-cell {
+      border-left: 1px solid var(--uts-line);
+      padding-left: 14px;
+    }
+
+    .uts-signal {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--uts-cyan);
+      box-shadow: 0 0 12px rgba(53, 220, 255, 0.9);
+    }
+
+    #tab-ai > :first-child,
+    #tab-ai > :nth-child(2),
+    #tab-ai > :nth-child(3) {
+      min-width: 0;
+    }
+
+    @media (min-width: 1024px) {
+      #tab-ai {
+        grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.72fr) !important;
+        align-items: stretch;
+      }
+
+      #tab-ai > :first-child { grid-column: 1; }
+      #tab-ai > :nth-child(2) { grid-column: 2; }
+      #tab-ai > :nth-child(3) { grid-column: 1 / -1; }
+    }
+
+    #ai-visualization-stage {
+      height: 340px !important;
+      border-color: rgba(51, 202, 255, 0.25) !important;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(5, 74, 112, 0.26), transparent 44%),
+        linear-gradient(180deg, rgba(2, 10, 20, 0.97), rgba(3, 17, 31, 0.84) 56%, rgba(2, 9, 19, 0.98)) !important;
+      box-shadow: inset 0 0 42px rgba(27, 169, 229, 0.08), 0 0 26px rgba(0, 164, 255, 0.055);
+    }
+
+    #ai-visualization-stage::before,
+    #ai-visualization-stage::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(74%, 270px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(59, 201, 255, 0.15);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #ai-visualization-stage::after {
+      width: min(88%, 330px);
+      border-color: rgba(67, 151, 255, 0.13);
+      transform: translate(-50%, -50%) rotateX(68deg);
+    }
+
+    #neural-sphere-canvas {
+      position: relative;
+      z-index: 1;
+    }
+
+    #ai-view-sphere > div:not(canvas) {
+      z-index: 2;
+    }
+
+    html.dark .ai-visual-tab[aria-pressed="true"] {
+      color: var(--uts-ice);
+      border-color: rgba(53, 220, 255, 0.52);
+      background: linear-gradient(135deg, rgba(8, 151, 202, 0.28), rgba(29, 87, 186, 0.18));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 18px rgba(0, 158, 255, 0.1);
+    }
+
+    #ai-chat-messages {
+      scrollbar-color: rgba(53, 186, 231, 0.38) transparent;
+    }
+
+    #ai-chat-messages > div > div:not(.liquid-glass-card) {
+      background: linear-gradient(135deg, #46d8f3, #2494e3) !important;
+      box-shadow: 0 8px 26px rgba(10, 126, 201, 0.17) !important;
+    }
+
+    #ai-chat-messages .liquid-glass-card {
+      border-color: rgba(72, 185, 230, 0.2) !important;
+    }
+
+    html.dark #tab-games .liquid-glass-card,
+    html.dark #tab-settings .liquid-glass-card,
+    html.dark #tab-lounge .liquid-glass-card {
+      backdrop-filter: blur(20px) saturate(150%);
+    }
+
+    #tab-games .liquid-glass-card,
+    #tab-ai > :first-child,
+    #tab-ai > :nth-child(2),
+    #tab-ai > :nth-child(3) {
+      animation: uts-panel-enter 440ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    @keyframes uts-panel-enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 760px) {
+      .uts-command-ribbon {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        padding: 10px;
+      }
+
+      .uts-ribbon-lead { grid-column: 1 / -1; }
+      .uts-ribbon-cell { padding-left: 8px; }
+      .uts-ribbon-value { font-size: 9px; }
+      #app-shell > header { position: relative; top: auto; }
+      #ai-visualization-stage { height: 300px !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  <style id="uts-observability-design">
+    :root {
+      --uts-ink: #e8ede7;
+      --uts-muted: #8d9990;
+      --uts-accent: #d1f27a;
+      --uts-accent-ink: #151a0d;
+      --uts-canvas: #101310;
+      --uts-surface: #171b18;
+      --uts-raised: #1d231f;
+      --uts-rule: #303832;
+      --uts-chart-track: #272e29;
+      --uts-sidebar-width: 224px;
+      --uts-grid-step: 32px;
+      --uts-panel-contrast: 0.9;
+    }
+
+    html.light {
+      --uts-ink: #1b241d;
+      --uts-muted: #657067;
+      --uts-accent: #526d24;
+      --uts-accent-ink: #f5f8ee;
+      --uts-canvas: #f0f1ec;
+      --uts-surface: #f9faf6;
+      --uts-raised: #e8ebe4;
+      --uts-rule: #cdd3c9;
+      --uts-chart-track: #dfe4da;
+      --uts-panel-contrast: 0.97;
+    }
+
+    html.dark body,
+    html.light body {
+      color: var(--uts-ink);
+      background: var(--uts-canvas);
+      background-image:
+        linear-gradient(rgba(179, 207, 165, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(179, 207, 165, 0.025) 1px, transparent 1px);
+      background-size: var(--uts-grid-step) var(--uts-grid-step);
+      background-attachment: fixed;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    html.light body {
+      background-color: var(--uts-canvas);
+      background-image:
+        linear-gradient(rgba(45, 59, 43, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 59, 43, 0.035) 1px, transparent 1px);
+    }
+
+    html.dark body::after,
+    html.light body::after {
+      display: none !important;
+    }
+
+    .bg-grid-overlay,
+    .aurora-orb {
+      display: none !important;
+    }
+
+    #app-shell {
+      width: auto;
+      max-width: none;
+      min-height: 100vh;
+      margin-left: var(--uts-sidebar-width);
+      padding: 28px clamp(18px, 3vw, 48px) 48px;
+      gap: 18px;
+    }
+
+    #app-shell > header {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 40;
+      display: flex;
+      width: var(--uts-sidebar-width);
+      height: 100dvh;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 32px;
+      padding: 25px 14px 16px;
+      border: 0;
+      border-right: 1px solid var(--uts-rule);
+      border-radius: 0;
+      background: var(--uts-surface);
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    #app-shell > header > div:first-child {
+      align-items: flex-start;
+      gap: 11px;
+      padding: 0 6px 22px;
+      border-bottom: 1px solid var(--uts-rule);
+    }
+
+    #app-shell > header > div:first-child > div:first-child {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #71844b;
+      border-radius: 0;
+      background: var(--uts-accent) !important;
+      box-shadow: none !important;
+      color: var(--uts-accent-ink) !important;
+      font: 800 12px var(--font-mono);
+    }
+
+    #app-shell > header > div:first-child p,
+    #app-shell > header > div:first-child .rounded-full {
+      display: none;
+    }
+
+    #app-shell > header > div:first-child span:first-child {
+      font-size: 13px;
+      letter-spacing: -0.02em;
+    }
+
+    #app-shell > header nav {
+      display: flex;
+      max-width: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 3px;
+      overflow: visible;
+      padding: 0;
+    }
+
+    #app-shell > header nav::before {
+      content: "WORKSPACE";
+      padding: 0 10px 9px;
+      color: var(--uts-muted);
+      font: 600 9px var(--font-mono);
+      letter-spacing: 0.16em;
+    }
+
+    .nav-tab-btn,
+    .nav-tab-btn:hover {
+      display: flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px;
+      border: 1px solid transparent;
+      border-radius: 0;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--uts-muted) !important;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+      transform: none;
+    }
+
+    .nav-tab-btn::before {
+      color: #788273;
+      content: "00";
+      font: 10px var(--font-mono);
+      opacity: 0.8;
+    }
+
+    .nav-tab-btn:nth-child(1)::before { content: "01"; }
+    .nav-tab-btn:nth-child(2)::before { content: "02"; }
+    .nav-tab-btn:nth-child(3)::before { content: "03"; }
+    .nav-tab-btn:nth-child(4)::before { content: "04"; }
+    .nav-tab-btn:nth-child(5)::before { content: "05"; }
+    .nav-tab-btn:nth-child(6)::before { content: "06"; }
+    .nav-tab-btn > span:first-child { display: none; }
+
+    .nav-tab-btn[aria-current="page"] {
+      border-color: var(--uts-rule);
+      border-left: 2px solid var(--uts-accent);
+      background: var(--uts-raised) !important;
+      color: var(--uts-ink) !important;
+      box-shadow: none !important;
+    }
+
+    .nav-tab-btn[aria-current="page"]::before {
+      color: var(--uts-accent);
+    }
+
+    #app-shell > header > div:last-child {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin: auto 0 0;
+    }
+
+    #app-shell > header > div:last-child > div:first-child {
+      display: flex !important;
+      grid-column: 1 / -1;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      min-width: 0;
+      padding: 8px;
+      border: 1px solid var(--uts-rule);
+      border-radius: 0;
+      background: var(--uts-canvas);
+      box-shadow: none;
+    }
+
+    #app-shell > header > div:last-child > div:first-child select {
+      max-width: 100%;
+      color: var(--uts-ink);
+      font-size: 10px;
+    }
+
+    #user-badge {
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+    }
+
+    #sound-toggle-button,
+    #app-shell > header > button,
+    #user-badge {
+      min-height: 34px;
+      border: 1px solid var(--uts-rule);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      color: var(--uts-ink);
+    }
+
+    .uts-command-ribbon,
+    .liquid-glass,
+    .liquid-glass-card,
+    .liquid-pill {
+      border: 1px solid var(--uts-rule) !important;
+      border-radius: 0 !important;
+      background: color-mix(in srgb, var(--uts-surface) calc(var(--uts-panel-contrast) * 100%), var(--uts-canvas)) !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+
+    html.light .liquid-glass,
+    html.light .liquid-glass-card,
+    html.light .liquid-pill {
+      background: color-mix(in srgb, var(--uts-surface) calc(var(--uts-panel-contrast) * 100%), var(--uts-canvas)) !important;
+      border-color: var(--uts-rule) !important;
+      box-shadow: none !important;
+    }
+
+    .liquid-glass-card:hover {
+      border-color: #687650 !important;
+      transform: none !important;
+    }
+
+    #app-shell button,
+    #app-shell input,
+    #app-shell select,
+    #app-shell textarea,
+    #auth-overlay button,
+    #auth-overlay input,
+    #toast-container > * {
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    #app-shell [class*="rounded"],
+    #auth-overlay [class*="rounded"] {
+      border-radius: 0 !important;
+    }
+
+    #game-board-mount [class*="rounded-full"] {
+      border-radius: 50% !important;
+    }
+
+    .liquid-input,
+    html.dark .liquid-input,
+    html.light .liquid-input {
+      border: 1px solid var(--uts-rule);
+      background: var(--uts-canvas);
+      color: var(--uts-ink);
+    }
+
+    .liquid-input:focus,
+    html.dark .liquid-input:focus {
+      border-color: var(--uts-accent);
+      outline: 1px solid var(--uts-accent);
+      outline-offset: 1px;
+      box-shadow: none;
+    }
+
+    #auth-overlay > div {
+      border: 1px solid var(--uts-rule);
+      border-radius: 0 !important;
+      background: var(--uts-surface) !important;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    #auth-overlay .bg-gradient-to-r.from-emerald-400,
+    #auth-overlay .bg-gradient-to-br.from-emerald-400,
+    #ai-send-btn,
+    #mode-freeform-btn.bg-emerald-500 {
+      border: 1px solid var(--uts-accent);
+      border-radius: 0 !important;
+      background: var(--uts-accent) !important;
+      color: var(--uts-accent-ink) !important;
+    }
+
+    .uts-workspace-intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 10px 0 16px;
+      border-bottom: 1px solid var(--uts-rule);
+    }
+
+    .uts-kicker,
+    .uts-panel-kicker {
+      color: var(--uts-muted);
+      font: 600 9px var(--font-mono);
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .uts-workspace-intro h1 {
+      margin: 8px 0 3px;
+      color: var(--uts-ink);
+      font-size: clamp(24px, 3.2vw, 42px);
+      font-weight: 500;
+      letter-spacing: -0.055em;
+      line-height: 1.05;
+    }
+
+    .uts-workspace-intro p {
+      margin: 0;
+      color: var(--uts-muted);
+      font-size: 12px;
+    }
+
+    .uts-intro-index {
+      color: var(--uts-accent);
+      font: 11px var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .uts-overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(220px, 0.75fr);
+      gap: 12px;
+    }
+
+    .uts-data-panel {
+      min-width: 0;
+      padding: 18px 20px;
+      border: 1px solid var(--uts-rule);
+      background: color-mix(in srgb, var(--uts-surface) calc(var(--uts-panel-contrast) * 100%), var(--uts-canvas));
+    }
+
+    .uts-data-panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--uts-rule);
+    }
+
+    .uts-data-panel h2 {
+      margin: 4px 0 0;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .uts-chart-total {
+      color: var(--uts-accent);
+      font: 10px var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .uts-pattern-chart {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(8px, 1.5vw, 20px);
+      min-height: 124px;
+      padding-top: 16px;
+    }
+
+    .uts-chart-column {
+      display: grid;
+      grid-template-rows: 1fr auto auto;
+      min-width: 0;
+      gap: 7px;
+    }
+
+    .uts-chart-value {
+      color: var(--uts-ink);
+      font: 10px var(--font-mono);
+    }
+
+    .uts-chart-track {
+      display: flex;
+      height: 74px;
+      align-items: flex-end;
+      overflow: hidden;
+      border-bottom: 1px solid var(--uts-rule);
+      background:
+        linear-gradient(to top, transparent calc(100% - 1px), var(--uts-rule) calc(100% - 1px)),
+        var(--uts-chart-track);
+      background-size: 100% 25%;
+    }
+
+    .uts-chart-bar {
+      display: block;
+      width: 100%;
+      min-height: 2px;
+      background: var(--uts-accent);
+      transition: height 220ms ease;
+    }
+
+    .uts-chart-label {
+      overflow: hidden;
+      color: var(--uts-muted);
+      font: 9px var(--font-mono);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .uts-system-list {
+      display: grid;
+      margin-top: 2px;
+    }
+
+    .uts-system-row {
+      display: flex;
+      min-height: 39px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--uts-rule);
+      color: var(--uts-muted);
+      font-size: 10px;
+    }
+
+    .uts-system-row:last-child {
+      border-bottom: 0;
+    }
+
+    .uts-system-row strong {
+      max-width: 62%;
+      overflow: hidden;
+      color: var(--uts-ink);
+      font: 10px var(--font-mono);
+      text-align: right;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .uts-command-ribbon {
+      grid-template-columns: minmax(180px, 1.4fr) repeat(3, minmax(100px, 0.7fr));
+      gap: 10px;
+      padding: 10px 14px;
+    }
+
+    .uts-ribbon-label {
+      color: var(--uts-muted);
+      font-size: 8px;
+      letter-spacing: 0.13em;
+    }
+
+    .uts-ribbon-value {
+      color: var(--uts-ink);
+      font-size: 9px;
+    }
+
+    .uts-signal {
+      width: 6px;
+      height: 6px;
+      border-radius: 0;
+      background: var(--uts-accent);
+      box-shadow: none;
+    }
+
+    #ai-visualization-stage {
+      border: 1px solid var(--uts-rule) !important;
+      border-radius: 0 !important;
+      background-color: #111713 !important;
+      box-shadow: none !important;
+    }
+
+    #ai-visualization-stage::before,
+    #ai-visualization-stage::after {
+      border-radius: 0;
+      border-color: rgba(209, 242, 122, 0.1);
+    }
+
+    .ai-visual-tab[aria-pressed="true"] {
+      border-color: var(--uts-accent) !important;
+      border-radius: 0 !important;
+      background: var(--uts-raised) !important;
+      box-shadow: inset 2px 0 var(--uts-accent) !important;
+      color: var(--uts-ink) !important;
+    }
+
+    .ai-stage-node[data-stage-state="active"] {
+      border-color: var(--uts-accent);
+      border-radius: 0;
+      background: var(--uts-raised);
+    }
+
+    .ai-stage-node[data-stage-state="done"] {
+      border-color: var(--uts-rule);
+      border-radius: 0;
+      background: var(--uts-surface);
+    }
+
+    #ai-chat-messages > div > div:not(.liquid-glass-card) {
+      border-radius: 0 !important;
+      background: var(--uts-raised) !important;
+      box-shadow: none !important;
+    }
+
+    #ai-chat-messages .liquid-glass-card {
+      border-color: var(--uts-rule) !important;
+    }
+
+    #app-shell [class*="text-emerald-300"],
+    #app-shell [class*="text-emerald-400"],
+    #app-shell [class*="text-cyan-200"],
+    #app-shell [class*="text-cyan-300"] {
+      color: var(--uts-accent) !important;
+    }
+
+    #app-shell [class~="bg-emerald-500"] {
+      background-color: var(--uts-accent) !important;
+    }
+
+    #app-shell [class*="bg-emerald-500/"] {
+      background-color: var(--uts-raised) !important;
+    }
+
+    #app-shell [class*="border-emerald-500"] {
+      border-color: var(--uts-rule) !important;
+    }
+
+    #game-home-grid [class*="bg-amber-"],
+    #game-home-grid [class*="bg-emerald-"],
+    #game-home-grid [class*="bg-sky-"],
+    #game-home-grid [class*="bg-rose-"],
+    #game-home-grid [class*="bg-purple-"],
+    #game-home-grid [class*="bg-teal-"] {
+      border-color: var(--uts-rule) !important;
+      background: var(--uts-raised) !important;
+      color: var(--uts-muted) !important;
+    }
+
+    #game-home-grid > div > div:first-child > div:first-child > span:first-child {
+      border-color: var(--uts-rule) !important;
+      background: var(--uts-raised) !important;
+      color: var(--uts-accent) !important;
+    }
+
+    #app-shell .uts-chart-track,
+    #app-shell .uts-data-panel {
+      border-radius: 0 !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      border-radius: 0;
+    }
+
+    html.light .uts-ribbon-value,
+    html.light .uts-chart-value {
+      color: var(--uts-ink);
+    }
+
+    @media (max-width: 900px) {
+      :root { --uts-sidebar-width: 190px; }
+      #app-shell { padding-right: 18px; padding-left: 18px; }
+      .uts-overview-grid { grid-template-columns: minmax(0, 1.35fr) minmax(190px, 0.8fr); }
+      .uts-command-ribbon { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .uts-ribbon-lead { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 680px) {
+      :root { --uts-sidebar-width: 0px; }
+      #app-shell {
+        margin: 0;
+        padding: 14px 12px 78px;
+        gap: 12px;
+      }
+
+      #app-shell > header {
+        inset: auto 0 0;
+        width: 100%;
+        height: auto;
+        min-height: 58px;
+        flex-direction: row;
+        align-items: center;
+        gap: 0;
+        padding: 5px 4px max(5px, env(safe-area-inset-bottom));
+        border: 0;
+        border-top: 1px solid var(--uts-rule);
+      }
+
+      #app-shell > header > div:first-child,
+      #app-shell > header > div:last-child {
+        display: none !important;
+      }
+
+      #app-shell > header nav {
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 0;
+      }
+
+      #app-shell > header nav::before,
+      .nav-tab-btn::before {
+        display: none;
+      }
+
+      .nav-tab-btn,
+      .nav-tab-btn:hover {
+        min-width: 0;
+        min-height: 44px;
+        flex: 1;
+        justify-content: center;
+        padding: 3px;
+        font-size: 9px;
+      }
+
+      .nav-tab-btn > span:first-child { display: none; }
+      .uts-workspace-intro { align-items: flex-start; }
+      .uts-workspace-intro h1 { font-size: 28px; }
+      .uts-intro-index { padding-top: 2px; font-size: 9px; }
+      .uts-overview-grid { grid-template-columns: 1fr; }
+      .uts-pattern-chart { min-height: 112px; }
+      .uts-chart-track { height: 62px; }
+      .uts-command-ribbon { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 9px; }
+      .uts-ribbon-cell { padding-left: 7px; }
+      .uts-ribbon-value { font-size: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
@@ -394,7 +1375,7 @@
           </div>
           <div>
             <h1 class="text-xl font-bold tracking-tight">Ultimate Tool for Student</h1>
-            <p class="text-xs opacity-70">Liquid Glass Workspace</p>
+            <p class="text-xs opacity-70">Learning Systems Workspace</p>
           </div>
 
         </div>
@@ -459,7 +1440,7 @@
             <span class="font-bold text-sm sm:text-base tracking-tight">Ultimate Tool for Student</span>
             <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">v4.0 PWA</span>
           </div>
-          <p class="text-[11px] opacity-65 hidden sm:block">Adaptive Neural Arena • Multi-LLM Hub • Student Lounge</p>
+          <p class="text-[11px] opacity-65 hidden sm:block">LEARNING SYSTEMS / PERSONAL DATA SPACE</p>
         </div>
       </div>
 
@@ -503,7 +1484,7 @@
           <span id="sound-toggle-icon">🔊</span>
         </button>
 
-        <button onclick="toggleTheme()" class="liquid-pill p-2.5 rounded-2xl text-xs font-semibold hover:scale-105 transition" title="Switch Light / Enhanced Liquid Glass Dark">
+        <button onclick="toggleTheme()" class="liquid-pill p-2.5 rounded-2xl text-xs font-semibold hover:scale-105 transition" title="Switch light or dark theme">
           <span id="theme-toggle-icon">☀️</span>
         </button>
 
@@ -517,6 +1498,34 @@
         </button>
       </div>
     </header>
+
+    <div class="uts-command-ribbon liquid-glass" role="status" aria-label="UTS system overview">
+      <div class="uts-ribbon-lead">
+        <div class="uts-ribbon-label">UTS / System Status</div>
+        <div class="uts-ribbon-value"><span class="uts-signal"></span>PERSONAL LEARNING OPERATIONS</div>
+      </div>
+      <div class="uts-ribbon-cell">
+        <div class="uts-ribbon-label">AI Routing</div>
+        <div id="system-provider-label" class="uts-ribbon-value">INITIALIZING</div>
+      </div>
+      <div class="uts-ribbon-cell">
+        <div class="uts-ribbon-label">Session</div>
+        <div class="uts-ribbon-value"><span class="uts-signal"></span>DEVICE-LOCAL</div>
+      </div>
+      <div class="uts-ribbon-cell">
+        <div class="uts-ribbon-label">Cloud Link</div>
+        <div id="system-cloud-label" class="uts-ribbon-value"><span class="uts-signal"></span>CHECKING</div>
+      </div>
+    </div>
+
+    <section class="uts-workspace-intro" aria-labelledby="uts-workspace-title">
+      <div>
+        <div class="uts-kicker">UTS / LEARNING SYSTEMS</div>
+        <h1 id="uts-workspace-title">Study, strategy, signal.</h1>
+        <p>One workspace for practice, play, and a clearer view of your progress.</p>
+      </div>
+      <span class="uts-intro-index">SYSTEM 01—06</span>
+    </section>
 
     <!-- ========================================================= -->
     <!-- TAB 1: GAMING ARENA & ADAPTIVE NEURAL SPARRING ENGINE     -->
@@ -566,13 +1575,68 @@
         </div>
       </div>
 
+      <section class="uts-overview-grid" aria-label="Learning and strategy telemetry">
+        <div class="uts-data-panel">
+          <div class="uts-data-panel-head">
+            <div>
+              <div class="uts-panel-kicker">LOCAL PATTERN MEMORY / SPATIAL</div>
+              <h2>Player move footprint</h2>
+            </div>
+            <span id="uts-pattern-move-count" class="uts-chart-total">0 MOVES LOGGED</span>
+          </div>
+          <div id="uts-pattern-chart" class="uts-pattern-chart" role="img" aria-label="Observed player move distribution by board sector">
+            <div class="uts-chart-column">
+              <span class="uts-chart-value" data-pattern-value="center">0</span>
+              <div class="uts-chart-track"><span class="uts-chart-bar" data-pattern-bar="center" style="height: 2px"></span></div>
+              <span class="uts-chart-label">CENTER</span>
+            </div>
+            <div class="uts-chart-column">
+              <span class="uts-chart-value" data-pattern-value="topLeft">0</span>
+              <div class="uts-chart-track"><span class="uts-chart-bar" data-pattern-bar="topLeft" style="height: 2px"></span></div>
+              <span class="uts-chart-label">NW</span>
+            </div>
+            <div class="uts-chart-column">
+              <span class="uts-chart-value" data-pattern-value="topRight">0</span>
+              <div class="uts-chart-track"><span class="uts-chart-bar" data-pattern-bar="topRight" style="height: 2px"></span></div>
+              <span class="uts-chart-label">NE</span>
+            </div>
+            <div class="uts-chart-column">
+              <span class="uts-chart-value" data-pattern-value="bottomLeft">0</span>
+              <div class="uts-chart-track"><span class="uts-chart-bar" data-pattern-bar="bottomLeft" style="height: 2px"></span></div>
+              <span class="uts-chart-label">SW</span>
+            </div>
+            <div class="uts-chart-column">
+              <span class="uts-chart-value" data-pattern-value="bottomRight">0</span>
+              <div class="uts-chart-track"><span class="uts-chart-bar" data-pattern-bar="bottomRight" style="height: 2px"></span></div>
+              <span class="uts-chart-label">SE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="uts-data-panel">
+          <div class="uts-data-panel-head">
+            <div>
+              <div class="uts-panel-kicker">SYSTEMS / LIVE CONFIGURATION</div>
+              <h2>Workspace signal</h2>
+            </div>
+            <span class="uts-chart-total">LOCAL</span>
+          </div>
+          <div class="uts-system-list">
+            <div class="uts-system-row"><span>AI route</span><strong id="uts-overview-active-model">—</strong></div>
+            <div class="uts-system-row"><span>Matches recorded</span><strong id="uts-overview-match-count">0</strong></div>
+            <div class="uts-system-row"><span>Observed moves</span><strong id="uts-overview-move-total">0</strong></div>
+            <div class="uts-system-row"><span>Game systems</span><strong>06 AVAILABLE</strong></div>
+          </div>
+        </div>
+      </section>
+
       <!-- Home Game Browser Grid -->
       <div id="game-home-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- Gomoku Card -->
         <div onclick="launchGame('gomoku')" class="liquid-glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-2xl">⚫</span>
+              <span class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center font-mono text-xs font-bold">01</span>
               <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400">9×9 – 19×19</span>
             </div>
             <h3 class="text-lg font-bold group-hover:text-emerald-400 transition">Gomoku (Five-in-a-Row)</h3>
@@ -588,7 +1652,7 @@
         <div onclick="launchGame('go')" class="liquid-glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-2xl">⚪</span>
+              <span class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center font-mono text-xs font-bold">02</span>
               <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400">9×9 / 13×13 / 19×19</span>
             </div>
             <h3 class="text-lg font-bold group-hover:text-emerald-400 transition">Go (Weiqi / Baduk)</h3>
@@ -604,7 +1668,7 @@
         <div onclick="launchGame('chess')" class="liquid-glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-500/30 flex items-center justify-center text-2xl">♞</span>
+              <span class="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-500/30 flex items-center justify-center font-mono text-xs font-bold">03</span>
               <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400">Minimax + Memory</span>
             </div>
             <h3 class="text-lg font-bold group-hover:text-emerald-400 transition">Grandmaster Chess</h3>
@@ -620,7 +1684,7 @@
         <div onclick="launchGame('airplane')" class="liquid-glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-2xl">✈️</span>
+              <span class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center font-mono text-xs font-bold">04</span>
               <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400">60 FPS Arcade</span>
             </div>
             <h3 class="text-lg font-bold group-hover:text-emerald-400 transition">2D Sky Vanguard</h3>
@@ -636,7 +1700,7 @@
         <div onclick="launchGame('reversi')" class="liquid-glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-2xl">🌗</span>
+              <span class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center font-mono text-xs font-bold">05</span>
               <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-400">8×8 Tactical</span>
             </div>
             <h3 class="text-lg font-bold group-hover:text-emerald-400 transition">Reversi (Othello)</h3>
@@ -652,11 +1716,11 @@
         <div onclick="launchGame('2048')" class="liquid-glass-card rounded-3xl p-6 cursor-pointer group flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="w-12 h-12 rounded-2xl bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-2xl">🔢</span>
+              <span class="w-12 h-12 rounded-2xl bg-teal-500/20 border border-teal-500/30 flex items-center justify-center font-mono text-xs font-bold">06</span>
               <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400">Logic + AI Hint</span>
             </div>
             <h3 class="text-lg font-bold group-hover:text-emerald-400 transition">2048 Neural Matrix</h3>
-            <p class="text-xs opacity-75 mt-1.5 leading-relaxed">Combine matching powers of two on a Liquid Glass grid with an on-demand Expectimax AI move advisor.</p>
+            <p class="text-xs opacity-75 mt-1.5 leading-relaxed">Combine matching powers of two in a clean logic grid with an on-demand Expectimax AI move advisor.</p>
           </div>
           <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-emerald-400">
             <span>Launch Puzzle</span>
@@ -693,7 +1757,7 @@
           <div class="lg:col-span-4 flex flex-col gap-4">
             <div class="liquid-glass-card rounded-2xl p-4">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">⚡ Live AI Search Telemetry</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Live AI Search Telemetry</span>
                 <span id="ai-thinking-badge" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/10">Idle</span>
               </div>
               <p id="ai-thought-text" class="text-xs opacity-80 leading-relaxed font-mono">
@@ -712,7 +1776,7 @@
             </div>
 
             <div class="liquid-glass-card rounded-2xl p-4">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">🧠 Opponent Pattern Memory</h4>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Opponent Pattern Memory</h4>
               <p class="text-[11px] opacity-75 mb-3">
                 The sparring engine records your spatial heatmap, opening preferences, and aggression ratio across matches to counter your habits.
               </p>
@@ -850,10 +1914,10 @@
             <label class="block text-[11px] font-bold uppercase tracking-wider opacity-70 mb-2">Conversation Mode</label>
             <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-black/25 border border-white/10">
               <button id="mode-freeform-btn" onclick="setAiChatMode('freeform')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 shadow transition">
-                💬 Free-Form Chat
+                Free-Form Chat
               </button>
               <button id="mode-learning-btn" onclick="setAiChatMode('learning')" class="py-2.5 px-3 rounded-xl text-xs font-bold opacity-75 hover:opacity-100 transition">
-                🎓 Learning Mode
+                Learning Mode
               </button>
             </div>
             <p id="ai-mode-description" class="text-[11px] opacity-70 mt-2 leading-relaxed">
@@ -877,6 +1941,18 @@
             <select id="ai-tab-model" onchange="handleGlobalModelChange(this.value)" class="liquid-input w-full px-3.5 py-2.5 rounded-2xl text-xs font-mono">
             </select>
           </div>
+          <div class="rounded-2xl border border-cyan-300/15 bg-slate-950/25 p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-200/75">Ollama model inventory</span>
+              <button type="button" onclick="refreshOllamaModels()" class="liquid-pill rounded-lg px-2.5 py-1.5 text-[10px] font-semibold hover:border-cyan-300/50">↻ Scan device</button>
+            </div>
+            <div class="flex gap-2">
+              <input id="ai-custom-model" type="text" maxlength="160" placeholder="Installed model name or model:tag" class="liquid-input min-w-0 flex-1 rounded-xl px-3 py-2 text-[10px] font-mono" />
+              <button type="button" onclick="applyCustomModel('ai-custom-model')" class="rounded-xl bg-cyan-400/90 px-3 py-2 text-[10px] font-bold text-slate-950 hover:bg-cyan-300">Use ID</button>
+            </div>
+            <button id="ai-install-model-btn" type="button" onclick="installOllamaModel()" class="w-full rounded-xl border border-cyan-300/20 bg-cyan-400/10 px-3 py-2 text-[10px] font-semibold text-cyan-100 hover:border-cyan-300/50">＋ Download any Ollama Library model</button>
+            <p id="ollama-model-status" class="text-[10px] leading-relaxed opacity-60" aria-live="polite">Scans local Ollama tags. Any installed model ID can be selected.</p>
+          </div>
           <div class="flex items-center justify-between pt-1">
             <label class="flex items-center gap-2 text-xs cursor-pointer">
               <input type="checkbox" id="share-game-telemetry-chk" checked class="rounded accent-emerald-500" />
@@ -892,16 +1968,25 @@
         <!-- Quick Prompt Chips -->
         <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-3 border-b border-white/10">
           <button onclick="injectQuickPrompt('Explain quantum entanglement simply with an everyday analogy.')" class="liquid-pill whitespace-nowrap px-3 py-1.5 rounded-xl text-xs hover:border-emerald-400/50 transition">
-            ⚛️ Quantum Analogy
+            Quantum Analogy
           </button>
           <button onclick="injectQuickPrompt('Analyze my current strategy game playstyle patterns and give me 3 tips to improve.')" class="liquid-pill whitespace-nowrap px-3 py-1.5 rounded-xl text-xs hover:border-amber-400/50 transition">
-            ♟️ Analyze My Game Patterns
+            Analyze Game Patterns
           </button>
           <button onclick="injectQuickPrompt('Write a clean Python binary search function with time complexity notes.')" class="liquid-pill whitespace-nowrap px-3 py-1.5 rounded-xl text-xs hover:border-sky-400/50 transition">
-            💻 Python Binary Search
+            Python Binary Search
           </button>
           <button onclick="injectQuickPrompt('Quiz me on calculus derivatives step-by-step.')" class="liquid-pill whitespace-nowrap px-3 py-1.5 rounded-xl text-xs hover:border-purple-400/50 transition">
-            📐 Socratic Math Quiz
+            Socratic Math Quiz
+          </button>
+          <button onclick="injectQuickPrompt('Create a focused study plan for the topic I provide. Ask about my available time if it is missing, then give me short study blocks and recall questions.')" class="liquid-pill whitespace-nowrap px-3 py-1.5 rounded-xl text-xs hover:border-cyan-300/50 transition">
+            Study Plan
+          </button>
+          <button onclick="injectQuickPrompt('Turn the topic I provide into 8 concise flashcards. Put one question and one answer on each card, then add a short self-test.')" class="liquid-pill whitespace-nowrap px-3 py-1.5 rounded-xl text-xs hover:border-cyan-300/50 transition">
+            Flashcards
+          </button>
+          <button onclick="injectQuickPrompt('Review the code I provide for correctness, edge cases, readability, and performance. Explain each finding and suggest a corrected version only when useful.')" class="liquid-pill whitespace-nowrap px-3 py-1.5 rounded-xl text-xs hover:border-cyan-300/50 transition">
+            Code Review
           </button>
         </div>
 
@@ -976,19 +2061,22 @@
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-lg font-bold">Agentic AI</h2>
-              <span class="agent-passive-badge text-[10px] font-mono rounded-full px-2.5 py-1 bg-sky-400/10 border border-sky-300/25 text-sky-200">PASSIVE PLANNER</span>
+              <span class="agent-passive-badge text-[10px] font-mono rounded-full px-2.5 py-1 bg-sky-400/10 border border-sky-300/25 text-sky-200">APPROVAL-GATED</span>
             </div>
-            <p class="text-xs opacity-70 mt-1 max-w-3xl">Drafts text-only plans with your selected model. It has no mouse, keyboard, microphone, system, or browser-control tools; nothing is executed.</p>
+            <p class="text-xs opacity-70 mt-1 max-w-3xl">Drafts a bounded mouse/keyboard plan with your selected model. Review the JSON, approve it in the app, then confirm each batch in a native dialog. Actions are limited to the focused UTS window; text typing supports printable ASCII only. There is no screenshot, shell, browser, or system access.</p>
           </div>
-          <div class="text-[10px] font-mono opacity-60">3-CHECK REVIEW • NO AUTOMATION</div>
+          <div class="text-right text-[10px] font-mono opacity-70">
+            <div>3-CHECK REVIEW • NATIVE APPROVAL</div>
+            <div id="agent-bridge-status" aria-live="polite" class="mt-1 text-slate-400">CHECKING LOCAL INPUT BRIDGE</div>
+          </div>
         </div>
       </div>
 
       <div class="lg:col-span-5 liquid-glass rounded-3xl p-5 space-y-4">
         <form onsubmit="draftAgentPlan(event)" class="space-y-4">
           <div>
-            <label for="agent-plan-goal" class="block text-xs font-semibold mb-1.5">What would you like a plan for?</label>
-            <textarea id="agent-plan-goal" maxlength="1600" rows="5" class="liquid-input w-full rounded-2xl px-4 py-3 text-sm resize-y" placeholder="Describe a study or UTS task. The AI will only return a written plan."></textarea>
+            <label for="agent-plan-goal" class="block text-xs font-semibold mb-1.5">What would you like UTS to do?</label>
+            <textarea id="agent-plan-goal" maxlength="1600" rows="5" class="liquid-input w-full rounded-2xl px-4 py-3 text-sm resize-y" placeholder="Describe an action inside the UTS window. The model cannot see the screen, so include coordinates or describe the controls you want it to use."></textarea>
           </div>
           <div class="space-y-2 text-xs">
             <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2">
@@ -998,12 +2086,12 @@
               <span>2. Selected provider is configured</span><span id="agent-check-provider" class="agent-check-indicator font-mono text-slate-400">WAITING</span>
             </div>
             <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2">
-              <span>3. No actions will run; request approved</span><span id="agent-check-consent" class="agent-check-indicator font-mono text-slate-400">WAITING</span>
+              <span>3. Isolated request approved</span><span id="agent-check-consent" class="agent-check-indicator font-mono text-slate-400">WAITING</span>
             </div>
           </div>
           <label class="flex items-start gap-2 text-[11px] leading-relaxed opacity-75">
             <input id="agent-plan-consent" type="checkbox" class="mt-0.5 accent-emerald-500" />
-            <span>I approve sending this goal alone to the selected AI provider for a text-only plan. No chat history, game telemetry, or device actions are included.</span>
+            <span>I approve sending this goal alone to the selected AI provider to draft an action plan. No chat history or game telemetry is included. Nothing executes automatically.</span>
           </label>
           <button type="submit" class="w-full rounded-2xl bg-gradient-to-r from-sky-300 to-emerald-300 px-4 py-3 text-xs font-bold text-slate-950 shadow-lg shadow-sky-500/10">Run 3 checks & draft plan</button>
         </form>
@@ -1012,12 +2100,20 @@
       <div class="lg:col-span-7 liquid-glass rounded-3xl p-5 flex flex-col min-h-[420px]">
         <div class="flex items-center justify-between border-b border-white/10 pb-3">
           <div>
-            <h3 class="text-sm font-bold">Plan preview</h3>
+            <h3 class="text-sm font-bold">Action plan review</h3>
             <p id="agent-plan-status" aria-live="polite" class="text-[10px] opacity-60 mt-1">No plan requested. No actions have been taken.</p>
           </div>
           <span class="text-xl" aria-hidden="true">⌘</span>
         </div>
-        <div id="agent-plan-output" class="flex-1 overflow-y-auto whitespace-pre-wrap break-words py-4 text-sm leading-relaxed opacity-80">Enter a goal, review the three checks, and explicitly approve one text-only request.</div>
+        <div id="agent-plan-output" class="flex-1 overflow-y-auto whitespace-pre-wrap break-words py-4 text-sm leading-relaxed opacity-80">Enter a goal, review the three checks, and approve one isolated request. The model cannot see your screen.</div>
+        <div id="agent-execute-controls" class="hidden mt-4 border-t border-white/10 pt-4 space-y-3">
+          <label class="flex items-start gap-2 text-[11px] leading-relaxed opacity-80">
+            <input id="agent-execute-consent" type="checkbox" class="mt-0.5 accent-emerald-500" />
+            <span>I reviewed this exact action list and want to request execution. UTS will show a separate native confirmation before any input is sent.</span>
+          </label>
+          <button id="agent-execute-button" type="button" onclick="executeAgentPlan()" disabled class="w-full rounded-2xl bg-emerald-300 px-4 py-3 text-xs font-bold text-slate-950 disabled:cursor-not-allowed disabled:opacity-40">Review & execute in UTS</button>
+          <p id="agent-execute-status" aria-live="polite" class="text-[10px] opacity-60">No input actions are running.</p>
+        </div>
       </div>
     </section>
 
@@ -1150,13 +2246,13 @@
       <div class="liquid-glass rounded-3xl p-6 space-y-5 flex flex-col justify-between">
         <div class="space-y-5">
           <div>
-            <h2 class="text-lg font-bold">Liquid Glass & Adaptive Sparring</h2>
-            <p class="text-xs opacity-70">Tune dark-mode glass translucency, backdrop blur, and AI learning parameters.</p>
+            <h2 class="text-lg font-bold">Interface & Adaptive Sparring</h2>
+            <p class="text-xs opacity-70">Tune panel contrast, chart-grid spacing, and AI learning parameters.</p>
           </div>
 
           <div>
             <div class="flex justify-between text-xs font-semibold mb-1.5">
-              <span>Glass Surface Opacity</span>
+              <span>Panel Contrast</span>
               <span id="glass-alpha-label" class="font-mono text-emerald-400">56%</span>
             </div>
             <input type="range" min="25" max="88" value="56" oninput="updateGlassAlpha(this.value)" class="w-full" />
@@ -1164,7 +2260,7 @@
 
           <div>
             <div class="flex justify-between text-xs font-semibold mb-1.5">
-              <span>Backdrop Refraction Blur</span>
+              <span>Chart Grid Spacing</span>
               <span id="glass-blur-label" class="font-mono text-emerald-400">28px</span>
             </div>
             <input type="range" min="8" max="44" value="28" oninput="updateGlassBlur(this.value)" class="w-full" />
@@ -1341,6 +2437,7 @@
       aiChatMode: 'freeform', // 'freeform' | 'learning'
       aiThinking: false,
       aiHistory: [],
+      ollamaModels: [],
       voice: {
         recognition: null,
         recognitionActive: false,
@@ -1399,6 +2496,9 @@
     };
     let supabaseClient = null;
     let authMode = 'signup';
+    let agentBridgeState = { available: false, reason: 'The desktop launcher is required.' };
+    let agentPendingActions = null;
+    let agentExecuting = false;
 
     /* ---------------------------------------------------------------------
        2. INITIALIZATION & TOAST NOTIFICATIONS
@@ -1408,6 +2508,16 @@
       applyLauncherOptions();
       applyTheme(appState.theme);
       syncAllModelSelectors();
+      document.getElementById('agent-execute-consent').addEventListener('change', event => {
+        document.getElementById('agent-execute-button').disabled =
+          !event.target.checked || !agentPendingActions || agentExecuting;
+      });
+      switchTab('games');
+      updateSystemCloudStatus(
+        window.UTS_SUPABASE_CONFIG ? 'WAITING FOR AUTH' : 'NOT CONFIGURED',
+        Boolean(window.UTS_SUPABASE_CONFIG)
+      );
+      if (appState.settings.provider === 'ollama') void refreshOllamaModels({ notify: false });
       updatePatternTelemetryUI();
       initAuthGate();
       initNeuralSphere();
@@ -1415,6 +2525,7 @@
       setAiVisualization('sphere');
       updateAiNetworkDestination();
       updateAiActivity('idle', 'Waiting for a user prompt.');
+      void refreshAgentBridgeStatus();
       installSoundEffects();
       void initializeSupabase();
       window.addEventListener('pagehide', () => {
@@ -1613,6 +2724,7 @@
     function updateGlassAlpha(val) {
       appState.settings.glassAlpha = Number(val);
       document.documentElement.style.setProperty('--glass-alpha', (val / 100).toFixed(2));
+      document.documentElement.style.setProperty('--uts-panel-contrast', (val / 100).toFixed(2));
       const lbl = document.getElementById('glass-alpha-label');
       if (lbl) lbl.textContent = `${val}%`;
       saveSettings();
@@ -1621,6 +2733,7 @@
     function updateGlassBlur(val) {
       appState.settings.glassBlur = Number(val);
       document.documentElement.style.setProperty('--glass-blur', `${val}px`);
+      document.documentElement.style.setProperty('--uts-grid-step', `${val}px`);
       const lbl = document.getElementById('glass-blur-label');
       if (lbl) lbl.textContent = `${val}px`;
       saveSettings();
@@ -1869,8 +2982,12 @@
         showToast(`Saved Supabase settings are invalid: ${error.message}`, 'error');
         return;
       }
-      if (!config?.url || !config.anonKey) return;
+      if (!config?.url || !config.anonKey) {
+        updateSystemCloudStatus('NOT CONFIGURED', false);
+        return;
+      }
       if (!window.supabase?.createClient) {
+        updateSystemCloudStatus('SDK UNAVAILABLE', false);
         showToast('Supabase SDK did not load. Check your internet connection and reload.', 'error');
         return;
       }
@@ -1891,13 +3008,16 @@
           }
         });
         if (data.session) {
+          updateSystemCloudStatus('AUTHENTICATED', true);
           await applySupabaseSession(data.session);
         } else {
+          updateSystemCloudStatus('AUTH REQUIRED', false);
           initAuthGate();
           renderLounge();
         }
       } catch (error) {
         supabaseClient = null;
+        updateSystemCloudStatus('CONNECTION ERROR', false);
         showToast(`Cloud connection failed: ${error.message || 'check Supabase configuration'}`, 'error');
         initAuthGate();
       }
@@ -1940,6 +3060,7 @@
         displayName: profile.display_name,
         isAdmin: profile.is_admin === true
       };
+      updateSystemCloudStatus('AUTHENTICATED', true);
       const { error: lastSeenError } = await supabaseClient.rpc('uts_touch_last_seen');
       if (lastSeenError) {
         showToast(`Cloud last-seen status could not update: ${lastSeenError.message}`, 'error');
@@ -1961,6 +3082,7 @@
       appState.cloud.user = null;
       appState.cloud.account = null;
       appState.cloud.onlineUsers = [];
+      updateSystemCloudStatus('SIGNED OUT', false);
       renderCloudAdminUsers();
       authMode = 'signin';
       initAuthGate();
@@ -2156,8 +3278,10 @@
 
       document.querySelectorAll('.nav-tab-btn').forEach(btn => {
         if (btn.dataset.tab === tabName) {
+          btn.setAttribute('aria-current', 'page');
           btn.className = 'nav-tab-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20';
         } else {
+          btn.removeAttribute('aria-current');
           btn.className = 'nav-tab-btn px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 liquid-pill hover:border-emerald-400/40';
         }
       });
@@ -2172,10 +3296,10 @@
     --------------------------------------------------------------------- */
     function syncAllModelSelectors() {
       const provider = appState.settings.provider;
-      const models = PROVIDER_MODELS[provider] || [];
-      if (!models.includes(appState.settings.model) && appState.settings.model) {
-        models.unshift(appState.settings.model);
-      }
+      const models = provider === 'ollama'
+        ? [...new Set(appState.ollamaModels)]
+        : [...(PROVIDER_MODELS[provider] || [])];
+      if (appState.settings.model && !models.includes(appState.settings.model)) models.unshift(appState.settings.model);
 
       ['topbar-provider-select', 'ai-tab-provider', 'settings-provider'].forEach(id => {
         const el = document.getElementById(id);
@@ -2185,13 +3309,186 @@
       ['topbar-model-select', 'ai-tab-model', 'settings-model'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.innerHTML = models.map(m => `<option value="${m}" class="bg-slate-900 text-white">${m}</option>`).join('');
+        el.replaceChildren(...models.map(model => {
+          const option = document.createElement('option');
+          option.value = model;
+          option.textContent = provider === 'ollama' && appState.ollamaModels.includes(model)
+            ? `${model} • INSTALLED`
+            : model;
+          option.className = 'bg-slate-900 text-white';
+          return option;
+        }));
         el.value = appState.settings.model;
       });
 
       const sphereLbl = document.getElementById('sphere-model-label');
       if (sphereLbl) sphereLbl.textContent = `${provider.toUpperCase()} • ${appState.settings.model}`;
+      const providerLabel = document.getElementById('system-provider-label');
+      if (providerLabel) providerLabel.textContent = `${provider.toUpperCase()} / ${appState.settings.model}`;
+      const overviewModel = document.getElementById('uts-overview-active-model');
+      if (overviewModel) overviewModel.textContent = `${provider.toUpperCase()} / ${appState.settings.model}`;
       updateAiNetworkDestination();
+    }
+
+    function updateSystemCloudStatus(status, connected) {
+      const label = document.getElementById('system-cloud-label');
+      if (!label) return;
+      const signal = label.querySelector('.uts-signal');
+      if (signal) {
+        label.replaceChildren(signal, document.createTextNode(status));
+        signal.style.background = connected ? 'var(--uts-cyan)' : '#64748b';
+        signal.style.boxShadow = connected ? '0 0 12px rgba(53, 220, 255, 0.9)' : 'none';
+      } else {
+        label.textContent = status;
+      }
+    }
+
+    async function refreshOllamaModels({ notify = true } = {}) {
+      const status = document.getElementById('ollama-model-status');
+      if (status) status.textContent = 'Scanning the configured Ollama API…';
+      try {
+        const endpoint = new URL(appState.settings.ollamaUrl || 'http://localhost:11434/api/chat');
+        if (!['http:', 'https:'].includes(endpoint.protocol) || !endpoint.pathname.endsWith('/api/chat')) {
+          throw new Error('Use an Ollama /api/chat endpoint to scan its model inventory.');
+        }
+        endpoint.pathname = endpoint.pathname.replace(/\/api\/chat$/, '/api/tags');
+        endpoint.search = '';
+        endpoint.hash = '';
+
+        let models;
+        const isLocalEndpoint =
+          endpoint.protocol === 'http:' &&
+          ['localhost', '127.0.0.1', '[::1]'].includes(endpoint.hostname) &&
+          endpoint.port === '11434';
+        if (window.utsDesktop?.ollamaModels && isLocalEndpoint) {
+          models = await window.utsDesktop.ollamaModels();
+        } else {
+          const response = await fetch(endpoint, {
+            redirect: 'error',
+            signal: AbortSignal.timeout(8000)
+          });
+          if (!response.ok) throw new Error(`Ollama returned HTTP ${response.status} while listing models.`);
+          const data = await response.json();
+          if (!Array.isArray(data.models)) throw new Error('Ollama returned an invalid model list.');
+          models = data.models.map(model => model?.name);
+        }
+
+        if (!Array.isArray(models) || models.some(model => typeof model !== 'string')) {
+          throw new Error('Ollama returned an invalid model list.');
+        }
+        appState.ollamaModels = [...new Set(models)].sort((a, b) => a.localeCompare(b));
+        if (appState.settings.provider === 'ollama') {
+          const normalizeModelName = name => name.replace(/:latest$/, '');
+          const installedSelection = appState.ollamaModels.find(model =>
+            normalizeModelName(model) === normalizeModelName(appState.settings.model)
+          );
+          if (installedSelection && installedSelection !== appState.settings.model) {
+            appState.settings.model = installedSelection;
+            saveSettings();
+          }
+        }
+        syncAllModelSelectors();
+        const detail = appState.ollamaModels.length
+          ? `${appState.ollamaModels.length} installed model${appState.ollamaModels.length === 1 ? '' : 's'} found. All are available in the model selector.`
+          : 'Ollama is reachable, but no models are installed yet.';
+        if (status) status.textContent = detail;
+        if (notify) showToast(detail, appState.ollamaModels.length ? 'info' : 'warn');
+        return appState.ollamaModels;
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : String(error);
+        if (status) {
+          status.textContent = `Model scan failed: ${detail}${window.utsDesktop ? '' : ' Check Ollama CORS access for browser use.'}`;
+        }
+        if (notify) showToast(`Could not scan Ollama models: ${detail}`, 'error');
+        return [];
+      }
+    }
+
+    async function installOllamaModel(inputId = 'ai-custom-model') {
+      if (appState.settings.provider !== 'ollama') {
+        showToast('Switch the active provider to Ollama before downloading a local model.', 'warn');
+        return;
+      }
+      const model = document.getElementById(inputId)?.value.trim();
+      if (!model || model.length > 160 || !/^[a-zA-Z0-9._:/-]+$/.test(model) || model.split('/').some(part => !part || part === '.' || part === '..')) {
+        showToast('Enter a valid Ollama model ID, such as llama3.2 or namespace/model:tag.', 'error');
+        return;
+      }
+
+      const status = document.getElementById('ollama-model-status');
+      const downloadButton = document.getElementById('ai-install-model-btn');
+      const originalButtonLabel = downloadButton?.textContent;
+      if (downloadButton) {
+        downloadButton.disabled = true;
+        downloadButton.textContent = 'Preparing download…';
+      }
+      if (status) status.textContent = `Preparing download for ${model}…`;
+      try {
+        const endpoint = new URL(appState.settings.ollamaUrl || 'http://localhost:11434/api/chat');
+        if (!['http:', 'https:'].includes(endpoint.protocol) || !endpoint.pathname.endsWith('/api/chat')) {
+          throw new Error('Use an Ollama /api/chat endpoint to download a model.');
+        }
+        endpoint.pathname = endpoint.pathname.replace(/\/api\/chat$/, '/api/pull');
+        endpoint.search = '';
+        endpoint.hash = '';
+        const isLocalEndpoint =
+          endpoint.protocol === 'http:' &&
+          ['localhost', '127.0.0.1', '[::1]'].includes(endpoint.hostname) &&
+          endpoint.port === '11434';
+
+        let models;
+        if (window.utsDesktop?.ollamaPull && isLocalEndpoint) {
+          if (downloadButton) downloadButton.textContent = 'Waiting for confirmation…';
+          const result = await window.utsDesktop.ollamaPull(model);
+          if (result.cancelled) {
+            if (status) status.textContent = 'Model download cancelled.';
+            return;
+          }
+          if (downloadButton) downloadButton.textContent = 'Downloading model…';
+          models = result.models;
+        } else {
+          if (!window.confirm(`Download "${model}" to this device? The model may require several gigabytes of network data and disk space.`)) {
+            if (status) status.textContent = 'Model download cancelled.';
+            return;
+          }
+          if (downloadButton) downloadButton.textContent = 'Downloading model…';
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ model, stream: false }),
+            redirect: 'error',
+            signal: AbortSignal.timeout(30 * 60 * 1000)
+          });
+          if (!response.ok) throw new Error(`Ollama returned HTTP ${response.status} while downloading the model.`);
+          const result = await response.json();
+          if (result.status !== 'success') throw new Error(`Ollama did not confirm the download${result.status ? `: ${result.status}` : '.'}`);
+          models = await refreshOllamaModels({ notify: false });
+        }
+
+        const normalizeModelName = name => name.replace(/:latest$/, '');
+        const installedModel = Array.isArray(models)
+          ? models.find(name => normalizeModelName(name) === normalizeModelName(model))
+          : null;
+        if (!installedModel) {
+          throw new Error('The model download finished, but Ollama did not list that exact model as installed.');
+        }
+        appState.ollamaModels = [...new Set(models)].sort((a, b) => a.localeCompare(b));
+        appState.settings.model = installedModel;
+        saveSettings();
+        syncAllModelSelectors();
+        const detail = `Installed ${installedModel}; it is now selected.`;
+        if (status) status.textContent = detail;
+        showToast(detail, 'info');
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : String(error);
+        if (status) status.textContent = `Download failed: ${detail}`;
+        showToast(`Could not download Ollama model: ${detail}`, 'error');
+      } finally {
+        if (downloadButton) {
+          downloadButton.disabled = false;
+          downloadButton.textContent = originalButtonLabel;
+        }
+      }
     }
 
     function setAiVisualization(view) {
@@ -2283,12 +3580,19 @@
     }
 
     function handleGlobalProviderChange(newProvider) {
+      if (!Object.prototype.hasOwnProperty.call(PROVIDER_MODELS, newProvider)) {
+        showToast('The selected AI provider is not supported.', 'error');
+        return;
+      }
       appState.settings.provider = newProvider;
-      appState.settings.model = PROVIDER_MODELS[newProvider][0];
+      appState.settings.model = newProvider === 'ollama'
+        ? appState.ollamaModels[0] || PROVIDER_MODELS.ollama[0]
+        : PROVIDER_MODELS[newProvider][0];
       saveSettings();
       syncAllModelSelectors();
       setAiConnectionStatus('Ready to connect');
       showToast(`Switched AI provider to ${newProvider.toUpperCase()}`, 'info');
+      if (newProvider === 'ollama') void refreshOllamaModels({ notify: false });
     }
 
     function handleGlobalModelChange(newModel) {
@@ -2298,9 +3602,14 @@
       showToast(`Active model updated: ${newModel}`, 'info');
     }
 
-    function applyCustomModel() {
-      const val = document.getElementById('settings-custom-model').value.trim();
+    function applyCustomModel(inputId = 'settings-custom-model') {
+      const input = document.getElementById(inputId);
+      const val = input?.value.trim();
       if (!val) return;
+      if (val.length > 160 || !/^[a-zA-Z0-9._:/-]+$/.test(val) || val.split('/').some(part => !part || part === '.' || part === '..')) {
+        showToast('Enter a valid model ID (letters, numbers, ".", "_", "-", "/", or ":").', 'error');
+        return;
+      }
       appState.settings.model = val;
       saveSettings();
       syncAllModelSelectors();
@@ -2351,6 +3660,66 @@
       return false;
     }
 
+    function parseAgentPlan(responseText) {
+      const trimmed = responseText.trim();
+      const codeBlock = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+      const parsed = JSON.parse(codeBlock ? codeBlock[1] : trimmed);
+      if (!parsed || Array.isArray(parsed) || typeof parsed !== 'object' ||
+          Object.keys(parsed).length !== 1 || !Array.isArray(parsed.actions) ||
+          parsed.actions.length < 1 || parsed.actions.length > 12) {
+        throw new Error('The model must return one JSON object with 1–12 actions.');
+      }
+
+      const keys = new Set(['backspace', 'delete', 'down', 'end', 'enter', 'esc', 'home', 'left', 'right', 'space', 'tab', 'up']);
+      return parsed.actions.map((action, index) => {
+        if (!action || Array.isArray(action) || typeof action !== 'object') {
+          throw new Error(`Action ${index + 1} is not a JSON object.`);
+        }
+        if (action.type === 'click' &&
+            Object.keys(action).length === 3 &&
+            Number.isSafeInteger(action.x) && action.x >= 0 &&
+            Number.isSafeInteger(action.y) && action.y >= 0) {
+          return { type: 'click', x: action.x, y: action.y };
+        }
+        if (action.type === 'type' &&
+            Object.keys(action).length === 2 &&
+            typeof action.text === 'string' &&
+            action.text.length >= 1 && action.text.length <= 500 &&
+            /^[\x20-\x7e]+$/.test(action.text)) {
+          return { type: 'type', text: action.text };
+        }
+        if (action.type === 'press' &&
+            Object.keys(action).length === 2 &&
+            typeof action.key === 'string' &&
+            keys.has(action.key.toLowerCase())) {
+          return { type: 'press', key: action.key.toLowerCase() };
+        }
+        throw new Error(`Action ${index + 1} has invalid fields or is not supported. Text input must be printable ASCII.`);
+      });
+    }
+
+    async function refreshAgentBridgeStatus() {
+      const status = document.getElementById('agent-bridge-status');
+      try {
+        if (!window.utsDesktop?.agentStatus) {
+          agentBridgeState = { available: false, reason: 'Open UTS with the cross-platform launcher.' };
+        } else {
+          agentBridgeState = await window.utsDesktop.agentStatus();
+        }
+        if (agentBridgeState.available) {
+          status.textContent = `LOCAL INPUT READY · ${agentBridgeState.platform.toUpperCase()} · APPROVAL REQUIRED`;
+          status.className = 'mt-1 text-emerald-300';
+        } else {
+          status.textContent = agentBridgeState.reason || 'LOCAL INPUT UNAVAILABLE';
+          status.className = 'mt-1 text-amber-300';
+        }
+      } catch (error) {
+        agentBridgeState = { available: false, reason: error instanceof Error ? error.message : String(error) };
+        status.textContent = `LOCAL INPUT CHECK FAILED · ${agentBridgeState.reason}`;
+        status.className = 'mt-1 text-rose-300';
+      }
+    }
+
     async function draftAgentPlan(e) {
       e.preventDefault();
       const goal = document.getElementById('agent-plan-goal').value.trim();
@@ -2364,25 +3733,87 @@
 
       const output = document.getElementById('agent-plan-output');
       const status = document.getElementById('agent-plan-status');
+      const controls = document.getElementById('agent-execute-controls');
+      controls.classList.add('hidden');
+      agentPendingActions = null;
+      document.getElementById('agent-execute-consent').checked = false;
+      document.getElementById('agent-execute-button').disabled = true;
       if (!goalPassed || !providerPassed || !consentPassed) {
         status.textContent = 'Review the failed checks. No request was sent and no action was taken.';
-        output.textContent = 'The three checks did not pass. Complete each item above to request a text-only plan.';
+        output.textContent = 'The three checks did not pass. Complete each item above before requesting an action plan.';
         return;
       }
 
       status.textContent = `Checks passed. Sending only this goal to ${appState.settings.provider}.`;
-      output.textContent = 'Waiting for the selected AI provider to draft a plan...';
-      const result = await sendAiMessage(new Event('submit'), {
-        prompt: goal,
-        isolated: true,
-        includeTelemetry: false,
-        systemPrompt: 'You are UTS Agentic AI in passive planning mode. Create a concise, useful text-only plan for the user goal. Never claim to execute actions, control devices, browse websites, or access the operating system. Include a short verification checklist and note uncertainty where relevant.'
-      });
+      output.textContent = 'Waiting for the selected AI provider to draft a bounded JSON action plan...';
+      try {
+        const result = await sendAiMessage(new Event('submit'), {
+          prompt: goal,
+          isolated: true,
+          includeTelemetry: false,
+          systemPrompt: 'You are UTS Agentic AI. Return exactly one JSON object, with no prose or markdown, in this schema: {"actions":[{"type":"click","x":120,"y":240},{"type":"type","text":"example"},{"type":"press","key":"enter"}]}. Include 1 to 12 actions. Click coordinates are integer CSS pixels relative to the visible UTS content area; never invent coordinates when the user has not supplied enough detail. Supported keys are backspace, delete, down, end, enter, esc, home, left, right, space, tab, and up. Type only printable ASCII. You cannot see screenshots, browse, run commands, access other apps or system settings, or execute actions. Do not include hidden fields or any other action types.'
+        });
+        if (!result.success) {
+          output.textContent = result.text || 'The selected AI provider did not return a plan.';
+          status.textContent = 'Plan request failed. No actions were taken.';
+          return;
+        }
+        try {
+          agentPendingActions = parseAgentPlan(result.text);
+        } catch (error) {
+          output.textContent = `${result.text}\n\nPlan rejected: ${error.message}`;
+          status.textContent = 'The response was not a valid, supported action plan. Nothing was executed.';
+          return;
+        }
+        output.textContent = JSON.stringify({ actions: agentPendingActions }, null, 2);
+        status.textContent = 'Plan parsed. Review every action; nothing has run.';
+        await refreshAgentBridgeStatus();
+        if (agentBridgeState.available) {
+          controls.classList.remove('hidden');
+          document.getElementById('agent-execute-button').disabled =
+            !document.getElementById('agent-execute-consent').checked;
+        } else {
+          status.textContent += ` ${agentBridgeState.reason || 'Local input is unavailable.'}`;
+        }
+      } catch (error) {
+        output.textContent = error instanceof Error ? error.message : String(error);
+        status.textContent = 'Plan request failed. No actions were taken.';
+      }
+    }
 
-      output.textContent = result.text || 'No plan was returned.';
-      status.textContent = result.success
-        ? 'Plan received. It has not been executed.'
-        : 'Plan request failed. No actions were taken.';
+    async function executeAgentPlan() {
+      const button = document.getElementById('agent-execute-button');
+      const status = document.getElementById('agent-execute-status');
+      if (agentExecuting || !agentPendingActions || !agentBridgeState.available ||
+          !document.getElementById('agent-execute-consent').checked) {
+        status.textContent = 'Review the plan, approve it, and confirm the local bridge is ready.';
+        return;
+      }
+      if (!window.utsDesktop?.agentExecute) {
+        status.textContent = 'The desktop action interface is unavailable. No actions were taken.';
+        return;
+      }
+
+      agentExecuting = true;
+      button.disabled = true;
+      status.textContent = 'Waiting for the native action-by-action confirmation…';
+      try {
+        const result = await window.utsDesktop.agentExecute(agentPendingActions);
+        if (result.cancelled) {
+          status.textContent = 'Cancelled in the native dialog. No actions were taken.';
+          return;
+        }
+        status.textContent = `Completed ${result.executed} reviewed action${result.executed === 1 ? '' : 's'} in UTS.`;
+        agentPendingActions = null;
+        document.getElementById('agent-execute-controls').classList.add('hidden');
+      } catch (error) {
+        status.textContent = `Action batch stopped: ${error instanceof Error ? error.message : String(error)}`;
+        agentPendingActions = null;
+      } finally {
+        agentExecuting = false;
+        button.disabled = !agentPendingActions ||
+          !document.getElementById('agent-execute-consent').checked;
+      }
     }
 
     function injectQuickPrompt(text) {
@@ -3088,14 +4519,14 @@
         varying float vActivity;
         void main() {
           float front = clamp((vDepth + 0.35) / 1.35, 0.0, 1.0);
-          vec3 color = mix(vec3(0.12, 0.78, 0.82), vec3(1.0, 0.72, 0.28), front);
+          vec3 color = mix(vec3(0.08, 0.48, 0.94), vec3(0.26, 0.94, 1.0), front);
           float alpha = 0.18 + front * 0.3;
           if (vPointMode > 0.5) {
             float distanceFromCenter = length(gl_PointCoord - vec2(0.5));
             if (distanceFromCenter > 0.5) discard;
             float glow = 1.0 - smoothstep(0.08, 0.5, distanceFromCenter);
             float core = 1.0 - smoothstep(0.0, 0.18, distanceFromCenter);
-            color += vec3(1.0, 0.48, 0.16) * vActivity * core;
+            color += vec3(0.12, 0.72, 1.0) * vActivity * core;
             alpha = glow * (0.42 + front * 0.52);
           }
           gl_FragColor = vec4(color, alpha);
@@ -3626,6 +5057,28 @@
       document.getElementById('telemetry-sector').textContent = getFavoredSector();
       document.getElementById('telemetry-style').textContent =
         p.aggressionScore > 62 ? 'Aggressive' : p.aggressionScore < 40 ? 'Defensive' : 'Balanced';
+
+      const observedBySector = {
+        center: Math.max(0, p.quadrants.center - 2),
+        topLeft: Math.max(0, p.quadrants.topLeft - 1),
+        topRight: Math.max(0, p.quadrants.topRight - 1),
+        bottomLeft: Math.max(0, p.quadrants.bottomLeft - 1),
+        bottomRight: Math.max(0, p.quadrants.bottomRight - 1)
+      };
+      const observedTotal = Object.values(observedBySector).reduce((sum, value) => sum + value, 0);
+      const maxSectorCount = Math.max(1, ...Object.values(observedBySector));
+      Object.entries(observedBySector).forEach(([sector, count]) => {
+        const value = document.querySelector(`[data-pattern-value="${sector}"]`);
+        const bar = document.querySelector(`[data-pattern-bar="${sector}"]`);
+        if (value) value.textContent = count.toLocaleString();
+        if (bar) bar.style.height = observedTotal ? `${Math.max(4, (count / maxSectorCount) * 100)}%` : '2px';
+      });
+      const moveCount = document.getElementById('uts-pattern-move-count');
+      if (moveCount) moveCount.textContent = `${observedTotal.toLocaleString()} MOVES LOGGED`;
+      const overviewMatches = document.getElementById('uts-overview-match-count');
+      if (overviewMatches) overviewMatches.textContent = p.matchesPlayed.toLocaleString();
+      const overviewMoves = document.getElementById('uts-overview-move-total');
+      if (overviewMoves) overviewMoves.textContent = observedTotal.toLocaleString();
 
       const bars = document.getElementById('pattern-bars-container');
       if (!bars) return;
