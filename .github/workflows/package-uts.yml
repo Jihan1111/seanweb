@@ -1,0 +1,108 @@
+name: Package UTS Desktop Apps
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "uts-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  windows-portable:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install build dependencies
+        run: npm ci
+
+      - name: Inject browser Supabase configuration
+        env:
+          UTS_SUPABASE_URL: ${{ secrets.UTS_SUPABASE_URL }}
+          UTS_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.UTS_SUPABASE_PUBLISHABLE_KEY }}
+        run: node scripts/inject-supabase-config.cjs
+
+      - name: Build portable Windows app
+        run: npm run package:windows
+
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: uts-windows-portable
+          path: release/UTS-Portable-*.exe
+          if-no-files-found: error
+
+  chromeos-crostini:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install build dependencies
+        run: npm ci
+
+      - name: Inject browser Supabase configuration
+        env:
+          UTS_SUPABASE_URL: ${{ secrets.UTS_SUPABASE_URL }}
+          UTS_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.UTS_SUPABASE_PUBLISHABLE_KEY }}
+        run: node scripts/inject-supabase-config.cjs
+
+      - name: Build Crostini AppImage
+        run: |
+          npm run package:chromeos
+          (cd release && tar -czf UTS-ChromeOS-Crostini.tar.gz UTS-ChromeOS-Crostini-*.AppImage)
+
+      - name: Upload ChromeOS Crostini bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: uts-chromeos-crostini
+          path: |
+            release/UTS-ChromeOS-Crostini-*.AppImage
+            release/UTS-ChromeOS-Crostini.tar.gz
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install build dependencies
+        run: npm ci
+
+      - name: Inject browser Supabase configuration
+        env:
+          UTS_SUPABASE_URL: ${{ secrets.UTS_SUPABASE_URL }}
+          UTS_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.UTS_SUPABASE_PUBLISHABLE_KEY }}
+        run: node scripts/inject-supabase-config.cjs
+
+      - name: Build macOS disk images
+        run: npm run package:mac
+
+      - name: Upload macOS installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: uts-macos
+          path: release/UTS-macOS-*.dmg
+          if-no-files-found: error
