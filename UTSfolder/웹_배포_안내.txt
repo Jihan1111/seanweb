@@ -1,0 +1,88 @@
+UTS 웹 배포 안내 (VS Code 없이 공개 웹으로 운영하기)
+=====================================================
+
+이 안내서는 UTS를 GitHub Pages에서 공개하고, Supabase로 계정·채팅·접속 상태를 연결하는 절차입니다.
+VS Code는 코드를 수정할 때만 필요합니다. 한 번 배포한 뒤에는 공개 URL로 브라우저에서 접속할 수 있습니다.
+
+1. UTS 파일 위치
+----------------
+web/                 공개 웹 페이지, PWA 파일, 이미지
+desktop/             Electron 데스크톱 앱과 Ollama 연동 코드
+supabase/            데이터베이스 SQL과 Supabase 설정 안내
+scripts/             배포용 Supabase 설정 도구
+launchers/windows/   Windows 로컬 실행 스크립트
+.github/workflows/   GitHub Actions 자동 배포 설정 (저장소 최상위에 있어야 함)
+
+2. VS Code 밖에서 준비해야 할 것
+-------------------------------
+필수:
+- GitHub 계정과 이 저장소(Jihan1111/seanweb)에 변경사항을 올릴 권한.
+- GitHub 저장소의 Settings, Actions secrets, Pages 설정에 접근할 권한.
+- Supabase 프로젝트 대시보드 접근 권한.
+- Supabase Project URL과 Publishable/anon key. 이 두 값은 GitHub Actions secret으로 설정합니다.
+- supabase/setup.sql을 실행할 권한이 있는 신뢰된 Supabase 관리자.
+
+선택:
+- Groq/Gemini 같은 외부 AI를 웹에서 쓸 경우 각 제공자의 API key. UTS 설정 화면에서 본인 키를 입력하세요.
+- 나만의 도메인을 쓰려면 도메인과 DNS 관리 권한. 없으면 GitHub Pages 주소를 그대로 사용합니다.
+
+채팅이나 요청에 비밀번호, Supabase service_role/secret key, AI API key를 붙여 넣지 마세요.
+Publishable/anon key와 service_role key는 다릅니다. service_role key는 절대로 브라우저 코드나
+GitHub Pages에 넣으면 안 됩니다. Supabase Publishable key는 RLS 정책을 전제로 브라우저에
+공개할 수 있는 키입니다.
+
+3. GitHub Pages 배포
+--------------------
+1) GitHub에서 Jihan1111/seanweb 저장소를 열고 Settings > Pages로 이동합니다.
+2) Build and deployment의 Source를 "GitHub Actions"로 선택합니다.
+3) Settings > Secrets and variables > Actions에서 다음 Repository secrets를 추가합니다.
+   UTS_SUPABASE_URL                 = Supabase Project URL
+   UTS_SUPABASE_PUBLISHABLE_KEY     = Supabase Publishable/anon key
+4) 기본 브랜치(main)에 변경사항을 올리거나 Actions > "Deploy UTS to GitHub Pages" >
+   Run workflow를 선택합니다.
+5) Actions의 배포 작업이 성공하면 사이트 주소를 엽니다.
+   기본 주소: https://jihan1111.github.io/seanweb/
+
+웹 파일은 UTSfolder/web/ 안에 있습니다. GitHub 웹 편집기로 파일을 수정하고 main에 commit해도
+배포할 수 있어 VS Code가 항상 켜져 있을 필요는 없습니다. GitHub Pages는 정적 웹 호스팅입니다.
+저장소의 Actions 권한이나 Pages 설정이 바뀌면 저장소 관리자에게 확인을 요청하세요.
+
+4. Supabase 계정·실시간 기능
+---------------------------
+1) Supabase 대시보드에서 SQL Editor를 열고 UTSfolder/supabase/setup.sql의 전체 내용을 실행합니다.
+   이 SQL은 UTS 프로필/메시지 테이블, RLS 정책, Realtime 설정에 필요한 객체를 준비합니다.
+2) Authentication > URL Configuration에서 Site URL을 실제 Pages 주소로 설정합니다.
+   기본 주소 예: https://jihan1111.github.io/seanweb/
+3) Redirect URLs에도 아래 주소를 등록합니다.
+   https://jihan1111.github.io/seanweb/**
+   로컬 테스트가 필요하면 http://localhost:8000/**
+   사용자 도메인을 쓰면 https://사용자도메인/**
+4) 이메일 확인을 켜 두었다면 새 사용자는 확인 메일의 링크를 눌러야 로그인할 수 있습니다.
+5) Realtime 및 RLS가 활성화되어 있는지 확인합니다. 데이터베이스를 public으로 열거나 RLS를
+   끄지 마세요. 관리자 역할은 신뢰된 계정에만 Supabase SQL로 부여해야 합니다.
+
+Supabase URL이나 테이블이 잘못되면 로그인, 공유 채팅, 온라인 상태가 동작하지 않습니다.
+사이트가 열리는 것만으로 데이터베이스나 인증 설정이 완료된 것은 아닙니다.
+
+5. 공개 웹에서 AI와 Ollama 사용
+------------------------------
+- Groq/Gemini API key는 사용자 본인이 UTS 설정에 입력해야 합니다. 정적 웹 페이지의 브라우저는
+  코드를 방문자에게 공개하므로 공용 API key를 HTML/JavaScript에 기록하지 마세요.
+- 한 개의 공용 AI key를 모든 방문자에게 제공하려면 별도 백엔드/서버리스 프록시가 필요합니다.
+  프록시에 key를 서버 secret으로 저장하고 인증, 요청 제한, 비용 한도를 구현해야 합니다.
+  이 프록시는 현재 UTS 정적 Pages 배포에 포함되지 않습니다.
+- Ollama는 해당 기기에서 실행되는 로컬 AI입니다. GitHub Pages가 Ollama를 클라우드 서버로
+  바꿔 주지는 않습니다. 로컬 Ollama는 Windows/macOS 앱 또는 Crostini 환경에서 설정해야 합니다.
+- Ollama의 11434 포트를 인터넷에 공개하거나 라우터에서 포트 포워딩하지 마세요. 원격 웹에서
+  Ollama를 사용하려면 안전한 인증이 있는 백엔드 프록시를 별도로 운영해야 합니다.
+- 대용량 모델은 각 기기에 별도로 내려받아야 하며 다운로드에 여러 GB가 들 수 있습니다.
+
+6. 배포 후 확인 순서
+--------------------
+1) Actions에서 Pages 배포가 성공했는지 확인합니다.
+2) 공개 URL을 시크릿 창이나 다른 기기에서 열어 로그인 화면이 나오는지 확인합니다.
+3) 가입/이메일 확인/로그인을 확인한 뒤, 두 계정 또는 두 기기에서 채팅과 접속 상태를 확인합니다.
+4) 실패하면 브라우저 개발자 도구의 Console/Network 오류, Actions 실행 결과, Supabase Auth/Realtime
+   설정을 확인합니다. 화면에 보이는 오류 문구와 공개 사이트 URL은 공유해도 되지만 비밀 키는 공유하지 마세요.
+
+이 파일에 실제 비밀번호나 API key를 적지 말고, 값은 GitHub/Supabase의 공식 설정 화면에 직접 입력하세요.

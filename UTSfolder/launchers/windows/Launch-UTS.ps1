@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 
-$appRoot = $PSScriptRoot
+$appRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\web')).Path
 $appOrigin = 'http://localhost:8000'
 $ollamaBaseUrl = 'http://127.0.0.1:11434'
 $ollamaExe = (Get-Command ollama.exe -ErrorAction SilentlyContinue).Source

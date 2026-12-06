@@ -21,18 +21,22 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: UTSfolder/package-lock.json
 
       - name: Install build dependencies
         run: npm ci
+        working-directory: UTSfolder
 
       - name: Inject browser Supabase configuration
         env:
           UTS_SUPABASE_URL: ${{ secrets.UTS_SUPABASE_URL }}
           UTS_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.UTS_SUPABASE_PUBLISHABLE_KEY }}
         run: node scripts/inject-supabase-config.cjs
+        working-directory: UTSfolder
 
       - name: Build portable Windows app
         run: npm run package:windows
+        working-directory: UTSfolder
 
       - name: Upload Windows executable
         uses: actions/upload-artifact@v4
@@ -52,20 +56,24 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: UTSfolder/package-lock.json
 
       - name: Install build dependencies
         run: npm ci
+        working-directory: UTSfolder
 
       - name: Inject browser Supabase configuration
         env:
           UTS_SUPABASE_URL: ${{ secrets.UTS_SUPABASE_URL }}
           UTS_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.UTS_SUPABASE_PUBLISHABLE_KEY }}
         run: node scripts/inject-supabase-config.cjs
+        working-directory: UTSfolder
 
       - name: Build Crostini AppImage
         run: |
           npm run package:chromeos
-          (cd release && tar -czf UTS-ChromeOS-Crostini.tar.gz UTS-ChromeOS-Crostini-*.AppImage)
+          (cd ../release && tar -czf UTS-ChromeOS-Crostini.tar.gz UTS-ChromeOS-Crostini-*.AppImage)
+        working-directory: UTSfolder
 
       - name: Upload ChromeOS Crostini bundle
         uses: actions/upload-artifact@v4
@@ -87,18 +95,22 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: UTSfolder/package-lock.json
 
       - name: Install build dependencies
         run: npm ci
+        working-directory: UTSfolder
 
       - name: Inject browser Supabase configuration
         env:
           UTS_SUPABASE_URL: ${{ secrets.UTS_SUPABASE_URL }}
           UTS_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.UTS_SUPABASE_PUBLISHABLE_KEY }}
         run: node scripts/inject-supabase-config.cjs
+        working-directory: UTSfolder
 
       - name: Build macOS disk images
         run: npm run package:mac
+        working-directory: UTSfolder
 
       - name: Upload macOS installers
         uses: actions/upload-artifact@v4
