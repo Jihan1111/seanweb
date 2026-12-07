@@ -85,6 +85,18 @@ test('lists installed models and downloads a requested model through the local A
   assert.deepEqual(JSON.parse(calls[1].options.body), { model: 'llama3.2', stream: false });
 });
 
+test('preserves every installed Ollama model and its exact tag', async () => {
+  const installed = [
+    { name: 'llama3.2:latest' },
+    { name: 'qwen2.5-coder:14b-instruct-q4_K_M' },
+    { name: 'community/vision-model:fp16' }
+  ];
+  assert.deepEqual(
+    await getOllamaModels(async () => ({ ok: true, json: async () => ({ models: installed }) })),
+    installed.map(model => model.name)
+  );
+});
+
 test('rejects unsafe model names and empty model smoke-test results', async () => {
   let fetchCount = 0;
   const fetchImpl = async () => {

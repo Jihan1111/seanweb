@@ -1,4 +1,4 @@
-const { app, BrowserWindow, dialog, ipcMain, shell } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, screen, shell } = require('electron');
 const fs = require('node:fs/promises');
 const http = require('node:http');
 const path = require('node:path');
@@ -8,10 +8,16 @@ const {
   postOllamaChat,
   pullOllamaModel,
   smokeTestOllamaModel,
-  stopOwnedOllama
+  stopOwnedOllama,
+  validateModelName
 } = require('./ollama-service.cjs');
 const { checkSupabaseConnectivity } = require('./launcher-health.cjs');
 const { installOllama } = require('./ollama-provisioning.cjs');
+const {
+  getAgentBridgeConfig,
+  sendAgentActions,
+  validateAgentActions
+} = require('./agent-control.cjs');
 
 const PORT = 8000;
 const DEFAULT_OLLAMA_MODEL = 'llama3.2';
@@ -28,17 +34,111 @@ const MIME_TYPES = {
 
 let server;
 
-ipcMain.handle('uts:ollama-chat', (event, request) => {
+function assertUtsAppFrame(event) {
   let origin;
   try {
     origin = new URL(event.senderFrame.url).origin;
   } catch {
-    throw new Error('Ollama requests are only available to the UTS app window.');
+    throw new Error('Local integrations are only available to the UTS app window.');
   }
   if (!['http://localhost:8000', 'http://127.0.0.1:8000'].includes(origin)) {
-    throw new Error('Ollama requests are only available to the UTS app window.');
+    throw new Error('Local integrations are only available to the UTS app window.');
   }
+}
+
+ipcMain.handle('uts:ollama-chat', (event, request) => {
+  assertUtsAppFrame(event);
   return postOllamaChat(request);
+});
+
+ipcMain.handle('uts:ollama-models', event => {
+  assertUtsAppFrame(event);
+  return getOllamaModels();
+});
+
+ipcMain.handle('uts:ollama-pull', async (event, model) => {
+  assertUtsAppFrame(event);
+  validateModelName(model);
+  const choice = await dialog.showMessageBox({
+    type: 'question',
+    title: 'Download Ollama model',
+    message: `Download "${model}" to this device?`,
+    detail: 'Model downloads may be several gigabytes and use your network connection. The model will remain installed on this device.',
+    buttons: ['Download model', 'Cancel'],
+    defaultId: 1,
+    cancelId: 1,
+    noLink: true
+  });
+  if (choice.response !== 0) return { cancelled: true, models: [] };
+  await pullOllamaModel(model);
+  return { cancelled: false, models: await getOllamaModels() };
+});
+
+ipcMain.handle('uts:agent-status', event => {
+  assertUtsAppFrame(event);
+  const bridge = getAgentBridgeConfig();
+  return bridge
+    ? { available: true, platform: process.platform }
+    : { available: false, reason: 'Start UTS from the cross-platform launcher to enable approved input actions.' };
+});
+
+ipcMain.handle('uts:agent-execute', async (event, actions) => {
+  assertUtsAppFrame(event);
+  const bridge = getAgentBridgeConfig();
+  if (!bridge) throw new Error('The local input bridge is not running. Start UTS from the cross-platform launcher.');
+
+  const window = BrowserWindow.fromWebContents(event.sender);
+  if (!window || window.isDestroyed() || !window.isFocused()) {
+    throw new Error('Focus the UTS window before reviewing an action plan.');
+  }
+
+  const contentBounds = window.getContentBounds();
+  const display = screen.getDisplayMatching(window.getBounds());
+  const primaryDisplay = screen.getPrimaryDisplay();
+  if (display.id !== primaryDisplay.id) {
+    throw new Error('Move the UTS window to the primary display before running an action plan.');
+  }
+
+  const safeActions = validateAgentActions(actions, {
+    width: contentBounds.width,
+    height: contentBounds.height
+  });
+  const summary = safeActions.map((action, index) => {
+    if (action.type === 'click') return `${index + 1}. Click inside UTS at (${action.x}, ${action.y})`;
+    if (action.type === 'press') return `${index + 1}. Press ${action.key.toUpperCase()}`;
+    const text = action.text.replace(/[\r\n\t]+/g, ' ').slice(0, 64);
+    return `${index + 1}. Type ${JSON.stringify(text)}${action.text.length > 64 ? '…' : ''}`;
+  }).join('\n');
+
+  const confirmation = await dialog.showMessageBox(window, {
+    type: 'warning',
+    title: 'Review local input actions',
+    message: `Allow ${safeActions.length} mouse or keyboard action${safeActions.length === 1 ? '' : 's'}?`,
+    detail: `These actions are restricted to the UTS window. Review every item before continuing:\n\n${summary}\n\nNo shell commands, key combinations, browser control, or system settings are available.`,
+    buttons: ['Execute in UTS', 'Cancel'],
+    defaultId: 1,
+    cancelId: 1,
+    noLink: true
+  });
+  if (confirmation.response !== 0) return { cancelled: true, executed: 0 };
+  if (window.isDestroyed()) throw new Error('The UTS window closed before the actions could run.');
+  window.restore();
+  window.focus();
+  await new Promise(resolve => setTimeout(resolve, 100));
+  if (window.isDestroyed()) throw new Error('The UTS window closed before the actions could run.');
+  if (!window.isFocused()) throw new Error('UTS must be focused before local input actions can run.');
+
+  const scaleFactor = display.scaleFactor || 1;
+  const displayOffsetX = Math.round((contentBounds.x - display.bounds.x) * scaleFactor);
+  const displayOffsetY = Math.round((contentBounds.y - display.bounds.y) * scaleFactor);
+  const screenActions = safeActions.map(action => action.type === 'click'
+    ? {
+        type: 'click',
+        x: displayOffsetX + Math.round(action.x * scaleFactor),
+        y: displayOffsetY + Math.round(action.y * scaleFactor)
+      }
+    : action);
+  return sendAgentActions(screenActions, bridge);
 });
 
 function getWebRoot() {

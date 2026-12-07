@@ -13,7 +13,18 @@
   <img src="./.github/asset/img/image.png" alt="Preview of the seanweb project collection: Drift, Ultimate Tool for Student, and W-axis" width="100%">
 </p>
 
+<<<<<<< HEAD
+## UTS desktop launcher
+
+The three-file cross-platform launcher source is in [`UTSfolder/launcher/`](./UTSfolder/launcher/): `UTSLauncher.py`, `platforms.json`, and `requirements.txt`. Run it with Python 3.10 or later. It detects Windows, macOS, or ChromeOS Crostini, downloads a matching UTS release only after verifying its SHA-256 sidecar, and offers a local app file picker when no compatible release is published. ChromeOS requires the Linux development environment (Crostini) and the current build supports x86_64 devices only; the launcher does not control the protected ChromeOS host.
+
+The desktop app continues to install and verify Ollama using its existing official-installer flow, and prompts before downloading a local model. PyAutoGUI is installed in a private per-user virtual environment only after opt-in. Agentic actions are limited to reviewed clicks, printable-ASCII text, and individual keys in the focused UTS window; each batch also needs confirmation in a native dialog. It cannot run commands, browse, inspect screenshots, or control other apps. macOS may require Accessibility permission for approved input actions.
+
+Pushing a `uts-v*` tag builds Windows, Crostini, and macOS release assets and publishes checksum sidecars for the launcher. Until a compatible release is published, use the local app picker.
+
+=======
 ## Explore the projects
+>>>>>>> 7a7d8000ad733f7a4de1dff3457fb7a1b3de2eaa
 
 | Project | What it is | Open |
 | --- | --- | --- |

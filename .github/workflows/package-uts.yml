@@ -108,7 +108,7 @@ jobs:
         run: node scripts/inject-supabase-config.cjs
         working-directory: UTSfolder
 
-      - name: Build macOS disk images
+      - name: Build macOS disk images and launcher archives
         run: npm run package:mac
         working-directory: UTSfolder
 
@@ -116,5 +116,50 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: uts-macos
-          path: release/UTS-macOS-*.dmg
+          path: |
+            release/UTS-macOS-*.dmg
+            release/UTS-macOS-*.zip
           if-no-files-found: error
+
+  publish-release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/uts-v')
+    needs:
+      - windows-portable
+      - chromeos-crostini
+      - macos
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download platform release assets
+        uses: actions/download-artifact@v4
+        with:
+          pattern: uts-*
+          merge-multiple: true
+          path: release
+
+      - name: Create SHA-256 sidecars for launcher downloads
+        shell: bash
+        run: |
+          cd release
+          shopt -s nullglob
+          assets=(UTS-Portable-*.exe UTS-ChromeOS-Crostini-*.AppImage UTS-macOS-*.zip)
+          if (( ${#assets[@]} < 4 )); then
+            echo "Expected Windows, Crostini, and both macOS architecture builds." >&2
+            exit 1
+          fi
+          for asset in "${assets[@]}"; do
+            sha256sum "$asset" | awk '{ print $1 }' > "$asset.sha256"
+          done
+
+      - name: Publish platform apps and checksums
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release/UTS-Portable-*.exe
+            release/UTS-Portable-*.exe.sha256
+            release/UTS-ChromeOS-Crostini-*.AppImage
+            release/UTS-ChromeOS-Crostini-*.AppImage.sha256
+            release/UTS-macOS-*.zip
+            release/UTS-macOS-*.zip.sha256

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'uts-store-agentic-v3';
+const CACHE_NAME = 'uts-store-observability-v5';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(

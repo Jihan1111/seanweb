@@ -1,0 +1,17 @@
+{
+  "release_api": "https://api.github.com/repos/Jihan1111/seanweb/releases/latest",
+  "release_repository": "Jihan1111/seanweb",
+  "default_ollama_model": "llama3.2",
+  "app_assets": {
+    "windows": "^UTS-Portable-[0-9.]+\\.exe$",
+    "macos_x64": "^UTS-macOS-[0-9.]+-x64\\.zip$",
+    "macos_arm64": "^UTS-macOS-[0-9.]+-arm64\\.zip$",
+    "chromeos_crostini": "^UTS-ChromeOS-Crostini-[0-9.]+\\.AppImage$"
+  },
+  "automation": {
+    "scope": "focused UTS window on the primary display",
+    "max_actions": 12,
+    "max_text_length": 500,
+    "requires_native_confirmation": true
+  }
+}

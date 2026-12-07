@@ -10,7 +10,7 @@
     "test:desktop": "node --test desktop/*.test.cjs",
     "package:windows": "electron-builder --win portable --x64",
     "package:chromeos": "electron-builder --linux AppImage --x64",
-    "package:mac": "electron-builder --mac dmg --x64 --arm64"
+    "package:mac": "electron-builder --mac --x64 --arm64"
   },
   "build": {
     "appId": "org.uts.student",
@@ -55,6 +55,13 @@
       "target": [
         {
           "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
           "arch": [
             "x64",
             "arm64"

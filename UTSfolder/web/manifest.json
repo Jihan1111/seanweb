@@ -3,8 +3,8 @@
   "short_name": "UTS",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#061a12",
-  "theme_color": "#10b981",
+  "background_color": "#101310",
+  "theme_color": "#101310",
   "icons": [
     {
       "src": "icon.png",
