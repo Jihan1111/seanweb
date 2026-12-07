@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <strong>한국어</strong> · <a href="./README_en.md">English</a>
+  <strong>한국어</strong> · <a href="./README.md">English</a>
 </p>
 
 <p align="center">
