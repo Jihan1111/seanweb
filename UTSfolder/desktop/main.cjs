@@ -1,4 +1,4 @@
-const { app, BrowserWindow, dialog, ipcMain, screen, shell } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, screen, session, shell } = require('electron');
 const fs = require('node:fs/promises');
 const http = require('node:http');
 const path = require('node:path');
@@ -43,6 +43,19 @@ function assertUtsAppFrame(event) {
   }
   if (!['http://localhost:8000', 'http://127.0.0.1:8000'].includes(origin)) {
     throw new Error('Local integrations are only available to the UTS app window.');
+  }
+}
+
+function isUtsAudioRequest(webContents, permission, details) {
+  if (permission !== 'media' || details?.mediaTypes?.length !== 1 ||
+      details.mediaTypes[0] !== 'audio') return false;
+  try {
+    const appOrigin = new URL(webContents.getURL()).origin;
+    const requestOrigin = new URL(details.requestingUrl || webContents.getURL()).origin;
+    const trustedOrigins = new Set(['http://localhost:8000', 'http://127.0.0.1:8000']);
+    return trustedOrigins.has(appOrigin) && trustedOrigins.has(requestOrigin);
+  } catch {
+    return false;
   }
 }
 
@@ -405,6 +418,9 @@ async function checkCloudConnectivity() {
 }
 
 app.whenReady().then(() => {
+  session.defaultSession.setPermissionRequestHandler((webContents, permission, callback, details) => {
+    callback(isUtsAudioRequest(webContents, permission, details));
+  });
   return createWindow().then(window => {
     void prepareOllama(window).catch(async error => {
       await writeLauncherLog(`Unexpected local AI setup error: ${error.message}`);

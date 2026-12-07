@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import hmac
 import http.server
@@ -357,7 +358,15 @@ def unzip_macos_bundle(archive: Path) -> Path:
         shutil.rmtree(extract_dir, ignore_errors=True)
 
 
-def resolve_app(platform_name: str) -> tuple[Path, Path | None]:
+def resolve_app(platform_name: str, explicit_app: Path | None = None) -> tuple[Path, Path | None]:
+    if explicit_app:
+        selected = install_local_file(platform_name, explicit_app.expanduser())
+        if platform_name == "macos":
+            installed_bundle = unzip_macos_bundle(selected)
+            selected.unlink(missing_ok=True)
+            return installed_bundle, None
+        return selected, None
+
     existing = cached_app(platform_name)
     if existing:
         return existing, None
@@ -639,8 +648,15 @@ def app_command(platform_name: str, app_path: Path) -> tuple[list[str], Path]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Launch UTS with its optional local input bridge.")
+    parser.add_argument(
+        "--app",
+        type=Path,
+        help="use a local UTS app file instead of checking releases or opening a file picker",
+    )
+    arguments = parser.parse_args()
     platform_name = detect_platform()
-    app_path, downloaded_asset = resolve_app(platform_name)
+    app_path, downloaded_asset = resolve_app(platform_name, arguments.app)
     automation_process = None
     bridge_token = None
     bridge_port = None

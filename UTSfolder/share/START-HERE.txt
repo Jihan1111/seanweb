@@ -1,0 +1,75 @@
+UTS SHARE PACKAGE — START HERE
+==============================
+
+This package offers two ways to open Ultimate Tool for Student (UTS).
+
+QUICK START — ANY DEVICE
+------------------------
+1. Open "Start UTS.html".
+2. Select "Play UTS in your browser".
+3. Sign in or create an account if you want cloud chat and calls.
+
+The browser version works on Windows, macOS, ChromeOS, and mobile devices
+with a modern browser and an internet connection:
+https://jihan1111.github.io/seanweb/
+
+WINDOWS DESKTOP APP
+-------------------
+1. Extract the entire ZIP to a folder. Do not run the app from inside the ZIP.
+2. Double-click "Start UTS.bat" or the included "UTS-Portable-*.exe".
+3. On first launch, UTS may offer to install Ollama and download an AI model.
+   Those are optional, can require several gigabytes, and can be skipped.
+
+The included .exe is a Windows x64 app only. It does not run natively on
+macOS, ChromeOS, or iOS. Use "Start UTS.html" on those devices. For ChromeOS,
+the browser route also works without enabling the Linux development
+environment.
+
+ACCOUNTS, CHAT, AND CALLS
+-------------------------
+- Internet is required for cloud accounts, shared chat, online presence, and
+  voice calls. Email verification may be required by the account settings.
+- The project owner must apply the current supabase/setup.sql once in the
+  owner's Supabase SQL Editor for live chat, online users, and private calls.
+  The recipient should not run this SQL or request project administrator access.
+- Both people must sign in and allow microphone access before a private call.
+  Call audio is peer-to-peer. Some restrictive networks may block calls.
+- AI provider keys are personal settings. Never send passwords, AI API keys,
+  or Supabase service-role/secret keys in this package or in chat.
+
+VOICE ACCENT
+------------
+- In AI voice settings, choose an English speech voice. Automatic selection
+  prefers U.S. English (en-US); UTS will not deliberately fall back to a
+  non-English voice.
+- The spoken voice comes from the device's text-to-speech system, not the AI
+  model. If the voice list is empty, install/download an English speech voice,
+  then restart UTS.
+- Windows: open Settings > Time & language > Language & region, add English
+  (United States), and install its Speech feature under Language options. Menu
+  names vary slightly by Windows version; a display-language change is not
+  required.
+- macOS: download an English voice from System Settings > Accessibility >
+  Spoken Content (or Read & Speak on some versions).
+- ChromeOS: open Settings > Accessibility > Text-to-Speech and add/select an
+  English voice if one is offered for the device.
+
+SAFETY AND TROUBLESHOOTING
+-------------------------
+- The executable is unsigned. Windows may show a security warning. Only run
+  it if you trust the person who sent the package; the included SHA256SUMS.txt
+  can be used to check that the executable has not changed in transit.
+- If Ollama setup is declined, UTS still opens; games remain available.
+- If sign-in or live features fail, ask the project owner to confirm that the
+  latest Supabase setup SQL was applied and that the service is online.
+- If the browser launcher is blocked from opening the website, copy this URL
+  into the device's browser: https://jihan1111.github.io/seanweb/
+
+PACKAGE CONTENTS
+----------------
+Start UTS.html             Cross-platform browser launcher
+Start UTS.bat              Windows desktop launcher
+UTS-Portable-<version>.exe Portable Windows x64 app
+SHA256SUMS.txt             SHA-256 integrity check for the executable
+supabase/setup.sql         Owner-only Supabase schema/policy setup
+supabase/README.md         Supabase setup reference
