@@ -1,11 +1,19 @@
 # seanweb
 
-여러 웹 프로젝트를 모아 둔 저장소입니다. UTS 웹 앱, 데스크톱 실행기, Supabase 설정은 [`UTSfolder/`](./UTSfolder/)에 정리되어 있습니다.
+<p align="center">
+  <strong>A small collection of ideas, made to explore.</strong><br>
+  Interactive experiments, learning tools, and curious corners of the web.
+</p>
 
-UTS 웹 앱은 [UTSfolder/web/](./UTSfolder/web/)에서 확인할 수 있고, 외부 공개 배포에 필요한 준비물과 설정 절차는 [웹 배포 안내](./UTSfolder/웹_배포_안내.txt)를 참고하세요.
+<p align="center">
+  <a href="./README_ko.md">한국어</a> · <strong>English</strong>
+</p>
 
-다른 프로젝트: [FlowSim](./flowsim/), [Fourth Dimension](./fourthdimension/), [Just Web](./justweb/).
+<p align="center">
+  <img src="./.github/asset/img/image.png" alt="Preview of the seanweb project collection: Drift, Ultimate Tool for Student, and W-axis" width="100%">
+</p>
 
+<<<<<<< HEAD
 ## UTS desktop launcher
 
 The three-file cross-platform launcher source is in [`UTSfolder/launcher/`](./UTSfolder/launcher/): `UTSLauncher.py`, `platforms.json`, and `requirements.txt`. Run it with Python 3.10 or later. It detects Windows, macOS, or ChromeOS Crostini, downloads a matching UTS release only after verifying its SHA-256 sidecar, and offers a local app file picker when no compatible release is published. ChromeOS requires the Linux development environment (Crostini) and the current build supports x86_64 devices only; the launcher does not control the protected ChromeOS host.
@@ -14,17 +22,37 @@ The desktop app continues to install and verify Ollama using its existing offici
 
 Pushing a `uts-v*` tag builds Windows, Crostini, and macOS release assets and publishes checksum sidecars for the launcher. Until a compatible release is published, use the local app picker.
 
+=======
+## Explore the projects
+>>>>>>> 7a7d8000ad733f7a4de1dff3457fb7a1b3de2eaa
 
+| Project | What it is | Open |
+| --- | --- | --- |
+| **Drift** | An interactive fluid-art canvas. Drag to stir color, adjust the flow, and save an image. | [Open Drift](./flowsim/index.html) |
+| **Ultimate Tool for Student (UTS)** | A student-focused web app, with desktop launchers and setup guides in `UTSfolder/`. | [Open UTS](./UTSfolder/web/index.html) |
+| **W-axis** | An interactive tesseract viewer for exploring rotations across all six coordinate planes. | [Open W-axis](./fourthdimension/index.html) |
+| **seanweb** | A landing page that brings the collection together. | [Open the collection](./justweb/index.html) |
 
+## Get started
 
+Open [`justweb/index.html`](./justweb/index.html) in a browser to browse the collection. Each project is a standalone web experience.
 
----  
+To run the UTS desktop app, open a terminal in [`UTSfolder/`](./UTSfolder/) and run:
 
-<img src="./.github/asset/img/ width="600" style="margin-left: 30px;>  
+```powershell
+npm ci
+npm start
+```
 
-테스트  
- 
+For desktop tests, packaging commands, and deployment notes, see the [UTS project guide](./UTSfolder/README.md) and [web deployment guide](./UTSfolder/웹_배포_안내.txt).
 
+## Repository map
 
-  
-  
+- [`flowsim/`](./flowsim/) — Drift fluid simulation
+- [`fourthdimension/`](./fourthdimension/) — W-axis 4D geometry explorer
+- [`justweb/`](./justweb/) — seanweb project collection landing page
+- [`UTSfolder/`](./UTSfolder/) — UTS web app, desktop app, launchers, and setup guides
+
+---
+
+Made for curiosity. Pick a project and see where it takes you.
