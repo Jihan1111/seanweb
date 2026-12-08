@@ -6,6 +6,8 @@ In the Supabase SQL Editor for your project, run [`setup.sql`](./setup.sql). It 
 
 The browser app uses Supabase Auth email/password accounts. If email confirmation is enabled in Supabase Auth, users must confirm their email before signing in. The shared study channels are readable by authenticated users; users can insert messages only as their own account. Online status is provided by Realtime presence, while last-seen is recorded when a user signs in.
 
+Private one-to-one voice calls require the latest `setup.sql`, including the `uts_call_signals` and `uts_call_sessions` tables and private Realtime policies. Both students must be signed in and grant microphone access. Supabase carries call setup signals only; voice audio travels directly between peers using WebRTC and Google's public STUN server. Network address information may be visible to the other participant, and restrictive firewalls or NATs can prevent a connection because no TURN relay is configured.
+
 To authorize a cloud administrator, find that user's UUID in **Authentication → Users**, then set the role in the SQL Editor:
 
 ```sql

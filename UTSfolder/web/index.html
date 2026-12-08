@@ -2006,7 +2006,7 @@
         <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
           <div>
             <h2 class="text-base font-bold">Voice Conversation</h2>
-            <p class="text-[11px] opacity-65 mt-1">Start a live session to speak naturally: each recognized phrase goes to your selected AI and its reply is read aloud. Stop anytime.</p>
+            <p class="text-[11px] opacity-65 mt-1">Live, turn-based voice chat: short microphone clips are transcribed by Groq, answered by your selected AI model, and spoken aloud. Stop anytime.</p>
           </div>
           <span id="voice-status" aria-live="polite" class="liquid-pill rounded-full px-3 py-1.5 text-[10px] font-mono">VOICE IDLE</span>
         </div>
@@ -2028,10 +2028,14 @@
               <button id="voice-start-btn" type="button" onclick="startVoiceCapture(false)" class="liquid-pill rounded-xl px-3 py-2 text-xs font-semibold">Record one phrase</button>
               <button id="voice-stop-btn" type="button" onclick="stopVoiceCapture()" disabled class="liquid-pill rounded-xl px-3 py-2 text-xs font-semibold opacity-50">Stop</button>
             </div>
+            <label class="flex items-start gap-2 text-[10px] leading-relaxed opacity-70 mt-3">
+              <input id="voice-cloud-consent" type="checkbox" class="mt-0.5 accent-emerald-500" />
+              <span>I agree to send short microphone recordings to Groq for transcription. The transcript is then sent to my selected AI provider.</span>
+            </label>
             <label for="voice-transcript" class="block text-[10px] font-semibold uppercase tracking-wider opacity-65 mt-4 mb-1.5">Recognized transcript (review first)</label>
-            <textarea id="voice-transcript" rows="2" class="liquid-input w-full rounded-xl px-3 py-2 text-xs resize-y" placeholder="Your recognized words appear here. They are not sent until you choose Use transcript and press Send."></textarea>
+            <textarea id="voice-transcript" rows="2" class="liquid-input w-full rounded-xl px-3 py-2 text-xs resize-y" placeholder="Live turns send after a pause. One-phrase recordings appear here for review."></textarea>
             <button type="button" onclick="useVoiceTranscript()" class="mt-2 text-xs font-semibold text-emerald-300 hover:underline">Use transcript in chat</button>
-            <p class="text-[10px] opacity-50 mt-2">Microphone access starts only after you click Start. Browser speech recognition may use its own service; UTS sends recognized text, not raw audio, to the selected AI.</p>
+            <p class="text-[10px] opacity-50 mt-2">Requires a Groq API key in Settings and internet access for transcription. Raw audio goes to Groq only; the selected AI receives the transcript. Microphone access starts only after you click Start.</p>
           </div>
 
           <div class="liquid-glass-card rounded-2xl p-4">
@@ -2040,16 +2044,22 @@
                 <div class="voice-output-accent text-[10px] uppercase tracking-[0.18em] text-purple-300">Outgoing • synthesized speech</div>
                 <h3 class="text-sm font-semibold">AI voice</h3>
               </div>
-              <span id="voice-output-state" class="text-[10px] font-mono opacity-55">US ENGLISH • READY</span>
+              <span id="voice-output-state" aria-live="polite" class="text-[10px] font-mono opacity-55">CHECKING VOICES</span>
             </div>
             <div class="rounded-xl border border-purple-300/15 bg-slate-950/45 px-3">
               <div id="voice-output-wave" class="voice-output-wave" aria-label="Stylized speech synthesis activity visualization"></div>
             </div>
+            <label for="voice-output-select" class="mt-3 flex items-center justify-between gap-3 text-[10px] font-semibold">
+              <span class="opacity-65">English speech voice</span>
+              <select id="voice-output-select" onchange="saveSpeechVoicePreference()" class="liquid-input max-w-[68%] px-2 py-1.5 text-[10px]">
+                <option value="">Loading available voices…</option>
+              </select>
+            </label>
             <div class="flex gap-2 mt-3">
               <button type="button" onclick="speakLatestAssistant()" class="voice-output-button liquid-pill rounded-xl px-3 py-2 text-xs font-semibold text-purple-200">Speak latest answer</button>
               <button type="button" onclick="stopSpeechOutput()" class="liquid-pill rounded-xl px-3 py-2 text-xs font-semibold">Stop playback</button>
             </div>
-            <p class="text-[10px] opacity-50 mt-4">Playback prefers an American English voice (en-US). Available voices depend on your browser and operating system.</p>
+            <p class="text-[10px] opacity-50 mt-4">UTS uses an installed English voice and prefers en-US. If none are available, install an English text-to-speech voice in your system settings. UTS will not fall back to a non-English voice.</p>
           </div>
         </div>
       </div>
@@ -2184,6 +2194,24 @@
       <!-- Right Sidebar: Presence-backed human members -->
       <div class="lg:col-span-3 liquid-glass rounded-3xl p-4 flex flex-col">
         <div class="text-[10px] font-bold uppercase tracking-wider opacity-60 mb-3">Online Students</div>
+        <div class="liquid-glass-card rounded-xl p-3 mb-3 space-y-2">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Private voice call</div>
+          <p id="lounge-call-status" aria-live="polite" class="text-[10px] opacity-70">Sign in to call an online student.</p>
+          <div id="lounge-incoming-call" class="hidden space-y-2">
+            <p id="lounge-incoming-call-label" class="text-xs font-semibold"></p>
+            <div class="flex gap-2">
+              <button type="button" onclick="acceptFriendCall()" class="liquid-pill flex-1 rounded-lg px-2 py-1.5 text-[10px] font-bold text-emerald-300">Accept</button>
+              <button type="button" onclick="declineFriendCall()" class="liquid-pill flex-1 rounded-lg px-2 py-1.5 text-[10px] font-bold text-rose-300">Decline</button>
+            </div>
+          </div>
+          <div id="lounge-active-call" class="hidden flex flex-wrap gap-2">
+            <button id="lounge-call-mute-btn" type="button" onclick="toggleFriendCallMute()" class="liquid-pill rounded-lg px-2 py-1.5 text-[10px] font-bold">Mute mic</button>
+            <button type="button" onclick="enableFriendCallAudio()" class="liquid-pill rounded-lg px-2 py-1.5 text-[10px] font-bold">Enable audio</button>
+            <button type="button" onclick="hangUpFriendCall()" class="liquid-pill rounded-lg px-2 py-1.5 text-[10px] font-bold text-rose-300">End call</button>
+          </div>
+          <audio id="lounge-call-remote-audio" autoplay playsinline class="hidden"></audio>
+          <p class="text-[9px] leading-relaxed opacity-45">Audio travels peer-to-peer; Supabase handles call setup only. Signaling requires the latest UTS setup SQL.</p>
+        </div>
         <div id="lounge-members-list" class="space-y-2.5 overflow-y-auto flex-1"></div>
       </div>
     </section>
@@ -2439,8 +2467,9 @@
       aiHistory: [],
       ollamaModels: [],
       voice: {
-        recognition: null,
-        recognitionActive: false,
+        recorder: null,
+        recordingChunks: [],
+        captureMode: null,
         stream: null,
         analyser: null,
         audioContext: null,
@@ -2449,11 +2478,13 @@
         conversationMode: false,
         processing: false,
         pendingTranscript: '',
-        turnTimer: null,
-        restartTimer: null,
-        restartAttempts: 0,
+        segmentStartedAt: 0,
+        lastVoiceAt: 0,
+        discardRecording: false,
+        sessionId: 0,
         startingCapture: false,
-        americanVoiceNoticeShown: false
+        selectedSpeechVoiceURI: '',
+        speechRequestId: 0
       },
       settings: {
         provider: 'groq',
@@ -2491,7 +2522,27 @@
         user: null,
         onlineUsers: [],
         messageChannel: null,
-        presenceChannel: null
+        presenceChannel: null,
+        callInboxChannel: null,
+        voiceCall: {
+          status: 'idle',
+          notice: 'Sign in to call an online student.',
+          peerId: null,
+          peerName: '',
+          callId: null,
+          roomName: null,
+          channel: null,
+          peerConnection: null,
+          localStream: null,
+          pendingLocalCandidates: [],
+          pendingRemoteCandidates: [],
+          signalReady: false,
+          isCaller: false,
+          muted: false,
+          sessionCreated: false,
+          ringTimer: null
+        },
+        processedCallSignals: new Set()
       }
     };
     let supabaseClient = null;
@@ -2522,6 +2573,7 @@
       initAuthGate();
       initNeuralSphere();
       initVoiceOutputWave();
+      initSpeechVoiceSelection();
       setAiVisualization('sphere');
       updateAiNetworkDestination();
       updateAiActivity('idle', 'Waiting for a user prompt.');
@@ -2529,7 +2581,7 @@
       installSoundEffects();
       void initializeSupabase();
       window.addEventListener('pagehide', () => {
-        stopVoiceCapture();
+        stopVoiceCapture({ discard: true });
         stopSpeechOutput();
         disconnectCloudChannels();
       });
@@ -3069,6 +3121,13 @@
       document.getElementById('auth-overlay').classList.add('hidden');
       updateUserHeader(appState.cloud.account);
       try {
+        await connectCloudCallInbox();
+      } catch (error) {
+        appState.cloud.voiceCall.notice = 'Voice calling unavailable. Apply the latest UTS Supabase setup SQL.';
+        renderFriendCallPanel();
+        showToast(`Private voice-call signaling could not start: ${error.message || 'network error'}`, 'error');
+      }
+      try {
         await connectCloudPresence();
       } catch (error) {
         showToast(`Live presence could not start: ${error.message || 'network error'}`, 'error');
@@ -3270,7 +3329,9 @@
     --------------------------------------------------------------------- */
     function switchTab(tabName) {
       appState.currentTab = tabName;
-      if (tabName !== 'ai' && (appState.voice.stream || appState.voice.conversationMode || appState.voice.startingCapture)) stopVoiceCapture();
+      if (tabName !== 'ai' && (appState.voice.stream || appState.voice.conversationMode || appState.voice.startingCapture)) {
+        stopVoiceCapture({ discard: true });
+      }
       if (tabName !== 'ai' && appState.voice.speechActive) stopSpeechOutput();
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(`tab-${tabName}`);
@@ -4039,28 +4100,42 @@
         voice.processing = false;
       }
 
-      const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!document.getElementById('voice-cloud-consent').checked) {
+        voice.conversationMode = false;
+        showToast('Approve sending microphone clips to Groq before starting voice capture.', 'warn');
+        return;
+      }
+      if (!appState.settings.groqKey) {
+        voice.conversationMode = false;
+        setVoiceStatus('GROQ API KEY REQUIRED');
+        showToast('Add a Groq API key in Settings to use speech-to-text.', 'error');
+        return;
+      }
       if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
         voice.conversationMode = false;
         setVoiceStatus('MICROPHONE UNAVAILABLE');
         showToast('Microphone capture requires a secure page. Use the UTS localhost launcher.', 'error');
         return;
       }
-      if (!Recognition) {
+      if (!window.MediaRecorder) {
         voice.conversationMode = false;
-        setVoiceStatus('SPEECH RECOGNITION UNAVAILABLE');
-        showToast('This browser does not support speech recognition. You can still type and use speech playback.', 'error');
+        setVoiceStatus('AUDIO RECORDING UNAVAILABLE');
+        showToast('This browser does not support microphone recording. Update the browser or desktop app.', 'error');
         return;
       }
 
       voice.startingCapture = true;
+      voice.captureMode = conversational ? 'conversation' : 'single';
+      voice.discardRecording = false;
+      voice.sessionId++;
+      const sessionId = voice.sessionId;
       const conversationButton = document.getElementById('voice-conversation-start-btn');
       const phraseButton = document.getElementById('voice-start-btn');
       if (conversationButton) conversationButton.disabled = true;
       if (phraseButton) phraseButton.disabled = true;
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        if (!voice.startingCapture) {
+        if (!voice.startingCapture || sessionId !== voice.sessionId) {
           stream.getTracks().forEach(track => track.stop());
           return;
         }
@@ -4075,85 +4150,49 @@
         analyser.fftSize = 1024;
         audioContext.createMediaStreamSource(stream).connect(analyser);
         await audioContext.resume();
-        if (!voice.startingCapture) return;
+        if (!voice.startingCapture || sessionId !== voice.sessionId) {
+          releaseVoiceCapture();
+          return;
+        }
 
-        const recognition = new Recognition();
-        recognition.lang = 'en-US';
-        recognition.continuous = conversational;
-        recognition.interimResults = true;
-        recognition.onstart = () => {
-          voice.recognitionActive = true;
-          setVoiceStatus(voice.conversationMode
-            ? 'LISTENING • SPEAK NATURALLY'
-            : 'LISTENING • REVIEW BEFORE SEND');
-        };
-        recognition.onresult = event => {
-          let finalText = '';
-          let interimText = '';
-          const firstResult = conversational ? Math.max(0, event.resultIndex || 0) : 0;
-          for (let index = firstResult; index < event.results.length; index++) {
-            const result = event.results[index];
-            if (result.isFinal) finalText += result[0].transcript;
-            else interimText += result[0].transcript;
-          }
-          const transcript = document.getElementById('voice-transcript');
-          if (voice.conversationMode) {
-            if (finalText.trim()) {
-              voice.pendingTranscript = [voice.pendingTranscript, finalText.trim()].filter(Boolean).join(' ');
-              if (voice.turnTimer) clearTimeout(voice.turnTimer);
-              voice.turnTimer = setTimeout(submitVoiceTurn, 900);
-            }
-            transcript.value = [voice.pendingTranscript, interimText.trim()].filter(Boolean).join(' ');
-            setVoiceStatus(voice.processing
-              ? 'THINKING • WAIT FOR AI'
-              : 'LISTENING • SPEAK NATURALLY');
-          } else {
-            transcript.value = `${finalText}${interimText}`.trim();
-            setVoiceStatus(finalText ? 'TRANSCRIPT READY • REVIEW' : 'LISTENING • REVIEW BEFORE SEND');
+        const supportedMimeType = typeof MediaRecorder.isTypeSupported === 'function' ? [
+          'audio/webm;codecs=opus',
+          'audio/webm',
+          'audio/mp4'
+        ].find(type => MediaRecorder.isTypeSupported(type)) : '';
+        const recorder = supportedMimeType
+          ? new MediaRecorder(stream, { mimeType: supportedMimeType })
+          : new MediaRecorder(stream);
+        voice.recorder = recorder;
+        voice.recordingChunks = [];
+        recorder.ondataavailable = event => {
+          if (event.data?.size && voice.sessionId === sessionId) {
+            voice.recordingChunks.push(event.data);
           }
         };
-        recognition.onerror = event => {
-          const reason = event.error || 'unknown error';
-          if (reason === 'no-speech' && voice.conversationMode) {
-            voice.recognitionActive = false;
-            setVoiceStatus('LISTENING • SPEAK NATURALLY');
-            restartVoiceRecognition(recognition);
-            return;
-          }
-          voice.conversationMode = false;
-          voice.processing = false;
-          releaseVoiceCapture(false);
-          setVoiceStatus(`VOICE ERROR • ${reason.toUpperCase()}`);
-          showToast(`Speech recognition error: ${reason}`, 'error');
-        };
-        recognition.onend = () => {
-          voice.recognitionActive = false;
-          if (voice.conversationMode) {
-            if (!voice.processing) restartVoiceRecognition(recognition);
-            return;
-          }
-          releaseVoiceCapture(false);
-          setVoiceStatus(document.getElementById('voice-transcript').value.trim()
-            ? 'TRANSCRIPT READY • REVIEW'
-            : 'VOICE IDLE');
+        recorder.onstop = () => {
+          void handleVoiceRecordingStopped(recorder, sessionId);
         };
 
-        voice.recognition = recognition;
-        voice.recognitionActive = false;
-        document.getElementById('voice-conversation-start-btn').disabled = true;
-        document.getElementById('voice-start-btn').disabled = true;
-        document.getElementById('voice-stop-btn').disabled = false;
-        document.getElementById('voice-stop-btn').classList.remove('opacity-50');
+        const stopButton = document.getElementById('voice-stop-btn');
+        if (stopButton) {
+          stopButton.disabled = false;
+          stopButton.classList.remove('opacity-50');
+        }
         renderVoiceInputWaveform();
-        recognition.start();
+        if (!conversational) {
+          recorder.start(250);
+          setVoiceStatus('RECORDING • STOP TO TRANSCRIBE');
+        } else {
+          voice.segmentStartedAt = 0;
+          voice.lastVoiceAt = 0;
+          setVoiceStatus('LISTENING • SPEAK NATURALLY');
+        }
         voice.startingCapture = false;
-        setVoiceStatus(conversational
-          ? 'LISTENING • SPEAK NATURALLY'
-          : 'LISTENING • REVIEW BEFORE SEND');
       } catch (error) {
         const requestWasCancelled = !voice.startingCapture;
         voice.conversationMode = false;
-        releaseVoiceCapture(true);
+        releaseVoiceCapture();
         if (requestWasCancelled) return;
         const reason = error instanceof Error ? error.message : String(error);
         setVoiceStatus('VOICE SETUP FAILED');
@@ -4161,48 +4200,94 @@
       }
     }
 
-    function restartVoiceRecognition(recognition) {
+    async function transcribeVoiceAudio(blob) {
+      const key = appState.settings.groqKey;
+      if (!key) throw new Error('Missing Groq API key. Add one in Settings.');
+      const formData = new FormData();
+      const mimeType = blob.type || 'audio/webm';
+      const extension = mimeType.includes('mp4') ? 'm4a' : mimeType.includes('ogg') ? 'ogg' : 'webm';
+      formData.append('file', blob, `uts-voice.${extension}`);
+      formData.append('model', 'whisper-large-v3-turbo');
+      formData.append('response_format', 'json');
+
+      const response = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}` },
+        body: formData
+      });
+      const data = await readProviderResponse(response, 'Groq speech-to-text');
+      if (typeof data.text !== 'string' || !data.text.trim()) {
+        throw new Error('Groq returned an empty transcript. Try speaking more clearly.');
+      }
+      return data.text.trim();
+    }
+
+    async function handleVoiceRecordingStopped(recorder, sessionId) {
       const voice = appState.voice;
-      if (voice.restartTimer) clearTimeout(voice.restartTimer);
-      voice.restartTimer = setTimeout(() => {
-        voice.restartTimer = null;
-        if (!voice.conversationMode || voice.processing || voice.recognition !== recognition || voice.recognitionActive) return;
-        try {
-          recognition.start();
-          voice.restartAttempts = 0;
-        } catch (error) {
-          if (error.name === 'InvalidStateError' && voice.restartAttempts < 2) {
-            voice.restartAttempts++;
-            restartVoiceRecognition(recognition);
-            return;
-          }
-          voice.conversationMode = false;
-          releaseVoiceCapture(false);
-          setVoiceStatus('VOICE RESTART FAILED');
-          showToast(`Could not resume speech recognition: ${error.message}`, 'error');
+      if (voice.recorder !== recorder || voice.sessionId !== sessionId) return;
+      const chunks = voice.recordingChunks;
+      voice.recordingChunks = [];
+      if (voice.discardRecording) {
+        releaseVoiceCapture();
+        setVoiceStatus('VOICE IDLE');
+        return;
+      }
+      const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+      if (!blob.size) {
+        voice.processing = false;
+        if (voice.captureMode === 'single') {
+          releaseVoiceCapture();
+          setVoiceStatus('VOICE IDLE');
+          showToast('No audio was recorded. Check your microphone and try again.', 'warn');
+        } else if (voice.conversationMode) {
+          setVoiceStatus('LISTENING • SPEAK NATURALLY');
         }
-      }, 450);
+        return;
+      }
+
+      voice.processing = true;
+      setVoiceStatus('TRANSCRIBING • GROQ');
+      try {
+        const transcriptText = await transcribeVoiceAudio(blob);
+        if (voice.sessionId !== sessionId) return;
+        if (voice.captureMode === 'single') {
+          voice.processing = false;
+          document.getElementById('voice-transcript').value = transcriptText;
+          releaseVoiceCapture();
+          setVoiceStatus('TRANSCRIPT READY • REVIEW');
+          return;
+        }
+        if (!voice.conversationMode) {
+          releaseVoiceCapture();
+          setVoiceStatus('VOICE IDLE');
+          return;
+        }
+        voice.pendingTranscript = transcriptText;
+        document.getElementById('voice-transcript').value = transcriptText;
+        await submitVoiceTurn();
+      } catch (error) {
+        if (voice.sessionId !== sessionId) return;
+        const reason = error instanceof Error ? error.message : String(error);
+        showToast(`Voice transcription failed: ${reason}`, 'error');
+        if (voice.captureMode === 'single') {
+          voice.processing = false;
+          releaseVoiceCapture();
+          setVoiceStatus('TRANSCRIPTION FAILED');
+        } else if (voice.conversationMode) {
+          voice.processing = false;
+          setVoiceStatus('LISTENING • TRY AGAIN');
+        }
+      }
     }
 
     async function submitVoiceTurn() {
       const voice = appState.voice;
-      if (voice.turnTimer) clearTimeout(voice.turnTimer);
-      voice.turnTimer = null;
       const prompt = voice.pendingTranscript.trim();
-      if (!prompt || !voice.conversationMode || voice.processing) return;
+      if (!prompt || !voice.conversationMode) return;
 
       voice.pendingTranscript = '';
       voice.processing = true;
       setVoiceStatus('THINKING • WAIT FOR AI');
-      if (voice.recognition && voice.recognitionActive) {
-        try {
-          voice.recognition.stop();
-        } catch (error) {
-          if (error.name !== 'InvalidStateError') {
-            showToast(`Could not pause speech recognition: ${error.message}`, 'error');
-          }
-        }
-      }
 
       const result = await sendAiMessage(new Event('submit'), {
         prompt,
@@ -4216,31 +4301,26 @@
       }
     }
 
-    function releaseVoiceCapture(stopRecognition) {
+    function releaseVoiceCapture() {
       const voice = appState.voice;
-      const recognition = voice.recognition;
-      const recognitionWasActive = voice.recognitionActive;
-      voice.recognition = null;
-      voice.recognitionActive = false;
-      voice.startingCapture = false;
-      if (voice.turnTimer) clearTimeout(voice.turnTimer);
-      if (voice.restartTimer) clearTimeout(voice.restartTimer);
-      voice.turnTimer = null;
-      voice.restartTimer = null;
-      if (recognition) {
-        recognition.onresult = null;
-        recognition.onerror = null;
-        recognition.onend = null;
-        if (stopRecognition && recognitionWasActive) {
+      const recorder = voice.recorder;
+      voice.recorder = null;
+      if (recorder) {
+        recorder.ondataavailable = null;
+        recorder.onstop = null;
+        if (recorder.state !== 'inactive') {
           try {
-            recognition.stop();
+            recorder.stop();
           } catch (error) {
             if (error.name !== 'InvalidStateError') {
-              showToast(`Could not stop speech recognition: ${error.message}`, 'error');
+              showToast(`Could not stop audio recording: ${error.message}`, 'error');
             }
           }
         }
       }
+      voice.startingCapture = false;
+      voice.processing = false;
+      voice.recordingChunks = [];
 
       if (voice.stream) {
         voice.stream.getTracks().forEach(track => track.stop());
@@ -4258,6 +4338,7 @@
         cancelAnimationFrame(voice.frame);
         voice.frame = null;
       }
+      voice.captureMode = null;
 
       const canvas = document.getElementById('voice-input-canvas');
       if (canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
@@ -4272,14 +4353,26 @@
       }
     }
 
-    function stopVoiceCapture() {
-      appState.voice.conversationMode = false;
-      appState.voice.processing = false;
-      releaseVoiceCapture(true);
+    function stopVoiceCapture({ discard = false } = {}) {
+      const voice = appState.voice;
+      const shouldTranscribePhrase = !discard && voice.captureMode === 'single' &&
+        voice.recorder?.state === 'recording';
+      voice.conversationMode = false;
+      voice.processing = false;
+      voice.discardRecording = !shouldTranscribePhrase;
+      if (shouldTranscribePhrase) {
+        setVoiceStatus('TRANSCRIBING • GROQ');
+        voice.recorder.stop();
+      } else {
+        voice.sessionId++;
+        releaseVoiceCapture();
+      }
       stopSpeechOutput();
-      setVoiceStatus(document.getElementById('voice-transcript')?.value.trim()
-        ? 'TRANSCRIPT READY • REVIEW'
-        : 'VOICE IDLE');
+      if (!shouldTranscribePhrase) {
+        setVoiceStatus(document.getElementById('voice-transcript')?.value.trim()
+          ? 'TRANSCRIPT READY • REVIEW'
+          : 'VOICE IDLE');
+      }
     }
 
     function renderVoiceInputWaveform() {
@@ -4301,6 +4394,12 @@
       context.clearRect(0, 0, width, height);
       const samples = new Uint8Array(analyser.fftSize);
       analyser.getByteTimeDomainData(samples);
+      let sumSquares = 0;
+      for (const sample of samples) {
+        const normalized = (sample - 128) / 128;
+        sumSquares += normalized * normalized;
+      }
+      updateVoiceActivity(Math.sqrt(sumSquares / samples.length));
       const gradient = context.createLinearGradient(0, 0, width, 0);
       gradient.addColorStop(0, '#34d399');
       gradient.addColorStop(0.52, '#67e8f9');
@@ -4318,6 +4417,38 @@
       }
       context.stroke();
       appState.voice.frame = requestAnimationFrame(renderVoiceInputWaveform);
+    }
+
+    function updateVoiceActivity(level) {
+      const voice = appState.voice;
+      const recorder = voice.recorder;
+      if (!voice.conversationMode || voice.processing || !recorder) return;
+      const now = performance.now();
+      if (level >= 0.025) {
+        voice.lastVoiceAt = now;
+        if (recorder.state === 'inactive') {
+          voice.recordingChunks = [];
+          voice.segmentStartedAt = now;
+          try {
+            recorder.start(250);
+            setVoiceStatus('SPEAKING • PAUSE WHEN FINISHED');
+          } catch (error) {
+            voice.conversationMode = false;
+            voice.processing = false;
+            releaseVoiceCapture();
+            setVoiceStatus('VOICE RECORDING FAILED');
+            showToast(`Could not record a voice turn: ${error.message}`, 'error');
+          }
+        }
+      } else if (recorder.state === 'recording') {
+        const turnDuration = now - voice.segmentStartedAt;
+        const silenceDuration = now - voice.lastVoiceAt;
+        if (turnDuration >= 15000 || (turnDuration >= 400 && silenceDuration >= 850)) {
+          voice.processing = true;
+          setVoiceStatus('TRANSCRIBING • GROQ');
+          recorder.stop();
+        }
+      }
     }
 
     function useVoiceTranscript() {
@@ -4339,7 +4470,6 @@
       voice.pendingTranscript = '';
       document.getElementById('voice-transcript').value = '';
       setVoiceStatus('LISTENING • SPEAK TO CONTINUE');
-      if (voice.recognition) restartVoiceRecognition(voice.recognition);
     }
 
     function speakLatestAssistant() {
@@ -4358,69 +4488,187 @@
       const resumeConversation = appState.voice.conversationMode;
       if (resumeConversation) {
         appState.voice.processing = true;
-        if (appState.voice.recognition && appState.voice.recognitionActive) {
-          try {
-            appState.voice.recognition.stop();
-          } catch (error) {
-            if (error.name !== 'InvalidStateError') {
-              showToast(`Could not pause speech recognition: ${error.message}`, 'error');
-            }
-          }
-        }
       }
       speakText(latest.content, resumeConversation);
     }
 
-    function speakText(text, resumeConversation = false) {
+    function getEnglishSpeechVoices(voices = window.speechSynthesis.getVoices()) {
+      return voices.filter(voice => /^en(?:$|[-_])/i.test(voice.lang || ''));
+    }
+
+    function selectEnglishSpeechVoice(voices, preferredVoiceURI = '') {
+      const preferred = voices.find(voice => voice.voiceURI === preferredVoiceURI);
+      if (preferred) return preferred;
+      const usEnglish = voices.filter(voice => /^en[-_]US$/i.test(voice.lang || ''));
+      return usEnglish.find(voice => voice.default) ||
+        usEnglish[0] ||
+        voices.find(voice => voice.default) ||
+        voices[0] ||
+        null;
+    }
+
+    function refreshSpeechVoiceOptions() {
+      const select = document.getElementById('voice-output-select');
+      const outputState = document.getElementById('voice-output-state');
+      if (!select || !outputState || !('speechSynthesis' in window)) return;
+
+      const voices = getEnglishSpeechVoices().sort((first, second) => {
+        const firstUs = /^en[-_]US$/i.test(first.lang || '');
+        const secondUs = /^en[-_]US$/i.test(second.lang || '');
+        if (firstUs !== secondUs) return firstUs ? -1 : 1;
+        if (first.default !== second.default) return first.default ? -1 : 1;
+        return first.name.localeCompare(second.name);
+      });
+      select.replaceChildren();
+
+      const automatic = document.createElement('option');
+      automatic.value = '';
+      automatic.textContent = 'Automatic • U.S. English first';
+      select.append(automatic);
+
+      for (const voice of voices) {
+        const option = document.createElement('option');
+        option.value = voice.voiceURI;
+        option.textContent = `${voice.name} (${voice.lang})`;
+        select.append(option);
+      }
+
+      if (voices.some(voice => voice.voiceURI === appState.voice.selectedSpeechVoiceURI)) {
+        select.value = appState.voice.selectedSpeechVoiceURI;
+      } else {
+        appState.voice.selectedSpeechVoiceURI = '';
+        select.value = '';
+      }
+      select.disabled = voices.length === 0;
+      outputState.textContent = selectEnglishSpeechVoice(voices, select.value)
+        ? 'ENGLISH VOICE READY'
+        : 'ENGLISH VOICE NEEDED';
+    }
+
+    function initSpeechVoiceSelection() {
+      if (!('speechSynthesis' in window)) {
+        const outputState = document.getElementById('voice-output-state');
+        if (outputState) outputState.textContent = 'SPEECH UNAVAILABLE';
+        return;
+      }
+
+      try {
+        appState.voice.selectedSpeechVoiceURI = localStorage.getItem('uts_speech_voice_uri_v1') || '';
+      } catch (error) {
+        showToast(`Could not load the saved speech voice: ${error.message}`, 'warn');
+      }
+      refreshSpeechVoiceOptions();
+      window.speechSynthesis.addEventListener('voiceschanged', refreshSpeechVoiceOptions);
+    }
+
+    function saveSpeechVoicePreference() {
+      const select = document.getElementById('voice-output-select');
+      if (!select) return;
+      appState.voice.selectedSpeechVoiceURI = select.value;
+      try {
+        localStorage.setItem('uts_speech_voice_uri_v1', select.value);
+      } catch (error) {
+        showToast(`Could not save the speech voice preference: ${error.message}`, 'warn');
+      }
+      refreshSpeechVoiceOptions();
+    }
+
+    function waitForSpeechVoices(timeoutMs = 1500) {
+      const synthesis = window.speechSynthesis;
+      const available = synthesis.getVoices();
+      if (available.length) return Promise.resolve(available);
+
+      return new Promise(resolve => {
+        let settled = false;
+        let timer = null;
+        const finish = voices => {
+          if (settled) return;
+          settled = true;
+          if (timer) clearTimeout(timer);
+          synthesis.removeEventListener?.('voiceschanged', onVoicesChanged);
+          resolve(voices);
+        };
+        const onVoicesChanged = () => {
+          const voices = synthesis.getVoices();
+          if (voices.length) finish(voices);
+        };
+
+        synthesis.addEventListener?.('voiceschanged', onVoicesChanged);
+        timer = setTimeout(() => finish(synthesis.getVoices()), timeoutMs);
+      });
+    }
+
+    async function speakText(text, resumeConversation = false) {
       if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
         showToast('Speech playback is not supported in this browser.', 'error');
         if (resumeConversation) resumeVoiceConversation();
         return;
       }
 
-      const voices = window.speechSynthesis.getVoices();
-      const americanVoice = voices.find(voice => /^en-US$/i.test(voice.lang));
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'en-US';
-      if (americanVoice) utterance.voice = americanVoice;
-      const wave = document.getElementById('voice-output-wave');
+      const synthesis = window.speechSynthesis;
+      const requestId = ++appState.voice.speechRequestId;
+      synthesis.cancel();
+      const voices = getEnglishSpeechVoices(await waitForSpeechVoices());
+      if (requestId !== appState.voice.speechRequestId) return;
+      const voice = selectEnglishSpeechVoice(voices, appState.voice.selectedSpeechVoiceURI);
       const outputState = document.getElementById('voice-output-state');
-      outputState.textContent = americanVoice ? 'US ENGLISH' : 'US ENGLISH PREFERRED';
-      if (!americanVoice && !appState.voice.americanVoiceNoticeShown) {
-        appState.voice.americanVoiceNoticeShown = true;
-        showToast('No US English system voice was found. UTS requests en-US; install an American English voice in your system speech settings for a guaranteed accent.', 'warn');
+      if (!voice) {
+        appState.voice.speechActive = false;
+        outputState.textContent = 'ENGLISH VOICE NEEDED';
+        showToast('No English speech voice is installed. Add an English text-to-speech voice in system settings, then restart UTS.', 'warn');
+        if (resumeConversation) resumeVoiceConversation();
+        return;
       }
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = voice.lang;
+      utterance.voice = voice;
+      const wave = document.getElementById('voice-output-wave');
+      outputState.textContent = `${voice.lang.toUpperCase()} READY`;
       utterance.onstart = () => {
+        if (requestId !== appState.voice.speechRequestId) return;
         appState.voice.speechActive = true;
-        wave.classList.add('is-speaking');
-        outputState.textContent = 'SPEAKING • US ENGLISH';
+        wave?.classList.add('is-speaking');
+        outputState.textContent = `SPEAKING • ${voice.lang.toUpperCase()}`;
         setVoiceStatus('SPEAKER ACTIVE');
       };
       utterance.onend = () => {
+        if (requestId !== appState.voice.speechRequestId) return;
         appState.voice.speechActive = false;
-        wave.classList.remove('is-speaking');
-        outputState.textContent = 'US ENGLISH • READY';
+        wave?.classList.remove('is-speaking');
+        outputState.textContent = `${voice.lang.toUpperCase()} • READY`;
         setVoiceStatus('VOICE IDLE');
         if (resumeConversation) resumeVoiceConversation();
       };
       utterance.onerror = event => {
+        if (requestId !== appState.voice.speechRequestId) return;
         appState.voice.speechActive = false;
-        wave.classList.remove('is-speaking');
+        wave?.classList.remove('is-speaking');
         outputState.textContent = 'PLAYBACK ERROR';
         setVoiceStatus('PLAYBACK ERROR');
         showToast(`Speech playback error: ${event.error || 'unknown error'}`, 'error');
         if (resumeConversation) resumeVoiceConversation();
       };
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(utterance);
+      try {
+        synthesis.speak(utterance);
+      } catch (error) {
+        outputState.textContent = 'PLAYBACK ERROR';
+        showToast(`Speech playback could not start: ${error.message}`, 'error');
+        if (resumeConversation) resumeVoiceConversation();
+      }
     }
 
     function stopSpeechOutput() {
+      appState.voice.speechRequestId++;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       appState.voice.speechActive = false;
       document.getElementById('voice-output-wave')?.classList.remove('is-speaking');
       const outputState = document.getElementById('voice-output-state');
-      if (outputState) outputState.textContent = 'US ENGLISH • READY';
+      if (outputState) {
+        const voices = 'speechSynthesis' in window ? getEnglishSpeechVoices() : [];
+        const voice = selectEnglishSpeechVoice(voices, appState.voice.selectedSpeechVoiceURI);
+        outputState.textContent = voice ? `${voice.lang.toUpperCase()} • READY` : 'ENGLISH VOICE NEEDED';
+      }
       if (appState.voice.conversationMode && appState.voice.processing) resumeVoiceConversation();
     }
 
@@ -4687,6 +4935,11 @@
     --------------------------------------------------------------------- */
     function disconnectCloudChannels() {
       disconnectCloudMessageChannel();
+      void endFriendCall({ notifyPeer: false, notice: 'Cloud session ended.' });
+      if (appState.cloud.callInboxChannel) {
+        void appState.cloud.callInboxChannel.unsubscribe();
+        appState.cloud.callInboxChannel = null;
+      }
       if (appState.cloud.presenceChannel) {
         void appState.cloud.presenceChannel.unsubscribe();
         appState.cloud.presenceChannel = null;
@@ -4697,6 +4950,522 @@
       if (!appState.cloud.messageChannel) return;
       void appState.cloud.messageChannel.unsubscribe();
       appState.cloud.messageChannel = null;
+    }
+
+    function createIdleFriendCall(notice = 'Select an online student to call.') {
+      return {
+        status: 'idle',
+        notice,
+        peerId: null,
+        peerName: '',
+        callId: null,
+        roomName: null,
+        channel: null,
+        peerConnection: null,
+        localStream: null,
+        pendingLocalCandidates: [],
+        pendingRemoteCandidates: [],
+        signalReady: false,
+        isCaller: false,
+        muted: false,
+        ringTimer: null
+      };
+    }
+
+    function renderFriendCallPanel() {
+      const call = appState.cloud.voiceCall;
+      const status = document.getElementById('lounge-call-status');
+      const incoming = document.getElementById('lounge-incoming-call');
+      const incomingLabel = document.getElementById('lounge-incoming-call-label');
+      const controls = document.getElementById('lounge-active-call');
+      if (!status || !incoming || !incomingLabel || !controls) return;
+
+      const activeCall = ['outgoing', 'connecting', 'active', 'reconnecting'].includes(call.status);
+      status.textContent = call.status === 'idle'
+        ? appState.cloud.account
+          ? call.notice || 'Select an online student to call.'
+          : 'Sign in to call an online student.'
+        : call.status === 'ringing'
+          ? `Incoming call from ${call.peerName}.`
+          : call.status === 'outgoing'
+            ? `Calling ${call.peerName}…`
+            : call.status === 'active'
+              ? `Connected with ${call.peerName}.`
+              : call.status === 'reconnecting'
+                ? `Reconnecting to ${call.peerName}…`
+                : `Connecting to ${call.peerName}…`;
+      incoming.classList.toggle('hidden', call.status !== 'ringing');
+      incomingLabel.textContent = `${call.peerName} is calling you.`;
+      controls.classList.toggle('hidden', !activeCall);
+      const muteButton = document.getElementById('lounge-call-mute-btn');
+      if (muteButton) muteButton.textContent = call.muted ? 'Unmute mic' : 'Mute mic';
+
+      document.querySelectorAll('#lounge-members-list [data-call-user-id]').forEach(button => {
+        button.disabled = call.status !== 'idle' || !appState.cloud.callInboxChannel;
+      });
+    }
+
+    function waitForVoiceChannel(channel, label) {
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          reject(new Error(`${label} did not connect in time.`));
+        }, 12000);
+        channel.subscribe(status => {
+          if (settled) return;
+          if (status === 'SUBSCRIBED') {
+            settled = true;
+            clearTimeout(timer);
+            resolve();
+          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+            settled = true;
+            clearTimeout(timer);
+            reject(new Error(`${label} failed to connect (${status}). Check Supabase Realtime policies.`));
+          }
+        });
+      });
+    }
+
+    async function connectCloudCallInbox() {
+      if (!supabaseClient || !appState.cloud.user) return;
+      if (appState.cloud.callInboxChannel) {
+        await appState.cloud.callInboxChannel.unsubscribe();
+      }
+
+      const userId = appState.cloud.user.id;
+      const channel = supabaseClient
+        .channel(`uts-call-signals-${userId}`)
+        .on('postgres_changes', {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'uts_call_signals',
+          filter: `recipient_id=eq.${userId}`
+        }, payload => {
+          void handleFriendCallInboxSignal(payload.new).catch(error => {
+            showToast(`Could not process a voice-call signal: ${error.message || 'unknown error'}`, 'error');
+          });
+        });
+      appState.cloud.callInboxChannel = channel;
+      try {
+        await waitForVoiceChannel(channel, 'Private call inbox');
+        const cutoff = new Date(Date.now() - 60000).toISOString();
+        const expiredBefore = new Date(Date.now() - 86400000).toISOString();
+        const { error: sessionCleanupError } = await supabaseClient
+          .from('uts_call_sessions')
+          .delete()
+          .lt('created_at', expiredBefore);
+        if (sessionCleanupError) throw sessionCleanupError;
+        const { error: cleanupError } = await supabaseClient
+          .from('uts_call_signals')
+          .delete()
+          .lt('created_at', expiredBefore);
+        if (cleanupError) throw cleanupError;
+        const { data, error } = await supabaseClient
+          .from('uts_call_signals')
+          .select('id, call_id, sender_id, recipient_id, kind, caller_name, created_at')
+          .eq('recipient_id', userId)
+          .gte('created_at', cutoff)
+          .order('created_at', { ascending: true })
+          .limit(30);
+        if (error) throw error;
+        for (const signal of data) {
+          await handleFriendCallInboxSignal(signal);
+        }
+        renderFriendCallPanel();
+      } catch (error) {
+        appState.cloud.callInboxChannel = null;
+        void channel.unsubscribe();
+        throw error;
+      }
+    }
+
+    async function sendFriendCallInboxSignal(targetId, kind, callId) {
+      if (!supabaseClient || !appState.cloud.user) throw new Error('Sign in to place a voice call.');
+      const signal = {
+        call_id: callId,
+        sender_id: appState.cloud.user.id,
+        recipient_id: targetId,
+        kind
+      };
+      if (kind === 'invite') {
+        signal.caller_name = appState.cloud.account.displayName;
+      }
+      const { error } = await supabaseClient.from('uts_call_signals').insert(signal);
+      if (error) throw error;
+    }
+
+    function createVoiceCallRoomName(callId) {
+      return `uts-call-${callId}`;
+    }
+
+    async function createFriendCallSession(peerId, callId) {
+      if (!supabaseClient || !appState.cloud.user) throw new Error('Sign in to place a voice call.');
+      const { error } = await supabaseClient.from('uts_call_sessions').insert({
+        call_id: callId,
+        caller_id: appState.cloud.user.id,
+        recipient_id: peerId
+      });
+      if (error) throw error;
+    }
+
+    function deleteFriendCallSession(callId) {
+      if (!supabaseClient || !appState.cloud.user) return;
+      void supabaseClient
+        .from('uts_call_sessions')
+        .delete()
+        .eq('call_id', callId)
+        .then(({ error }) => {
+          if (error) showToast(`Call ended, but its private access record could not be removed: ${error.message}`, 'warn');
+        });
+    }
+
+    async function openFriendCallRoom(call) {
+      const channel = supabaseClient.channel(call.roomName, { config: { private: true } });
+      channel.on('broadcast', { event: 'signal' }, ({ payload }) => {
+        void handleFriendCallRoomSignal(payload).catch(error => {
+          showToast(`Could not process a voice-call update: ${error.message || 'unknown error'}`, 'error');
+        });
+      });
+      call.channel = channel;
+      await waitForVoiceChannel(channel, 'Private voice call');
+      if (appState.cloud.voiceCall.callId !== call.callId) {
+        void channel.unsubscribe();
+        throw new Error('The call was ended before its private channel connected.');
+      }
+    }
+
+    function createFriendCallPeerConnection(call) {
+      const peer = new RTCPeerConnection({
+        iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+      });
+      call.peerConnection = peer;
+      for (const track of call.localStream.getAudioTracks()) {
+        peer.addTrack(track, call.localStream);
+      }
+      peer.onicecandidate = event => {
+        if (!event.candidate || appState.cloud.voiceCall.callId !== call.callId) return;
+        const candidate = event.candidate.toJSON();
+        if (!call.signalReady) {
+          call.pendingLocalCandidates.push(candidate);
+          return;
+        }
+        void sendFriendCallRoomSignal('ice', { candidate }).catch(error => {
+          showToast(`Voice network candidate could not be sent: ${error.message}`, 'error');
+        });
+      };
+      peer.ontrack = event => {
+        const audio = document.getElementById('lounge-call-remote-audio');
+        if (!audio || appState.cloud.voiceCall.callId !== call.callId) return;
+        audio.srcObject = event.streams?.[0] || new MediaStream([event.track]);
+        void audio.play().catch(() => {
+          call.notice = 'Connected. Select Enable audio if you cannot hear them.';
+          renderFriendCallPanel();
+        });
+      };
+      peer.onconnectionstatechange = () => {
+        if (appState.cloud.voiceCall.callId !== call.callId) return;
+        if (peer.connectionState === 'connected') {
+          call.status = 'active';
+          call.notice = `Connected with ${call.peerName}.`;
+          if (call.ringTimer) clearTimeout(call.ringTimer);
+          call.ringTimer = null;
+          renderFriendCallPanel();
+        } else if (peer.connectionState === 'disconnected') {
+          call.status = 'reconnecting';
+          call.notice = `Reconnecting to ${call.peerName}…`;
+          renderFriendCallPanel();
+        } else if (peer.connectionState === 'failed') {
+          endFriendCall({
+            notifyPeer: false,
+            notice: 'The network could not establish a peer-to-peer call. Try another network.'
+          });
+        }
+      };
+      return peer;
+    }
+
+    async function sendFriendCallRoomSignal(kind, extra = {}) {
+      const call = appState.cloud.voiceCall;
+      if (!call.channel || !appState.cloud.user) throw new Error('The private voice channel is not connected.');
+      const result = await call.channel.send({
+        type: 'broadcast',
+        event: 'signal',
+        payload: {
+          kind,
+          callId: call.callId,
+          from: appState.cloud.user.id,
+          to: call.peerId,
+          ...extra
+        }
+      });
+      if (result !== 'ok') throw new Error(`Voice signal delivery failed (${result}).`);
+    }
+
+    async function flushFriendCallCandidates(call) {
+      if (!call.peerConnection?.remoteDescription) return;
+      while (call.pendingRemoteCandidates.length) {
+        await call.peerConnection.addIceCandidate(call.pendingRemoteCandidates.shift());
+      }
+      if (!call.signalReady) return;
+      while (call.pendingLocalCandidates.length) {
+        await sendFriendCallRoomSignal('ice', {
+          candidate: call.pendingLocalCandidates.shift()
+        });
+      }
+    }
+
+    async function handleFriendCallInboxSignal(signal) {
+      const userId = appState.cloud.user?.id;
+      if (!signal || signal.recipient_id !== userId || signal.sender_id === userId ||
+          typeof signal.call_id !== 'string') return;
+      const processed = appState.cloud.processedCallSignals;
+      if (processed.has(signal.id)) return;
+      processed.add(signal.id);
+      if (processed.size > 128) processed.delete(processed.values().next().value);
+
+      const call = appState.cloud.voiceCall;
+      if (signal.kind === 'invite') {
+        const createdAt = Date.parse(signal.created_at);
+        const roomName = createVoiceCallRoomName(signal.call_id);
+        if (!Number.isFinite(createdAt) || Date.now() - createdAt > 60000) {
+          // Expired invitations are consumed without displaying them.
+        } else if (call.status !== 'idle') {
+          await sendFriendCallInboxSignal(signal.sender_id, 'busy', signal.call_id);
+        } else {
+          appState.cloud.voiceCall = {
+            ...createIdleFriendCall(`${signal.caller_name || 'A student'} is calling.`),
+            status: 'ringing',
+            peerId: signal.sender_id,
+            peerName: String(signal.caller_name || 'Student').slice(0, 64),
+            callId: signal.call_id,
+            roomName,
+            ringTimer: setTimeout(() => {
+              if (appState.cloud.voiceCall.callId === signal.call_id &&
+                  appState.cloud.voiceCall.status === 'ringing') {
+                endFriendCall({ notifyPeer: true, notice: 'Missed call.' });
+              }
+            }, 45000)
+          };
+          renderFriendCallPanel();
+        }
+      } else if (call.callId === signal.call_id && call.peerId === signal.sender_id) {
+        if (signal.kind === 'accept' && call.status === 'outgoing') {
+          if (call.ringTimer) clearTimeout(call.ringTimer);
+          call.ringTimer = null;
+          call.isCaller = true;
+          call.status = 'connecting';
+          call.notice = `Connecting to ${call.peerName}…`;
+          await startFriendCallOffer(call);
+        } else if (signal.kind === 'busy') {
+          endFriendCall({ notifyPeer: false, notice: `${call.peerName} is already on a call.` });
+        } else if (signal.kind === 'decline') {
+          endFriendCall({ notifyPeer: false, notice: `${call.peerName} declined the call.` });
+        } else if (signal.kind === 'cancel' || signal.kind === 'hangup') {
+          endFriendCall({ notifyPeer: false, notice: `${call.peerName} ended the call.` });
+        }
+      }
+
+      const { error } = await supabaseClient
+        .from('uts_call_signals')
+        .delete()
+        .eq('id', signal.id)
+        .eq('recipient_id', userId);
+      if (error) throw error;
+    }
+
+    async function startFriendCallOffer(call) {
+      if (appState.cloud.voiceCall.callId !== call.callId || !call.peerConnection) return;
+      const offer = await call.peerConnection.createOffer();
+      await call.peerConnection.setLocalDescription(offer);
+      await sendFriendCallRoomSignal('offer', {
+        description: call.peerConnection.localDescription.toJSON()
+      });
+      call.signalReady = true;
+      await flushFriendCallCandidates(call);
+      call.notice = `Connecting to ${call.peerName}…`;
+      renderFriendCallPanel();
+    }
+
+    async function handleFriendCallRoomSignal(payload) {
+      const call = appState.cloud.voiceCall;
+      const userId = appState.cloud.user?.id;
+      if (!payload || payload.callId !== call.callId || payload.from !== call.peerId ||
+          payload.to !== userId || !call.peerConnection) return;
+
+      if (payload.kind === 'offer' && !call.isCaller &&
+          payload.description?.type === 'offer' && typeof payload.description.sdp === 'string') {
+        await call.peerConnection.setRemoteDescription(payload.description);
+        await flushFriendCallCandidates(call);
+        const answer = await call.peerConnection.createAnswer();
+        await call.peerConnection.setLocalDescription(answer);
+        await sendFriendCallRoomSignal('answer', {
+          description: call.peerConnection.localDescription.toJSON()
+        });
+        call.signalReady = true;
+        await flushFriendCallCandidates(call);
+      } else if (payload.kind === 'answer' && call.isCaller &&
+          payload.description?.type === 'answer' && typeof payload.description.sdp === 'string') {
+        await call.peerConnection.setRemoteDescription(payload.description);
+        call.status = 'connecting';
+        call.notice = `Connecting to ${call.peerName}…`;
+        call.signalReady = true;
+        await flushFriendCallCandidates(call);
+        renderFriendCallPanel();
+      } else if (payload.kind === 'ice' && payload.candidate) {
+        if (call.peerConnection.remoteDescription) {
+          await call.peerConnection.addIceCandidate(payload.candidate);
+        } else {
+          call.pendingRemoteCandidates.push(payload.candidate);
+        }
+      } else if (payload.kind === 'hangup') {
+        endFriendCall({ notifyPeer: false, notice: `${call.peerName} ended the call.` });
+      }
+    }
+
+    async function startFriendCall(peerId, peerName) {
+      if (!appState.cloud.account || !appState.cloud.user || !appState.cloud.callInboxChannel) {
+        showToast('Sign in and connect to live chat before calling another student.', 'error');
+        return;
+      }
+      if (appState.cloud.voiceCall.status !== 'idle') {
+        showToast('Finish the current voice call before starting another.', 'warn');
+        return;
+      }
+      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia ||
+          typeof RTCPeerConnection === 'undefined') {
+        showToast('Voice calls require microphone access and WebRTC on a secure connection.', 'error');
+        return;
+      }
+
+      const userId = appState.cloud.user.id;
+      const callId = crypto.randomUUID();
+      const call = {
+        ...createIdleFriendCall(`Calling ${peerName}…`),
+        status: 'outgoing',
+        peerId,
+        peerName: String(peerName || 'Student').slice(0, 64),
+        callId,
+        roomName: createVoiceCallRoomName(callId),
+        ringTimer: null
+      };
+      appState.cloud.voiceCall = call;
+      renderFriendCallPanel();
+      try {
+        call.localStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true }
+        });
+        if (appState.cloud.voiceCall.callId !== callId) {
+          call.localStream.getTracks().forEach(track => track.stop());
+          return;
+        }
+        createFriendCallPeerConnection(call);
+        await createFriendCallSession(peerId, callId);
+        call.sessionCreated = true;
+        await openFriendCallRoom(call);
+        await sendFriendCallInboxSignal(peerId, 'invite', callId);
+        call.ringTimer = setTimeout(() => {
+          if (appState.cloud.voiceCall.callId === callId &&
+              appState.cloud.voiceCall.status === 'outgoing') {
+            endFriendCall({ notifyPeer: true, notice: `${call.peerName} did not answer.` });
+          }
+        }, 45000);
+        call.notice = `Calling ${call.peerName}…`;
+        renderFriendCallPanel();
+      } catch (error) {
+        if (appState.cloud.voiceCall.callId === callId) {
+          endFriendCall({ notifyPeer: false, notice: `Call failed: ${error.message}` });
+        }
+        showToast(`Could not start the voice call: ${error.message || 'unknown error'}`, 'error');
+      }
+    }
+
+    async function acceptFriendCall() {
+      const call = appState.cloud.voiceCall;
+      if (call.status !== 'ringing') return;
+      const callId = call.callId;
+      if (call.ringTimer) clearTimeout(call.ringTimer);
+      call.ringTimer = null;
+      call.status = 'connecting';
+      call.notice = `Connecting to ${call.peerName}…`;
+      renderFriendCallPanel();
+      try {
+        call.localStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true }
+        });
+        if (appState.cloud.voiceCall.callId !== callId) {
+          call.localStream.getTracks().forEach(track => track.stop());
+          return;
+        }
+        createFriendCallPeerConnection(call);
+        await openFriendCallRoom(call);
+        await sendFriendCallInboxSignal(call.peerId, 'accept', callId);
+        call.notice = `Connecting to ${call.peerName}…`;
+        renderFriendCallPanel();
+      } catch (error) {
+        if (appState.cloud.voiceCall.callId === callId) {
+          endFriendCall({ notifyPeer: true, notice: `Call failed: ${error.message}` });
+        }
+        showToast(`Could not accept the voice call: ${error.message || 'unknown error'}`, 'error');
+      }
+    }
+
+    function declineFriendCall() {
+      endFriendCall({ notifyPeer: true, notice: 'Incoming call declined.' });
+    }
+
+    function hangUpFriendCall() {
+      endFriendCall({ notifyPeer: true, notice: 'Call ended.' });
+    }
+
+    function endFriendCall({ notifyPeer = false, notice = 'Call ended.' } = {}) {
+      const call = appState.cloud.voiceCall;
+      if (!call || call.status === 'idle') return;
+      if (call.ringTimer) clearTimeout(call.ringTimer);
+      if (call.sessionCreated && call.callId) deleteFriendCallSession(call.callId);
+      if (notifyPeer && call.peerId && call.callId) {
+        const kind = call.status === 'ringing'
+          ? 'decline'
+          : call.status === 'outgoing'
+            ? 'cancel'
+            : 'hangup';
+        void sendFriendCallInboxSignal(call.peerId, kind, call.callId).catch(error => {
+          showToast(`Call ended locally, but the other student could not be notified: ${error.message}`, 'warn');
+        });
+      }
+
+      if (call.peerConnection) call.peerConnection.close();
+      if (call.localStream) call.localStream.getTracks().forEach(track => track.stop());
+      if (call.channel) {
+        void call.channel.unsubscribe().catch(error => {
+          console.warn('Could not close the private voice channel:', error);
+        });
+      }
+      const audio = document.getElementById('lounge-call-remote-audio');
+      if (audio) audio.srcObject = null;
+      appState.cloud.voiceCall = createIdleFriendCall(notice);
+      renderFriendCallPanel();
+    }
+
+    function toggleFriendCallMute() {
+      const call = appState.cloud.voiceCall;
+      if (!call.localStream) return;
+      call.muted = !call.muted;
+      call.localStream.getAudioTracks().forEach(track => {
+        track.enabled = !call.muted;
+      });
+      renderFriendCallPanel();
+    }
+
+    async function enableFriendCallAudio() {
+      const audio = document.getElementById('lounge-call-remote-audio');
+      if (!audio?.srcObject) return;
+      try {
+        await audio.play();
+      } catch (error) {
+        showToast(`Remote audio could not start: ${error.message || 'check device audio settings'}`, 'error');
+      }
     }
 
     async function connectCloudPresence() {
@@ -4926,19 +5695,30 @@
           : [];
       const membersList = document.getElementById('lounge-members-list');
       membersList.innerHTML = members.length ? members.map(member => `
-        <div class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/5 transition">
-          <div class="relative">
-            <div class="w-8 h-8 rounded-full bg-emerald-500/25 border border-emerald-500/40 flex items-center justify-center text-xs font-bold text-emerald-300">
-              ${member.name.charAt(0).toUpperCase()}
+        <div class="flex items-center justify-between gap-2 p-2 rounded-xl hover:bg-white/5 transition">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <div class="relative shrink-0">
+              <div class="w-8 h-8 rounded-full bg-emerald-500/25 border border-emerald-500/40 flex items-center justify-center text-xs font-bold text-emerald-300">
+                ${escapeHtml(member.name.charAt(0).toUpperCase())}
+              </div>
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-950"></span>
             </div>
-            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-950"></span>
+            <div class="min-w-0">
+              <div class="text-xs font-semibold truncate">${escapeHtml(member.name)}</div>
+              <div class="text-[10px] opacity-65 truncate">${escapeHtml(member.status)}</div>
+            </div>
           </div>
-          <div class="min-w-0">
-            <div class="text-xs font-semibold truncate">${escapeHtml(member.name)}</div>
-            <div class="text-[10px] opacity-65 truncate">${escapeHtml(member.status)}</div>
-          </div>
+          ${cloudAccount && member.id && member.id !== cloudAccount.id
+            ? `<button type="button" data-call-user-id="${escapeHtml(member.id)}" data-call-user-name="${escapeHtml(member.name)}" class="liquid-pill shrink-0 rounded-lg px-2 py-1 text-[10px] font-bold text-emerald-300 disabled:opacity-40" ${appState.cloud.voiceCall.status !== 'idle' ? 'disabled' : ''}>Call</button>`
+            : ''}
         </div>
       `).join('') : `<p class="text-xs opacity-60">${cloudAccount ? 'No students are online yet.' : supabaseClient ? 'Sign in to see students who are online.' : 'No device account is signed in. Other students appear after cloud chat is configured.'}</p>`;
+      membersList.querySelectorAll('[data-call-user-id]').forEach(button => {
+        button.addEventListener('click', () => {
+          void startFriendCall(button.dataset.callUserId, button.dataset.callUserName);
+        });
+      });
+      renderFriendCallPanel();
     }
 
     async function sendLoungeMessage(e) {
