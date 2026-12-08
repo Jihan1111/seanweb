@@ -43,9 +43,13 @@
           </div>
 
           <div class="mission-layout">
-            <aside class="mission-sidebar" aria-label="Mission selection and log">
+            <aside class="mission-sidebar" aria-label="Mission selection, saved maps, and log">
               <div class="sidebar-heading"><span>TRANSMISSIONS</span><span><b id="transmission-count">00</b><span class="slash">/</span>03</span></div>
               <nav class="mission-list" id="mission-list" aria-label="Choose a transmission"></nav>
+              <div class="saved-map-section">
+                <div class="saved-map-heading"><span>YOUR MAPS</span><span id="saved-map-count">00</span></div>
+                <div class="saved-map-list" id="saved-map-list" aria-label="Your saved maps"></div>
+              </div>
 
               <div class="log-card">
                 <div class="log-heading"><span class="log-star" aria-hidden="true">✳</span> FIELD NOTES <span>NO. <span id="log-number">01</span></span></div>
@@ -69,10 +73,44 @@
                   <span class="console-kicker" id="mission-kicker">TRANSMISSION 01 / 03</span>
                   <h2 id="transmission-title">A little light, lost.</h2>
                 </div>
-                <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
-                  <span class="sound-icon" aria-hidden="true">♫</span><span id="sound-label">SOUND OFF</span>
-                </button>
+                <div class="console-heading-actions">
+                  <button class="editor-toggle" id="editor-toggle" type="button" aria-pressed="false"><span aria-hidden="true">⌘</span> MAP EDITOR</button>
+                  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
+                    <span class="sound-icon" aria-hidden="true">♫</span><span id="sound-label">SOUND OFF</span>
+                  </button>
+                </div>
               </div>
+
+              <section class="editor-panel" id="editor-panel" aria-label="Map editor" hidden>
+                <div class="editor-panel-heading">
+                  <div><span class="editor-kicker">BUILD A NEW TRANSMISSION</span><h3>Draw a path through the dark.</h3></div>
+                  <span class="editor-save-indicator" id="editor-save-indicator" role="status" aria-live="polite">LOCAL SAVE READY</span>
+                </div>
+                <div class="editor-fields">
+                  <label class="editor-field">MAP NAME<input id="editor-name" type="text" maxlength="36" value="My Star Map" autocomplete="off"></label>
+                  <label class="editor-field">FIELD NOTE<input id="editor-story" type="text" maxlength="110" value="A new signal is waiting to find its way home." autocomplete="off"></label>
+                  <label class="editor-field">LAUNCH DIRECTION<select id="editor-direction"><option value="east">→ EAST</option><option value="south">↓ SOUTH</option><option value="west">← WEST</option><option value="north">↑ NORTH</option></select></label>
+                </div>
+                <div class="editor-tools" role="group" aria-label="Choose a map tile">
+                  <span class="tools-label">PLACE</span>
+                  <button class="editor-tool" type="button" data-tool="source" aria-pressed="true"><span aria-hidden="true">✦</span> SOURCE</button>
+                  <button class="editor-tool" type="button" data-tool="mirror-forward" aria-pressed="false"><span aria-hidden="true">╱</span> MIRROR /</button>
+                  <button class="editor-tool" type="button" data-tool="mirror-back" aria-pressed="false"><span aria-hidden="true">╲</span> MIRROR \</button>
+                  <button class="editor-tool" type="button" data-tool="receiver" aria-pressed="false"><span aria-hidden="true">◎</span> RECEIVER</button>
+                  <button class="editor-tool editor-erase" type="button" data-tool="erase" aria-pressed="false"><span aria-hidden="true">×</span> ERASE</button>
+                </div>
+                <p class="editor-help" id="editor-help">Choose a tile, then tap a square on the board. Place one source and one receiver; fill in mirrors to bend the beam.</p>
+                <div class="editor-actions">
+                  <span class="editor-map-status" id="editor-map-status">UNSAVED MAP · 0 MIRRORS</span>
+                  <div>
+                    <button class="editor-action editor-secondary" id="editor-new" type="button">NEW MAP</button>
+                    <button class="editor-action editor-delete" id="editor-delete" type="button" hidden>DELETE MAP</button>
+                    <button class="editor-action editor-secondary" id="editor-cancel" type="button">CLOSE</button>
+                    <button class="editor-action editor-test" id="editor-test" type="button"><span aria-hidden="true">▷</span> SAVE &amp; TEST</button>
+                    <button class="editor-action editor-primary" id="editor-save" type="button"><span aria-hidden="true">↓</span> SAVE MAP</button>
+                  </div>
+                </div>
+              </section>
 
               <div class="signal-readout">
                 <div class="readout-label"><span><i class="pulse-dot"></i> CARRIER STRENGTH</span><b id="signal-value">08%</b></div>

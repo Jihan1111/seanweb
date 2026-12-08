@@ -2,8 +2,12 @@
   "use strict";
 
   const BOARD_SIZE = 7;
+  const MAP_STORAGE_KEY = "starrelay.custom-maps.v1";
   const directions = {
+    north: { row: -1, col: 0, label: "NORTH" },
     east: { row: 0, col: 1, label: "EAST" },
+    south: { row: 1, col: 0, label: "SOUTH" },
+    west: { row: 0, col: -1, label: "WEST" },
   };
   const missions = [
     {
@@ -81,6 +85,23 @@
     completeCopy: document.getElementById("complete-copy"),
     soundToggle: document.getElementById("sound-toggle"),
     soundLabel: document.getElementById("sound-label"),
+    savedMapList: document.getElementById("saved-map-list"),
+    savedMapCount: document.getElementById("saved-map-count"),
+    editorToggle: document.getElementById("editor-toggle"),
+    editorPanel: document.getElementById("editor-panel"),
+    boardHelp: document.getElementById("board-help"),
+    editorName: document.getElementById("editor-name"),
+    editorStory: document.getElementById("editor-story"),
+    editorDirection: document.getElementById("editor-direction"),
+    editorTools: Array.from(document.querySelectorAll(".editor-tool")),
+    editorHelp: document.getElementById("editor-help"),
+    editorSaveIndicator: document.getElementById("editor-save-indicator"),
+    editorMapStatus: document.getElementById("editor-map-status"),
+    editorSave: document.getElementById("editor-save"),
+    editorTest: document.getElementById("editor-test"),
+    editorNew: document.getElementById("editor-new"),
+    editorDelete: document.getElementById("editor-delete"),
+    editorCancel: document.getElementById("editor-cancel"),
   };
 
   let activeMission = 0;
@@ -91,16 +112,43 @@
   let audioContext = null;
   let mirrors = [];
   let missionComplete = false;
+  let customMaps = [];
+  let activeCustomMapId = null;
+  let editorMode = false;
+  let editorDraft = null;
+  let editorTool = "source";
+  let storageAvailable = true;
+  let storageError = "";
+
+  function currentMission() {
+    if (editorMode && editorDraft) {
+      return editorDraft;
+    }
+    if (activeCustomMapId) {
+      return customMaps.find((map) => map.id === activeCustomMapId) || missions[activeMission];
+    }
+    return missions[activeMission];
+  }
+
+  function currentMirrors() {
+    return editorMode && editorDraft ? editorDraft.mirrors : mirrors;
+  }
 
   function getMirrorAt(row, col) {
-    return mirrors.find((mirror) => mirror.row === row && mirror.col === col);
+    return currentMirrors().find((mirror) => mirror.row === row && mirror.col === col);
   }
 
   function traceBeam() {
-    const mission = missions[activeMission];
+    return traceMap(currentMission(), currentMirrors());
+  }
+
+  function traceMap(mission, mapMirrors) {
+    if (!mission || !mission.source || !mission.receiver) {
+      return { path: [], reachedReceiver: false, loopDetected: false };
+    }
     let row = mission.source.row;
     let col = mission.source.col;
-    let direction = { ...directions.east };
+    let direction = { ...(directions[mission.direction] || directions.east) };
     const path = [{ row, col }];
     const visited = new Set();
     let reachedReceiver = false;
@@ -127,7 +175,7 @@
         break;
       }
 
-      const mirror = getMirrorAt(row, col);
+      const mirror = mapMirrors.find((item) => item.row === row && item.col === col);
       if (mirror) {
         if (mirror.orientation === "/") {
           direction = { row: -direction.col, col: -direction.row };
@@ -156,6 +204,148 @@
     elements.statusMessage.textContent = message;
     elements.status.classList.toggle("is-active", state === "active");
     elements.status.classList.toggle("is-complete", state === "complete");
+  }
+
+  function isValidCell(cell) {
+    return cell
+      && Number.isInteger(cell.row)
+      && Number.isInteger(cell.col)
+      && cell.row >= 0
+      && cell.row < BOARD_SIZE
+      && cell.col >= 0
+      && cell.col < BOARD_SIZE;
+  }
+
+  function isValidSavedMap(map) {
+    if (!map || typeof map.id !== "string" || !map.id
+      || typeof map.name !== "string" || !map.name.trim() || map.name.length > 36
+      || typeof map.story !== "string" || map.story.length > 110
+      || typeof map.direction !== "string" || !directions[map.direction]
+      || !isValidCell(map.source) || !isValidCell(map.receiver)
+      || map.source.row === map.receiver.row && map.source.col === map.receiver.col
+      || !Array.isArray(map.mirrors) || map.mirrors.length < 1 || map.mirrors.length > BOARD_SIZE * BOARD_SIZE - 2) {
+      return false;
+    }
+
+    const occupied = new Set([
+      `${map.source.row}-${map.source.col}`,
+      `${map.receiver.row}-${map.receiver.col}`,
+    ]);
+
+    return map.mirrors.every((mirror) => {
+      if (!isValidCell(mirror)
+        || mirror.initial !== "/" && mirror.initial !== "\\"
+        || mirror.answer !== "/" && mirror.answer !== "\\") {
+        return false;
+      }
+      const key = `${mirror.row}-${mirror.col}`;
+      if (occupied.has(key)) {
+        return false;
+      }
+      occupied.add(key);
+      return true;
+    });
+  }
+
+  function restoreCustomMaps() {
+    try {
+      const raw = window.localStorage.getItem(MAP_STORAGE_KEY);
+      if (!raw) {
+        return [];
+      }
+
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed) || !parsed.every(isValidSavedMap)) {
+        throw new Error("Saved map data is not valid.");
+      }
+      return parsed;
+    } catch (error) {
+      storageAvailable = false;
+      storageError = error instanceof Error ? error.message : "The saved maps could not be read.";
+      showEditorNotice(`SAVED MAPS UNAVAILABLE · ${storageError}`, "error");
+      return [];
+    }
+  }
+
+  function persistCustomMaps(nextMaps) {
+    if (!storageAvailable) {
+      showEditorNotice(`CAN'T SAVE · ${storageError || "Browser storage is unavailable."}`, "error");
+      return false;
+    }
+
+    try {
+      window.localStorage.setItem(MAP_STORAGE_KEY, JSON.stringify(nextMaps));
+      customMaps = nextMaps;
+      updateSavedMapList();
+      return true;
+    } catch (error) {
+      storageError = error instanceof Error ? error.message : "The browser refused to save this map.";
+      showEditorNotice(`SAVE FAILED · ${storageError}`, "error");
+      return false;
+    }
+  }
+
+  function showEditorNotice(message, state) {
+    elements.editorSaveIndicator.textContent = message;
+    elements.editorSaveIndicator.dataset.state = state || "";
+  }
+
+  function cloneMap(map) {
+    return {
+      id: map.id || null,
+      name: map.name,
+      story: map.story || "",
+      direction: map.direction || "east",
+      source: map.source ? { ...map.source } : null,
+      receiver: map.receiver ? { ...map.receiver } : null,
+      mirrors: (map.mirrors || []).map((mirror) => ({
+        row: mirror.row,
+        col: mirror.col,
+        initial: mirror.initial || mirror.orientation,
+        answer: mirror.answer || mirror.initial || mirror.orientation,
+        orientation: mirror.answer || mirror.initial || mirror.orientation,
+      })),
+    };
+  }
+
+  function updateEditorMapStatus() {
+    if (!editorDraft) {
+      return;
+    }
+    const mirrorCount = editorDraft.mirrors.length;
+    const missing = [];
+    if (!editorDraft.source) missing.push("SOURCE");
+    if (!editorDraft.receiver) missing.push("RECEIVER");
+    const mapName = editorDraft.id ? "SAVED MAP" : "UNSAVED MAP";
+    const candidate = {
+      ...editorDraft,
+      id: editorDraft.id || "draft",
+      name: elements.editorName.value.trim(),
+      story: elements.editorStory.value.trim(),
+      mirrors: editorDraft.mirrors.map((mirror) => ({
+        row: mirror.row,
+        col: mirror.col,
+        initial: mirror.orientation === "/" ? "\\" : "/",
+        answer: mirror.orientation,
+      })),
+    };
+    let valid = isValidSavedMap(candidate);
+    let routeUsesMirror = false;
+    if (valid) {
+      const answerMirrors = candidate.mirrors.map((mirror) => ({
+        ...mirror,
+        orientation: mirror.answer,
+      }));
+      const answerRoute = traceMap(candidate, answerMirrors);
+      const pathCells = new Set(answerRoute.path.map((cell) => `${cell.row}-${cell.col}`));
+      routeUsesMirror = candidate.mirrors.some((mirror) => pathCells.has(`${mirror.row}-${mirror.col}`));
+      valid = answerRoute.reachedReceiver && routeUsesMirror;
+    }
+    elements.editorMapStatus.textContent = missing.length
+      ? `${mapName} · ${mirrorCount} MIRRORS · NEED ${missing.join(" + ")}`
+      : `${mapName} · ${mirrorCount} MIRRORS${valid ? "" : " · ROUTE MUST USE A MIRROR AND REACH RECEIVER"}`;
+    elements.editorSave.disabled = !valid || !storageAvailable;
+    elements.editorDelete.hidden = !editorDraft.id;
   }
 
   function createTile(row, col, pathKeys, mission) {
@@ -187,7 +377,7 @@
       control.dataset.col = String(col);
       control.dataset.cell = key;
       control.setAttribute("aria-label", `Mirror at row ${row + 1}, column ${col + 1}, facing ${mirror.orientation === "/" ? "forward slash" : "backslash"}. Activate to rotate.`);
-      control.tabIndex = mirrors.findIndex((item) => item.row === row && item.col === col) === 0 ? 0 : -1;
+      control.tabIndex = currentMirrors().findIndex((item) => item.row === row && item.col === col) === 0 ? 0 : -1;
       control.innerHTML = `<span class="mirror-glyph" aria-hidden="true">${mirror.orientation}</span>`;
       control.addEventListener("click", () => rotateMirror(row, col));
       tile.appendChild(control);
@@ -204,8 +394,59 @@
     return tile;
   }
 
+  function renderEditorBoard() {
+    const fragment = document.createDocumentFragment();
+    const source = editorDraft.source;
+    const receiver = editorDraft.receiver;
+
+    for (let row = 0; row < BOARD_SIZE; row += 1) {
+      for (let col = 0; col < BOARD_SIZE; col += 1) {
+        const mirror = getMirrorAt(row, col);
+        const isSource = source && source.row === row && source.col === col;
+        const isReceiver = receiver && receiver.row === row && receiver.col === col;
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "tile editor-tile";
+        cell.dataset.cell = `${row}-${col}`;
+        cell.dataset.row = String(row);
+        cell.dataset.col = String(col);
+        cell.setAttribute("role", "gridcell");
+
+        if (isSource) {
+          cell.classList.add("editor-source");
+          cell.setAttribute("aria-label", `Source at row ${row + 1}, column ${col + 1}`);
+          cell.innerHTML = "<span class=\"editor-cell-glyph\" aria-hidden=\"true\">✦</span>";
+        } else if (isReceiver) {
+          cell.classList.add("editor-receiver");
+          cell.setAttribute("aria-label", `Receiver at row ${row + 1}, column ${col + 1}`);
+          cell.innerHTML = "<span class=\"editor-cell-glyph\" aria-hidden=\"true\">◎</span>";
+        } else if (mirror) {
+          cell.classList.add("editor-mirror");
+          cell.setAttribute("aria-label", `Mirror ${mirror.orientation} at row ${row + 1}, column ${col + 1}`);
+          cell.innerHTML = `<span class="editor-cell-glyph" aria-hidden="true">${mirror.orientation}</span>`;
+        } else {
+          cell.classList.add("editor-empty");
+          cell.setAttribute("aria-label", `Empty cell at row ${row + 1}, column ${col + 1}`);
+          cell.innerHTML = "<span aria-hidden=\"true\">+</span>";
+        }
+
+        cell.addEventListener("click", () => placeEditorTile(row, col));
+        fragment.appendChild(cell);
+      }
+    }
+
+    elements.board.replaceChildren(fragment);
+    elements.beamTrail.setAttribute("points", "");
+    elements.beamEndpoint.classList.remove("visible");
+  }
+
   function renderBoard(trace) {
-    const mission = missions[activeMission];
+    if (editorMode) {
+      renderEditorBoard();
+      return;
+    }
+
+    const mission = currentMission();
     const pathKeys = new Set(trace.path.map((point) => `${point.row}-${point.col}`));
     const fragment = document.createDocumentFragment();
 
@@ -245,7 +486,10 @@
     elements.signalTrack.setAttribute("aria-valuenow", String(clarity));
     elements.direction.innerHTML = `BEAM: ${describeDirection(trace.path)} <b aria-hidden="true">${arrow}</b>`;
 
-    if (missionComplete) {
+    if (editorMode) {
+      elements.connectionLabel.textContent = "MAP EDITOR ACTIVE";
+      setStatus("Build your own route.", "Select a tile tool, then place it on the grid.", "active");
+    } else if (missionComplete) {
       elements.connectionLabel.textContent = "SIGNAL RECEIVED";
       setStatus("The sky answered.", "Transmission restored. A little light goes a long way.", "complete");
     } else if (trace.loopDetected) {
@@ -268,7 +512,7 @@
       choice.className = "mission-choice";
       choice.disabled = index > unlockedMissions;
       choice.setAttribute("aria-label", `Transmission ${index + 1}: ${mission.name}${index > unlockedMissions ? ", locked" : ""}`);
-      if (index === activeMission) {
+      if (index === activeMission && !activeCustomMapId) {
         choice.setAttribute("aria-current", "step");
       }
 
@@ -278,25 +522,105 @@
       elements.missionList.appendChild(choice);
     });
 
-    elements.restoredCount.innerHTML = `${completedCount} <small>/ 3</small>`;
+    elements.restoredCount.innerHTML = `${completedCount} <small>/ ${missions.length}</small>`;
     elements.transmissionCount.textContent = String(completedCount).padStart(2, "0");
-    elements.nextButton.disabled = activeMission >= missions.length - 1 || !missionComplete;
-    elements.nextButton.textContent = activeMission >= missions.length - 1 ? "ALL SIGNALS FOUND" : "NEXT SIGNAL";
-    if (activeMission < missions.length - 1) {
+    elements.nextButton.disabled = editorMode || Boolean(activeCustomMapId) || activeMission >= missions.length - 1 || !missionComplete;
+    elements.nextButton.textContent = activeCustomMapId
+      ? "CUSTOM MAP"
+      : (activeMission >= missions.length - 1 ? "ALL SIGNALS FOUND" : "NEXT SIGNAL");
+    if (!activeCustomMapId && activeMission < missions.length - 1) {
       elements.nextButton.innerHTML = "NEXT SIGNAL <span aria-hidden=\"true\">↗</span>";
     }
+    updateSavedMapList();
+  }
+
+  function updateSavedMapList() {
+    elements.savedMapList.replaceChildren();
+    elements.savedMapCount.textContent = String(customMaps.length).padStart(2, "0");
+
+    if (customMaps.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "saved-map-empty";
+      empty.textContent = storageAvailable
+        ? "Your hand-built maps will live here, even after you close the page."
+        : "Browser storage is unavailable. Saved maps cannot be loaded or kept.";
+      elements.savedMapList.appendChild(empty);
+      return;
+    }
+
+    customMaps.forEach((map) => {
+      const card = document.createElement("div");
+      card.className = `saved-map-card${activeCustomMapId === map.id ? " is-active" : ""}`;
+
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "saved-map-open";
+      open.setAttribute("aria-label", `Play saved map ${map.name}`);
+      const name = document.createElement("span");
+      name.textContent = map.name;
+      const details = document.createElement("small");
+      details.textContent = `${map.mirrors.length} MIRRORS · ${directions[map.direction].label}`;
+      open.append(name, details);
+      open.addEventListener("click", () => loadCustomMap(map.id));
+
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.className = "saved-map-edit";
+      edit.textContent = "EDIT";
+      edit.setAttribute("aria-label", `Edit saved map ${map.name}`);
+      edit.addEventListener("click", () => {
+        loadCustomMap(map.id);
+        setEditorMode(true);
+      });
+
+      card.append(open, edit);
+      elements.savedMapList.appendChild(card);
+    });
   }
 
   function updateMissionCopy() {
-    const mission = missions[activeMission];
+    const mission = currentMission();
+    const custom = Boolean(activeCustomMapId || editorMode);
     elements.missionName.textContent = mission.name;
-    elements.missionStory.textContent = mission.story;
-    elements.missionClue.textContent = mission.clue;
-    elements.logNumber.textContent = `0${activeMission + 1}`;
-    elements.missionKicker.textContent = `TRANSMISSION 0${activeMission + 1} / 0${missions.length}`;
-    elements.transmissionTitle.textContent = mission.title;
-    elements.hintCopy.textContent = mission.hint;
+    elements.missionStory.textContent = mission.story || "A new transmission is waiting in the quiet sky.";
+    elements.missionClue.textContent = mission.clue || "Trace the beam from its source to the receiver. Place mirrors along its path.";
+    elements.logNumber.textContent = custom ? "MAP" : `0${activeMission + 1}`;
+    elements.missionKicker.textContent = custom
+      ? "YOUR MAP / STARRELAY"
+      : `TRANSMISSION 0${activeMission + 1} / 0${missions.length}`;
+    elements.transmissionTitle.textContent = custom ? "A signal of your own." : mission.title;
+    elements.hintCopy.textContent = mission.hint || "Follow the beam from the source; each mirror turns it by 90 degrees.";
     elements.hintReveal.hidden = true;
+  }
+
+  function loadCustomMap(id) {
+    const map = customMaps.find((item) => item.id === id);
+    if (!map) {
+      return;
+    }
+
+    editorMode = false;
+    editorDraft = null;
+    activeCustomMapId = map.id;
+    missionComplete = false;
+    turns = 0;
+    mirrors = map.mirrors.map((mirror) => ({ ...mirror, orientation: mirror.initial }));
+    elements.turnCount.textContent = "0";
+    elements.editorPanel.hidden = true;
+    elements.editorToggle.setAttribute("aria-pressed", "false");
+    elements.editorToggle.innerHTML = "<span aria-hidden=\"true\">⌘</span> MAP EDITOR";
+    document.querySelector(".mission-shell").classList.remove("editor-mode");
+    elements.hintButton.hidden = false;
+    elements.resetButton.hidden = false;
+    elements.boardHelp.textContent = "Select a mirror to rotate it. Arrow keys move between mirrors.";
+    elements.completePanel.hidden = true;
+    updateMissionCopy();
+    updateMissionList();
+    elements.boardHelp.textContent = "Select a mirror to rotate it. Arrow keys move between mirrors.";
+    updateSavedMapList();
+    const trace = traceBeam();
+    renderBoard(trace);
+    updateReadout(trace);
   }
 
   function playTone(frequency, duration, delay) {
@@ -337,7 +661,7 @@
   }
 
   function rotateMirror(row, col) {
-    if (missionComplete) {
+    if (missionComplete || editorMode) {
       return;
     }
 
@@ -356,13 +680,18 @@
 
     if (trace.reachedReceiver) {
       missionComplete = true;
-      completedCount = Math.max(completedCount, activeMission + 1);
-      unlockedMissions = Math.max(unlockedMissions, Math.min(activeMission + 1, missions.length - 1));
+      if (!activeCustomMapId) {
+        completedCount = Math.max(completedCount, activeMission + 1);
+        unlockedMissions = Math.max(unlockedMissions, Math.min(activeMission + 1, missions.length - 1));
+      }
       renderBoard(trace);
       updateReadout(trace);
       updateMissionList();
       elements.completePanel.hidden = false;
-      if (activeMission === missions.length - 1) {
+      if (activeCustomMapId) {
+        elements.completeTitle.textContent = "Your sky, your signal.";
+        elements.completeCopy.textContent = "Your map has a working route. Edit it, or build another one.";
+      } else if (activeMission === missions.length - 1) {
         elements.completeTitle.textContent = "The whole sky is listening.";
         elements.completeCopy.textContent = "Every transmission has found its way home. Stay a little longer among the stars.";
       } else {
@@ -385,13 +714,275 @@
     }
 
     activeMission = index;
+    activeCustomMapId = null;
+    editorMode = false;
+    editorDraft = null;
     turns = 0;
     missionComplete = false;
     mirrors = missions[index].mirrors.map((mirror) => ({ ...mirror, orientation: mirror.initial }));
     elements.turnCount.textContent = "0";
+    elements.editorPanel.hidden = true;
+    elements.editorToggle.setAttribute("aria-pressed", "false");
+    elements.editorToggle.innerHTML = "<span aria-hidden=\"true\">⌘</span> MAP EDITOR";
+    document.querySelector(".mission-shell").classList.remove("editor-mode");
+    elements.hintButton.hidden = false;
+    elements.resetButton.hidden = false;
     elements.completePanel.hidden = true;
     updateMissionCopy();
     updateMissionList();
+    updateSavedMapList();
+    const trace = traceBeam();
+    renderBoard(trace);
+    updateReadout(trace);
+  }
+
+  function chooseEditorTool(tool) {
+    editorTool = tool;
+    elements.editorTools.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.tool === tool));
+    });
+
+    const toolNames = {
+      source: "source",
+      "mirror-forward": "forward-slash mirror",
+      "mirror-back": "backslash mirror",
+      receiver: "receiver",
+      erase: "eraser",
+    };
+    elements.editorHelp.textContent = `Selected: ${toolNames[tool]}. Tap a square on the board to place it.`;
+  }
+
+  function startNewMap() {
+    activeCustomMapId = null;
+    editorDraft = {
+      id: null,
+      name: "My Star Map",
+      story: "A new signal is waiting to find its way home.",
+      direction: "east",
+      source: { row: 6, col: 0 },
+      receiver: { row: 0, col: 6 },
+      mirrors: [],
+    };
+    elements.editorName.value = editorDraft.name;
+    elements.editorStory.value = editorDraft.story;
+    elements.editorDirection.value = editorDraft.direction;
+    updateMissionCopy();
+    elements.editorDelete.dataset.confirm = "false";
+    elements.editorDelete.textContent = "DELETE MAP";
+    chooseEditorTool("source");
+    showEditorNotice(storageAvailable ? "LOCAL SAVE READY" : `SAVE UNAVAILABLE · ${storageError}`, storageAvailable ? "" : "error");
+    updateEditorMapStatus();
+    refreshBoard();
+  }
+
+  function setEditorMode(enabled) {
+    if (!enabled) {
+      closeEditor();
+      return;
+    }
+
+    editorMode = true;
+    missionComplete = false;
+    elements.completePanel.hidden = true;
+    elements.editorPanel.hidden = false;
+    elements.editorToggle.setAttribute("aria-pressed", "true");
+    elements.editorToggle.innerHTML = "<span aria-hidden=\"true\">×</span> CLOSE EDITOR";
+    document.querySelector(".mission-shell").classList.add("editor-mode");
+    elements.hintButton.hidden = true;
+    elements.resetButton.hidden = true;
+    elements.boardHelp.textContent = "Choose a tile tool, then tap a square. Use the launch direction and connect the source to the receiver.";
+
+    if (activeCustomMapId) {
+      const savedMap = customMaps.find((map) => map.id === activeCustomMapId);
+      editorDraft = cloneMap(savedMap);
+      elements.editorName.value = editorDraft.name;
+      elements.editorStory.value = editorDraft.story;
+      elements.editorDirection.value = editorDraft.direction;
+      elements.editorDelete.dataset.confirm = "false";
+      elements.editorDelete.textContent = "DELETE MAP";
+      chooseEditorTool("source");
+      showEditorNotice("SAVED MAP · CHANGES NEED SAVING", "saved");
+      updateMissionCopy();
+      updateEditorMapStatus();
+      refreshBoard();
+    } else {
+      startNewMap();
+    }
+  }
+
+  function closeEditor() {
+    editorMode = false;
+    editorDraft = null;
+    missionComplete = false;
+    turns = 0;
+    if (!activeCustomMapId) {
+      mirrors = missions[activeMission].mirrors.map((mirror) => ({
+        ...mirror,
+        orientation: mirror.initial,
+      }));
+      elements.turnCount.textContent = "0";
+    }
+    elements.editorPanel.hidden = true;
+    elements.editorToggle.setAttribute("aria-pressed", "false");
+    elements.editorToggle.innerHTML = "<span aria-hidden=\"true\">⌘</span> MAP EDITOR";
+    document.querySelector(".mission-shell").classList.remove("editor-mode");
+    elements.hintButton.hidden = false;
+    elements.resetButton.hidden = false;
+    elements.boardHelp.textContent = "Select a mirror to rotate it. Arrow keys move between mirrors.";
+    updateMissionCopy();
+    updateMissionList();
+    refreshBoard();
+  }
+
+  function placeEditorTile(row, col) {
+    if (!editorMode || !editorDraft) {
+      return;
+    }
+
+    const onCell = (cell) => cell && cell.row === row && cell.col === col;
+    const mirrorIndex = editorDraft.mirrors.findIndex((mirror) => onCell(mirror));
+
+    if (editorTool === "source") {
+      editorDraft.mirrors = editorDraft.mirrors.filter((mirror) => !onCell(mirror));
+      editorDraft.source = { row, col };
+      if (onCell(editorDraft.receiver)) {
+        editorDraft.receiver = null;
+      }
+    } else if (editorTool === "receiver") {
+      editorDraft.mirrors = editorDraft.mirrors.filter((mirror) => !onCell(mirror));
+      editorDraft.receiver = { row, col };
+      if (onCell(editorDraft.source)) {
+        editorDraft.source = null;
+      }
+    } else if (editorTool === "mirror-forward" || editorTool === "mirror-back") {
+      if (onCell(editorDraft.source) || onCell(editorDraft.receiver)) {
+        showEditorNotice("MOVE THE SOURCE OR RECEIVER FIRST", "error");
+        return;
+      }
+      const orientation = editorTool === "mirror-forward" ? "/" : "\\";
+      if (mirrorIndex >= 0) {
+        editorDraft.mirrors[mirrorIndex].initial = orientation;
+        editorDraft.mirrors[mirrorIndex].orientation = orientation;
+      } else {
+        editorDraft.mirrors.push({ row, col, initial: orientation, orientation });
+      }
+    } else if (editorTool === "erase") {
+      if (onCell(editorDraft.source)) editorDraft.source = null;
+      if (onCell(editorDraft.receiver)) editorDraft.receiver = null;
+      editorDraft.mirrors = editorDraft.mirrors.filter((mirror) => !onCell(mirror));
+    }
+
+    if (editorDraft.id) {
+      showEditorNotice("UNSAVED CHANGES · SAVE TO KEEP", "");
+    } else if (storageAvailable) {
+      showEditorNotice("LOCAL SAVE READY", "");
+    }
+    elements.editorDelete.dataset.confirm = "false";
+    elements.editorDelete.textContent = "DELETE MAP";
+    updateEditorMapStatus();
+    refreshBoard();
+  }
+
+  function saveEditorMap() {
+    editorDraft.name = elements.editorName.value.trim();
+    editorDraft.story = elements.editorStory.value.trim();
+    editorDraft.direction = elements.editorDirection.value;
+    const savedMap = {
+      id: editorDraft.id || `map-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      name: editorDraft.name,
+      story: editorDraft.story,
+      direction: editorDraft.direction,
+      source: editorDraft.source ? { ...editorDraft.source } : null,
+      receiver: editorDraft.receiver ? { ...editorDraft.receiver } : null,
+      mirrors: editorDraft.mirrors.map((mirror) => ({
+        row: mirror.row,
+        col: mirror.col,
+        initial: mirror.orientation === "/" ? "\\" : "/",
+        answer: mirror.orientation,
+      })),
+    };
+
+    if (!isValidSavedMap(savedMap)) {
+      showEditorNotice("MAP NEEDS A NAME, ONE SOURCE, ONE RECEIVER, AND CLEAR TILES", "error");
+      updateEditorMapStatus();
+      return false;
+    }
+
+    const solvedRoute = traceMap(savedMap, savedMap.mirrors.map((mirror) => ({
+      ...mirror,
+      orientation: mirror.answer,
+    })));
+    if (!solvedRoute.reachedReceiver) {
+      showEditorNotice("ANSWER ROUTE MUST CONNECT THE SOURCE TO THE RECEIVER", "error");
+      updateEditorMapStatus();
+      return false;
+    }
+    const solutionPath = new Set(solvedRoute.path.map((cell) => `${cell.row}-${cell.col}`));
+    if (!savedMap.mirrors.some((mirror) => solutionPath.has(`${mirror.row}-${mirror.col}`))) {
+      showEditorNotice("ANSWER ROUTE MUST USE AT LEAST ONE MIRROR", "error");
+      updateEditorMapStatus();
+      return false;
+    }
+    savedMap.mirrors.forEach((mirror, index) => {
+      const answer = editorDraft.mirrors[index].orientation;
+      mirror.initial = solutionPath.has(`${mirror.row}-${mirror.col}`)
+        ? (answer === "/" ? "\\" : "/")
+        : answer;
+    });
+
+    const existingIndex = customMaps.findIndex((map) => map.id === savedMap.id);
+    const nextMaps = customMaps.slice();
+    if (existingIndex >= 0) {
+      nextMaps[existingIndex] = savedMap;
+    } else {
+      nextMaps.push(savedMap);
+    }
+
+    if (!persistCustomMaps(nextMaps)) {
+      return false;
+    }
+
+    activeCustomMapId = savedMap.id;
+    editorDraft = cloneMap(savedMap);
+    mirrors = savedMap.mirrors.map((mirror) => ({ ...mirror, orientation: mirror.initial }));
+    elements.editorName.value = savedMap.name;
+    elements.editorStory.value = savedMap.story;
+    elements.editorDirection.value = savedMap.direction;
+    elements.editorDelete.dataset.confirm = "false";
+    elements.editorDelete.textContent = "DELETE MAP";
+    showEditorNotice("MAP SAVED TO THIS BROWSER", "saved");
+    updateMissionCopy();
+    updateMissionList();
+    updateSavedMapList();
+    updateEditorMapStatus();
+    refreshBoard();
+    return true;
+  }
+
+  function deleteEditorMap() {
+    if (!editorDraft || !editorDraft.id) {
+      return;
+    }
+
+    if (elements.editorDelete.dataset.confirm !== "true") {
+      elements.editorDelete.dataset.confirm = "true";
+      elements.editorDelete.textContent = "CONFIRM DELETE";
+      showEditorNotice("SELECT DELETE AGAIN TO REMOVE THIS SAVED MAP", "error");
+      return;
+    }
+
+    const nextMaps = customMaps.filter((map) => map.id !== editorDraft.id);
+    const deletedName = editorDraft.name;
+    if (!persistCustomMaps(nextMaps)) {
+      return;
+    }
+    activeCustomMapId = null;
+    updateSavedMapList();
+    startNewMap();
+    showEditorNotice(`DELETED “${deletedName}”`, "saved");
+  }
+
+  function refreshBoard() {
     const trace = traceBeam();
     renderBoard(trace);
     updateReadout(trace);
@@ -458,5 +1049,48 @@
     }
   });
 
+  elements.editorToggle.addEventListener("click", () => {
+    setEditorMode(!editorMode);
+  });
+  elements.editorTools.forEach((button) => {
+    button.addEventListener("click", () => chooseEditorTool(button.dataset.tool));
+  });
+  elements.editorName.addEventListener("input", () => {
+    if (!editorDraft) return;
+    editorDraft.name = elements.editorName.value;
+    elements.missionName.textContent = editorDraft.name || "Untitled transmission";
+    updateEditorMapStatus();
+    showEditorNotice(editorDraft.id ? "UNSAVED CHANGES · SAVE TO KEEP" : "LOCAL SAVE READY", "");
+  });
+  elements.editorStory.addEventListener("input", () => {
+    if (!editorDraft) return;
+    editorDraft.story = elements.editorStory.value;
+    elements.missionStory.textContent = editorDraft.story;
+    updateEditorMapStatus();
+    showEditorNotice(editorDraft.id ? "UNSAVED CHANGES · SAVE TO KEEP" : "LOCAL SAVE READY", "");
+  });
+  elements.editorDirection.addEventListener("change", () => {
+    if (!editorDraft) return;
+    editorDraft.direction = elements.editorDirection.value;
+    updateSavedMapList();
+    updateEditorMapStatus();
+    refreshBoard();
+    showEditorNotice(editorDraft.id ? "UNSAVED CHANGES · SAVE TO KEEP" : "LOCAL SAVE READY", "");
+  });
+  elements.editorSave.addEventListener("click", saveEditorMap);
+  elements.editorTest.addEventListener("click", () => {
+    if (saveEditorMap()) {
+      closeEditor();
+    }
+  });
+  elements.editorNew.addEventListener("click", startNewMap);
+  elements.editorDelete.addEventListener("click", deleteEditorMap);
+  elements.editorCancel.addEventListener("click", closeEditor);
+
+  customMaps = restoreCustomMaps();
+  updateSavedMapList();
+  if (storageAvailable) {
+    showEditorNotice("LOCAL SAVE READY", "");
+  }
   loadMission(0);
 }());
