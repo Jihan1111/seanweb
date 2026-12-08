@@ -29,10 +29,10 @@ Ultimate Tool for Student now includes more complete voice and connection featur
 
 | Project | What it is | Open |
 | --- | --- | --- |
-| **Drift** | An interactive fluid-art canvas. Drag to stir color, adjust the flow, and save an image. | [Open Drift](./flowsim/index.html) |
-| **Ultimate Tool for Student (UTS)** | A student-focused web app, with desktop launchers and setup guides in `UTSfolder/`. | [Open UTS](./UTSfolder/web/index.html) |
-| **W-axis** | An interactive tesseract viewer for exploring rotations across all six coordinate planes. | [Open W-axis](./fourthdimension/index.html) |
-| **seanweb** | A landing page that brings the collection together. | [Open the collection](./justweb/index.html) |
+| **Drift** | An interactive fluid-art canvas. Drag to stir color, adjust the flow, and save an image. | [Open Drift](./flowsim/index.html) · [Project guide](./flowsim/README_Drift.md) |
+| **Ultimate Tool for Student (UTS)** | A student-focused web app, with desktop launchers and setup guides in `UTSfolder/`. | [Open UTS](./UTSfolder/web/index.html) · [Project guide](./UTSfolder/README.md) |
+| **W-axis** | An interactive tesseract viewer for exploring rotations across all six coordinate planes. | [Open W-axis](./fourthdimension/index.html) · [Project guide](./fourthdimension/README_W-axis.md) |
+| **seanweb** | A landing page that brings the collection together. | [Open the collection](./justweb/index.html) · [Project guide](./justweb/README_seanweb.md) |
 
 ## Get started
 
