@@ -1,5 +1,24 @@
 # Ultimate Tool for Student
 
+## Version 4.1
+
+UTS v4.1 expands the app from a browser-based learning toolkit into a connected desktop experience:
+
+- Groq-assisted microphone transcription and English text-to-speech conversation
+- Authenticated one-to-one voice calls using Supabase signaling and WebRTC
+- Approval-gated Agentic AI actions inside the focused UTS window
+- Cross-platform Python launchers for Windows, macOS, and ChromeOS Crostini
+- SHA-256 verification for official GitHub release downloads
+- Share packages for browser use and Windows desktop distribution
+- Ollama local-model setup and verified local AI chat
+- Supabase accounts, shared chat, online presence, and protected administrator controls
+
+## Recent platform support
+
+The Electron desktop wrapper serves the web app locally and is packaged separately for Windows, macOS, and ChromeOS Crostini.
+The cross-platform `launcher/UTSLauncher.py` can download verified release assets or open a local app build through a file picker.
+ChromeOS support is limited to the Linux (Crostini) x86_64 environment; ARM devices and ChromeOS itself require the browser/PWA route.
+
 ## Project layout
 
 - `web/` — UTS browser app, PWA manifest, service worker, and web assets.

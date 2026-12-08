@@ -13,6 +13,18 @@
   <img src="./.github/asset/img/image.png" alt="seanweb 프로젝트 미리보기: Drift, Ultimate Tool for Student, W-axis" width="100%">
 </p>
 
+## 최신 버전: UTS v4.1
+
+Ultimate Tool for Student에 음성 대화와 연결 기능이 추가로 확장되었습니다.
+
+- **음성 대화**: 마이크 녹음, Groq 음성 변환, AI 답변, 영어 음성 합성 재생
+- **비공개 음성 통화**: Supabase 시그널링을 사용하는 인증 기반 1:1 WebRTC 통화
+- **Agentic AI**: 승인 후 현재 UTS 창에서만 실행되는 제한된 자동 입력 기능
+- **크로스 플랫폼 실행기**: Windows, macOS, ChromeOS Crostini 릴리스 다운로드와 SHA-256 검증
+- **공유 패키지**: 브라우저 실행기와 선택형 Windows 데스크톱 패키지
+- **로컬 AI**: Ollama 설치·모델 선택·로컬 채팅 검증
+- **클라우드 연동**: Supabase 계정, 공유 채팅, 접속 상태, 관리자 기능
+
 ## 프로젝트 둘러보기
 
 | 프로젝트 | 소개 | 바로가기 |
