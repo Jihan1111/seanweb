@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#09131e">
+    <meta name="description" content="A tiny starlight-routing puzzle. Turn the mirrors, guide a beam across the board, and reconnect the quiet sky.">
+    <title>Starrelay — reconnect the quiet sky</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#mission">Skip to the puzzle</a>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="station-mark" href="./index.html" aria-label="Starrelay home">
+          <span class="station-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>STARRELAY<span class="mark-period">.</span></span>
+        </a>
+        <div class="shift-label"><span class="live-dot"></span> NIGHT SHIFT <span class="shift-divider">/</span> STATION 07</div>
+        <a class="collection-link" href="../justweb/index.html"><span aria-hidden="true">←</span> BACK TO SEANWEB</a>
+      </header>
+
+      <main id="mission">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <p class="eyebrow"><span>FIELD TRANSMISSION</span><span class="eyebrow-line"></span><span>LOG 001 — 003</span></p>
+            <h1 id="page-title">Reconnect<br>the <em>quiet sky.</em></h1>
+            <p class="intro-description">The old observatory has gone dark. Turn its little mirrors, catch the stray starlight, and guide each signal home.</p>
+          </div>
+          <div class="intro-note" aria-label="How to play">
+            <span class="note-icon" aria-hidden="true">↗</span>
+            <p><b>THE BRIEF</b><br>Rotate a mirror to bend the beam.<br>Lead the light to the receiver.</p>
+            <span class="note-footer">MOUSE · TOUCH · KEYBOARD</span>
+          </div>
+          <span class="intro-coordinate" aria-hidden="true">34° 12′ N<br>118° 19′ W</span>
+        </section>
+
+        <section class="mission-shell" aria-label="Starrelay puzzle console">
+          <div class="console-topline">
+            <div class="console-id"><span class="console-glyph" aria-hidden="true">✳</span> RELAY CONSOLE <span class="console-slash">/</span> FIELD KIT 01</div>
+            <div class="connection-state"><span class="connection-dot"></span><span id="connection-label">SCANNING FOR SIGNAL</span></div>
+          </div>
+
+          <div class="mission-layout">
+            <aside class="mission-sidebar" aria-label="Mission selection and log">
+              <div class="sidebar-heading"><span>TRANSMISSIONS</span><span><b id="transmission-count">00</b><span class="slash">/</span>03</span></div>
+              <nav class="mission-list" id="mission-list" aria-label="Choose a transmission"></nav>
+
+              <div class="log-card">
+                <div class="log-heading"><span class="log-star" aria-hidden="true">✳</span> FIELD NOTES <span>NO. <span id="log-number">01</span></span></div>
+                <h2 id="mission-name">The First Light</h2>
+                <p id="mission-story"></p>
+                <div class="clue-box">
+                  <span class="clue-label">A FRAGMENT OF THE MAP</span>
+                  <p id="mission-clue"></p>
+                </div>
+              </div>
+
+              <div class="shift-stats">
+                <div><span>SKY RESTORED</span><b id="restored-count">0 <small>/ 3</small></b></div>
+                <div><span>MIRRORS TURNED</span><b id="turn-count">0</b></div>
+              </div>
+            </aside>
+
+            <div class="game-console">
+              <div class="console-heading">
+                <div>
+                  <span class="console-kicker" id="mission-kicker">TRANSMISSION 01 / 03</span>
+                  <h2 id="transmission-title">A little light, lost.</h2>
+                </div>
+                <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
+                  <span class="sound-icon" aria-hidden="true">♫</span><span id="sound-label">SOUND OFF</span>
+                </button>
+              </div>
+
+              <div class="signal-readout">
+                <div class="readout-label"><span><i class="pulse-dot"></i> CARRIER STRENGTH</span><b id="signal-value">08%</b></div>
+                <div class="signal-track" role="progressbar" aria-label="Signal strength" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8">
+                  <span class="signal-fill" id="signal-fill"></span>
+                  <i class="track-tick tick-one"></i><i class="track-tick tick-two"></i><i class="track-tick tick-three"></i>
+                </div>
+              </div>
+
+              <div class="board-heading">
+                <span>OPTICAL ROUTING ARRAY <i>· 07 × 07</i></span>
+                <span id="beam-direction">BEAM: EAST <b aria-hidden="true">→</b></span>
+              </div>
+              <div class="board-frame">
+                <svg class="beam-overlay" id="beam-overlay" viewBox="0 0 700 700" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="beam-gradient" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0" stop-color="#f8c779" />
+                      <stop offset=".55" stop-color="#fbf0b2" />
+                      <stop offset="1" stop-color="#8ce7e1" />
+                    </linearGradient>
+                    <filter id="beam-glow" x="-80%" y="-80%" width="260%" height="260%">
+                      <feGaussianBlur stdDeviation="7" result="blur" />
+                      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                    </filter>
+                  </defs>
+                  <polyline class="beam-trail" id="beam-trail" points=""></polyline>
+                  <circle class="beam-endpoint" id="beam-endpoint" cx="0" cy="0" r="8"></circle>
+                </svg>
+                <div class="game-board" id="game-board" role="grid" aria-label="Mirror puzzle board"></div>
+              </div>
+
+              <p class="board-help" id="board-help">Select a mirror to rotate it. Arrow keys move between mirrors.</p>
+              <div class="console-bottom">
+                <div class="signal-status" id="signal-status" role="status" aria-live="polite">
+                  <span class="status-beacon" aria-hidden="true"></span>
+                  <span><b id="status-title">A signal is out there.</b><small id="status-message">Turn a mirror and see where the light goes.</small></span>
+                </div>
+                <div class="console-actions">
+                  <button class="quiet-button" id="hint-button" type="button"><span aria-hidden="true">◎</span> HINT</button>
+                  <button class="quiet-button" id="reset-button" type="button"><span aria-hidden="true">↺</span> RESET</button>
+                </div>
+              </div>
+
+              <div class="hint-reveal" id="hint-reveal" hidden>
+                <span>FIELD TIP</span><p id="hint-copy"></p>
+              </div>
+              <div class="mission-complete" id="mission-complete" hidden>
+                <span class="complete-spark" aria-hidden="true">✳</span>
+                <div><b id="complete-title">A light answers back.</b><p id="complete-copy">One more piece of the night sky, found.</p></div>
+                <button class="next-button" id="next-button" type="button">NEXT SIGNAL <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="console-foot"><span>STARRELAY FIELD SYSTEMS</span><span>NO SIGNAL IS EVER REALLY LOST <i>✳</i></span><span>V 1.0</span></div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <a class="footer-home" href="../justweb/index.html">A SMALL WORLD FROM <b>SEANWEB</b> <span aria-hidden="true">↗</span></a>
+        <p>Made of starlight, a little logic, and the hope that someone’s listening.</p>
+      </footer>
+    </div>
+  </body>
+</html>
