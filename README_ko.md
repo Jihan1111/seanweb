@@ -13,14 +13,27 @@
   <img src="./.github/asset/img/image.png" alt="seanweb 프로젝트 미리보기: Drift, Ultimate Tool for Student, W-axis" width="100%">
 </p>
 
+## 최신 버전: UTS v4.1
+
+Ultimate Tool for Student에 음성 대화와 연결 기능이 추가로 확장되었습니다.
+
+- **음성 대화**: 마이크 녹음, Groq 음성 변환, AI 답변, 영어 음성 합성 재생
+- **비공개 음성 통화**: Supabase 시그널링을 사용하는 인증 기반 1:1 WebRTC 통화
+- **Agentic AI**: 승인 후 현재 UTS 창에서만 실행되는 제한된 자동 입력 기능
+- **크로스 플랫폼 실행기**: Windows, macOS, ChromeOS Crostini 릴리스 다운로드와 SHA-256 검증
+- **공유 패키지**: 브라우저 실행기와 선택형 Windows 데스크톱 패키지
+- **로컬 AI**: Ollama 설치·모델 선택·로컬 채팅 검증
+- **클라우드 연동**: Supabase 계정, 공유 채팅, 접속 상태, 관리자 기능
+
 ## 프로젝트 둘러보기
 
 | 프로젝트 | 소개 | 바로가기 |
 | --- | --- | --- |
-| **Drift** | 드래그로 색의 흐름을 만들고, 브러시와 흐름을 조절해 이미지로 저장하는 유체 아트 캔버스입니다. | [Drift 열기](./flowsim/index.html) |
-| **Ultimate Tool for Student (UTS)** | 학생을 위한 웹 앱입니다. 데스크톱 실행기와 설정 안내는 `UTSfolder/`에 있습니다. | [UTS 열기](./UTSfolder/web/index.html) |
-| **W-axis** | 6개 좌표 평면에서 회전하는 테서랙트를 통해 4차원 기하를 탐험합니다. | [W-axis 열기](./fourthdimension/index.html) |
-| **seanweb** | 프로젝트 컬렉션을 한곳에서 둘러볼 수 있는 랜딩 페이지입니다. | [컬렉션 열기](./justweb/index.html) |
+| **Drift** | 드래그로 색의 흐름을 만들고, 브러시와 흐름을 조절해 이미지로 저장하는 유체 아트 캔버스입니다. | [Drift 열기](./flowsim/index.html) · [프로젝트 안내](./flowsim/README_Drift.md) |
+| **Ultimate Tool for Student (UTS)** | 학생을 위한 웹 앱입니다. 데스크톱 실행기와 설정 안내는 `UTSfolder/`에 있습니다. | [UTS 열기](./UTSfolder/web/index.html) · [프로젝트 안내](./UTSfolder/README.md) |
+| **W-axis** | 6개 좌표 평면에서 회전하는 테서랙트를 통해 4차원 기하를 탐험합니다. | [W-axis 열기](./fourthdimension/index.html) · [프로젝트 안내](./fourthdimension/README_W-axis.md) |
+| **Starrelay** | 거울을 회전해 별빛을 되돌려 보내는 독립형 퍼즐 게임입니다. | [Starrelay 플레이](./starrelay/index.html) · [프로젝트 안내](./starrelay/README.md) |
+| **seanweb** | 프로젝트 컬렉션을 한곳에서 둘러볼 수 있는 랜딩 페이지입니다. | [컬렉션 열기](./justweb/index.html) · [프로젝트 안내](./justweb/README_seanweb.md) |
 
 ## 시작하기
 
@@ -39,6 +52,7 @@ npm start
 
 - [`flowsim/`](./flowsim/) — Drift 유체 시뮬레이션
 - [`fourthdimension/`](./fourthdimension/) — W-axis 4차원 기하 탐험
+- [`starrelay/`](./starrelay/) — 독립 실행형 별빛 경로 퍼즐 게임
 - [`justweb/`](./justweb/) — seanweb 프로젝트 컬렉션 랜딩 페이지
 - [`UTSfolder/`](./UTSfolder/) — UTS 웹 앱, 데스크톱 앱, 실행기와 설정 안내
 

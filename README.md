@@ -13,25 +13,27 @@
   <img src="./.github/asset/img/image.png" alt="Preview of the seanweb project collection: Drift, Ultimate Tool for Student, and W-axis" width="100%">
 </p>
 
-<<<<<<< HEAD
-## UTS desktop launcher
+## Latest: UTS v4.1
 
-The three-file cross-platform launcher source is in [`UTSfolder/launcher/`](./UTSfolder/launcher/): `UTSLauncher.py`, `platforms.json`, and `requirements.txt`. Run it with Python 3.10 or later. It detects Windows, macOS, or ChromeOS Crostini, downloads a matching UTS release only after verifying its SHA-256 sidecar, and offers a local app file picker when no compatible release is published. Pass `--app <path>` to select a local build directly and skip the picker. ChromeOS requires the Linux development environment (Crostini) and the current build supports x86_64 devices only; the launcher does not control the protected ChromeOS host.
+Ultimate Tool for Student now includes more complete voice and connection features:
 
-The desktop app continues to install and verify Ollama using its existing official-installer flow, and prompts before downloading a local model. PyAutoGUI is installed in a private per-user virtual environment only after opt-in. Agentic actions are limited to reviewed clicks, printable-ASCII text, and individual keys in the focused UTS window; each batch also needs confirmation in a native dialog. It cannot run commands, browse, inspect screenshots, or control other apps. macOS may require Accessibility permission for approved input actions.
+- **Voice conversation**: microphone recording, Groq transcription, AI replies, and English text-to-speech playback
+- **Private voice calls**: authenticated one-to-one WebRTC calls with Supabase signaling
+- **Agentic AI**: approval-gated actions limited to the focused UTS window
+- **Cross-platform launcher**: Windows, macOS, and ChromeOS Crostini release detection with SHA-256 verification
+- **Share package**: browser launchers plus an optional Windows desktop package
+- **Local AI**: Ollama installation, model selection, and verified local chat
+- **Cloud sync**: Supabase accounts, shared chat, presence, and administrator controls
 
-Pushing a `uts-v*` tag builds Windows, Crostini, and macOS release assets and publishes checksum sidecars for the launcher. Until a compatible release is published, use the local app picker.
-
-=======
 ## Explore the projects
->>>>>>> 7a7d8000ad733f7a4de1dff3457fb7a1b3de2eaa
 
 | Project | What it is | Open |
 | --- | --- | --- |
-| **Drift** | An interactive fluid-art canvas. Drag to stir color, adjust the flow, and save an image. | [Open Drift](./flowsim/index.html) |
-| **Ultimate Tool for Student (UTS)** | A student-focused web app, with desktop launchers and setup guides in `UTSfolder/`. | [Open UTS](./UTSfolder/web/index.html) |
-| **W-axis** | An interactive tesseract viewer for exploring rotations across all six coordinate planes. | [Open W-axis](./fourthdimension/index.html) |
-| **seanweb** | A landing page that brings the collection together. | [Open the collection](./justweb/index.html) |
+| **Drift** | An interactive fluid-art canvas. Drag to stir color, adjust the flow, and save an image. | [Open Drift](./flowsim/index.html) · [Project guide](./flowsim/README_Drift.md) |
+| **Ultimate Tool for Student (UTS)** | A student-focused web app, with desktop launchers and setup guides in `UTSfolder/`. | [Open UTS](./UTSfolder/web/index.html) · [Project guide](./UTSfolder/README.md) |
+| **W-axis** | An interactive tesseract viewer for exploring rotations across all six coordinate planes. | [Open W-axis](./fourthdimension/index.html) · [Project guide](./fourthdimension/README_W-axis.md) |
+| **Starrelay** | A starlight-routing puzzle game. Rotate mirrors to reconnect three lost signals. | [Play Starrelay](./starrelay/index.html) · [Project guide](./starrelay/README.md) |
+| **seanweb** | A landing page that brings the collection together. | [Open the collection](./justweb/index.html) · [Project guide](./justweb/README_seanweb.md) |
 
 ## Get started
 
@@ -50,6 +52,7 @@ For desktop tests, packaging commands, and deployment notes, see the [UTS projec
 
 - [`flowsim/`](./flowsim/) — Drift fluid simulation
 - [`fourthdimension/`](./fourthdimension/) — W-axis 4D geometry explorer
+- [`starrelay/`](./starrelay/) — standalone starlight-routing puzzle game
 - [`justweb/`](./justweb/) — seanweb project collection landing page
 - [`UTSfolder/`](./UTSfolder/) — UTS web app, desktop app, launchers, and setup guides
 
