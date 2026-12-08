@@ -98,7 +98,7 @@ button {
   align-items: center;
   gap: 10px;
   color: var(--paper);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-decoration: none;
@@ -151,7 +151,7 @@ button {
   align-items: center;
   gap: 9px;
   color: #99a398;
-  font-size: 7px;
+  font-size: 9px;
   letter-spacing: 0.1em;
 }
 
@@ -180,7 +180,7 @@ button {
 
 .back-link {
   color: #b7c0b3;
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.06em;
   text-decoration: none;
   transition: color 160ms ease;
@@ -211,7 +211,7 @@ button {
   gap: 10px;
   margin: 0 0 17px;
   color: #9ba69a;
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.1em;
 }
 
@@ -277,14 +277,14 @@ h1 em {
 .intro-note p {
   margin: 0;
   color: #aab4a8;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.8;
 }
 
 .intro-note b {
   color: #d7dfd1;
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 10px;
   font-weight: 400;
   letter-spacing: 0.06em;
 }
@@ -307,7 +307,7 @@ h1 em {
 
 .bench-title {
   color: #c0c9bd;
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.1em;
 }
 
@@ -328,7 +328,7 @@ h1 em {
   align-items: center;
   gap: 18px;
   color: #819082;
-  font-size: 6px;
+  font-size: 10px;
   letter-spacing: 0.08em;
 }
 
@@ -390,7 +390,7 @@ h1 em {
 .toolbar-label {
   padding-right: 4px;
   color: #788579;
-  font-size: 6px;
+  font-size: 10px;
   letter-spacing: 0.1em;
 }
 
@@ -409,7 +409,7 @@ h1 em {
 .seed-button {
   padding: 0 8px;
   color: #a7b3a5;
-  font-size: 6px;
+  font-size: 10px;
   letter-spacing: 0.07em;
 }
 
@@ -424,7 +424,7 @@ h1 em {
 .step-button,
 .play-button {
   padding: 0 10px;
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.06em;
 }
 
@@ -489,7 +489,7 @@ h1 em {
 }
 
 #life-canvas.is-drawing {
-  cursor: none;
+  cursor: crosshair;
 }
 
 .board-corner {
@@ -514,7 +514,7 @@ h1 em {
   align-items: center;
   gap: 6px;
   color: rgba(205, 220, 201, 0.67);
-  font-size: 6px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   pointer-events: none;
 }
@@ -542,7 +542,15 @@ h1 em {
 
 .hud-top-left { top: 11px; left: 13px; }
 .hud-top-right { top: 11px; right: 13px; }
-.hud-bottom-left { bottom: 10px; left: 13px; color: rgba(217, 229, 210, 0.78); }
+.hud-bottom-left {
+  bottom: 10px;
+  left: 13px;
+  max-width: calc(100% - 145px);
+  overflow: hidden;
+  color: rgba(217, 229, 210, 0.78);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .hud-bottom-right { right: 13px; bottom: 10px; color: rgba(205, 220, 201, 0.55); }
 
 .board-footer {
@@ -551,7 +559,7 @@ h1 em {
   align-items: center;
   gap: 17px;
   color: #718071;
-  font-size: 6px;
+  font-size: 10px;
   letter-spacing: 0.08em;
 }
 
@@ -585,7 +593,7 @@ h1 em {
   justify-content: space-between;
   margin-bottom: 11px;
   color: #91a08e;
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.1em;
 }
 
@@ -605,7 +613,7 @@ h1 em {
   min-height: 35px;
   color: #9aa799;
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 
@@ -626,7 +634,7 @@ h1 em {
   justify-content: space-between;
   margin-top: 10px;
   color: #8d998a;
-  font-size: 6px;
+  font-size: 10px;
   letter-spacing: 0.08em;
 }
 
@@ -677,7 +685,7 @@ input[type="range"]::-moz-range-thumb {
 .control-hint {
   margin: 5px 0 0;
   color: #758174;
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.65;
 }
 
@@ -689,7 +697,7 @@ input[type="range"]::-moz-range-thumb {
   margin-top: 10px;
   color: #a1ab9e;
   cursor: pointer;
-  font-size: 6px;
+  font-size: 10px;
   letter-spacing: 0.08em;
 }
 
@@ -730,7 +738,7 @@ input[type="range"]::-moz-range-thumb {
   min-height: 33px;
   color: #aab4a8;
   font-family: var(--mono);
-  font-size: 6px;
+  font-size: 10px;
   letter-spacing: 0.05em;
 }
 
@@ -752,7 +760,7 @@ input[type="range"]::-moz-range-thumb {
   margin: auto 0 0;
   padding-top: 18px;
   color: #788475;
-  font-size: 6px;
+  font-size: 10px;
   letter-spacing: 0.05em;
   line-height: 1.9;
 }
@@ -770,7 +778,7 @@ input[type="range"]::-moz-range-thumb {
   padding: 0 14px;
   border-top: 1px solid var(--line);
   color: #788477;
-  font-size: 6px;
+  font-size: 10px;
   letter-spacing: 0.09em;
 }
 
@@ -801,20 +809,20 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 50%;
   color: var(--green);
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 10px;
 }
 
 .quick-guide p {
   margin: 1px 0 0;
   color: #879286;
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.7;
 }
 
 .quick-guide b {
   color: #d5ddd1;
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 10px;
   font-weight: 400;
   letter-spacing: 0.08em;
 }
@@ -832,7 +840,7 @@ input[type="range"]::-moz-range-thumb {
 
 .page-footer > a {
   color: #aab4a7;
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   text-decoration: none;
   transition: color 160ms ease;
@@ -894,7 +902,7 @@ input:focus-visible,
 
   .brand {
     gap: 7px;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .brand-glyph {
@@ -904,7 +912,7 @@ input:focus-visible,
 
   .edition {
     gap: 5px;
-    font-size: 5px;
+    font-size: 8px;
   }
 
   .back-link {
@@ -933,17 +941,21 @@ input:focus-visible,
   }
 
   .bench-heading {
-    min-height: 42px;
-    padding: 0 9px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px 12px;
   }
 
   .bench-title {
-    font-size: 6px;
+    font-size: 10px;
   }
 
   .stats {
+    width: 100%;
+    justify-content: space-between;
     gap: 8px;
-    font-size: 5px;
+    font-size: 10px;
   }
 
   .stats span {
@@ -969,20 +981,20 @@ input:focus-visible,
   }
 
   .seed-button {
-    min-height: 27px;
-    padding: 0 6px;
-    font-size: 5px;
+    min-height: 31px;
+    padding: 0 7px;
+    font-size: 10px;
   }
 
   .toolbar-label {
-    font-size: 5px;
+    font-size: 9px;
   }
 
   .step-button,
   .play-button {
-    min-height: 27px;
-    padding: 0 7px;
-    font-size: 6px;
+    min-height: 31px;
+    padding: 0 9px;
+    font-size: 10px;
   }
 
   .board-frame {
@@ -991,14 +1003,14 @@ input:focus-visible,
   }
 
   .board-hud {
-    font-size: 5px;
+    font-size: 10px;
   }
 
   .board-footer {
-    min-height: 27px;
+    min-height: 31px;
     flex-wrap: wrap;
     gap: 8px;
-    font-size: 5px;
+    font-size: 10px;
   }
 
   .control-deck {
@@ -1029,7 +1041,7 @@ input:focus-visible,
   .bench-bottomline {
     min-height: 30px;
     padding: 0 8px;
-    font-size: 5px;
+    font-size: 10px;
   }
 
   .bench-bottomline span:nth-child(2) {
@@ -1042,7 +1054,7 @@ input:focus-visible,
   }
 
   .quick-guide p {
-    font-size: 7px;
+    font-size: 10px;
   }
 
   .page-footer {
@@ -1060,11 +1072,11 @@ input:focus-visible,
   }
 
   .edition b {
-    font-size: 7px;
+    font-size: 8px;
   }
 
   .edition > span:last-child {
-    font-size: 7px;
+    font-size: 8px;
   }
 
   .board-toolbar {

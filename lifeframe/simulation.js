@@ -38,6 +38,7 @@
   const background = "#101713";
   const surface = document.createElement("canvas");
   const surfaceContext = surface.getContext("2d", { alpha: true });
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
   let physicalWidth = 0;
   let physicalHeight = 0;
@@ -193,7 +194,7 @@
   }
 
   function resizeCanvas() {
-    const rect = frame.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
     const ratio = Math.min(window.devicePixelRatio || 1, 3);
     const nextWidth = Math.max(1, Math.round(rect.width * ratio));
     const nextHeight = Math.max(1, Math.round(rect.height * ratio));
@@ -241,20 +242,24 @@
     const radius = brushPixels / 2;
     const centerColumn = Math.floor(pixelX / cellPixels);
     const centerRow = Math.floor(pixelY / cellPixels);
-    const firstRow = Math.max(0, Math.min(centerRow, Math.floor((pixelY - radius) / cellPixels)));
-    const lastRow = Math.min(rows - 1, Math.max(centerRow, Math.floor((pixelY + radius) / cellPixels)));
     let changed = false;
 
-    for (let y = firstRow; y <= lastRow; y += 1) {
-      const top = y * cellPixels;
-      const bottom = Math.min(physicalHeight, top + cellPixels);
-      const distanceY = pixelY < top ? top - pixelY : pixelY > bottom ? pixelY - bottom : 0;
-      const halfWidth = Math.sqrt(Math.max(0, radius * radius - distanceY * distanceY));
-      const left = Math.max(0, Math.floor((pixelX - halfWidth) / cellPixels));
-      const right = Math.min(columns - 1, Math.floor((pixelX + halfWidth) / cellPixels));
-      const from = Math.min(left, centerColumn);
-      const to = Math.max(right, centerColumn);
-      if (from <= to) changed = setRowRange(y, from, to, drawingMode === "draw") || changed;
+    if (brushPixels <= cellPixels) {
+      changed = setRowRange(centerRow, centerColumn, centerColumn, drawingMode === "draw");
+    } else {
+      const firstRow = Math.max(0, Math.min(centerRow, Math.floor((pixelY - radius) / cellPixels)));
+      const lastRow = Math.min(rows - 1, Math.max(centerRow, Math.floor((pixelY + radius) / cellPixels)));
+      for (let y = firstRow; y <= lastRow; y += 1) {
+        const top = y * cellPixels;
+        const bottom = Math.min(physicalHeight, top + cellPixels);
+        const distanceY = pixelY < top ? top - pixelY : pixelY > bottom ? pixelY - bottom : 0;
+        const halfWidth = Math.sqrt(Math.max(0, radius * radius - distanceY * distanceY));
+        const left = Math.max(0, Math.floor((pixelX - halfWidth) / cellPixels));
+        const right = Math.min(columns - 1, Math.floor((pixelX + halfWidth) / cellPixels));
+        const from = Math.min(left, centerColumn);
+        const to = Math.max(right, centerColumn);
+        if (from <= to) changed = setRowRange(y, from, to, drawingMode === "draw") || changed;
+      }
     }
 
     if (changed) {
@@ -266,9 +271,11 @@
 
   function canvasPoint(event) {
     const rect = canvas.getBoundingClientRect();
+    const scaleX = rect.width > 0 ? physicalWidth / rect.width : 1;
+    const scaleY = rect.height > 0 ? physicalHeight / rect.height : 1;
     return {
-      x: clamp((event.clientX - rect.left) * pixelRatio, 0, physicalWidth - 1),
-      y: clamp((event.clientY - rect.top) * pixelRatio, 0, physicalHeight - 1)
+      x: clamp((event.clientX - rect.left) * scaleX, 0, physicalWidth - 1),
+      y: clamp((event.clientY - rect.top) * scaleY, 0, physicalHeight - 1)
     };
   }
 
@@ -463,7 +470,7 @@
     context.fillStyle = background;
     context.fillRect(0, 0, physicalWidth, physicalHeight);
     context.imageSmoothingEnabled = false;
-    context.drawImage(surface, 0, 0, physicalWidth, physicalHeight);
+    context.drawImage(surface, 0, 0, columns, rows, 0, 0, columns * cellPixels, rows * cellPixels);
 
     if (showGrid && cellPixels >= 5) {
       context.beginPath();
