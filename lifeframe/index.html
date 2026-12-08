@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111613">
+    <meta name="description" content="A high-resolution Conway's Game of Life canvas. Stop time, draw in device pixels, and watch small rules make a living world.">
+    <title>Lifeframe — a living grid</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="simulation.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#workbench">Skip to the living grid</a>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Lifeframe home">
+          <span class="brand-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>LIFEFRAME<span class="brand-dot">.</span></span>
+        </a>
+        <div class="edition"><span class="edition-dot"></span> CELL STUDY <b>001</b><span>/</span> CONWAY'S GAME OF LIFE</div>
+        <a class="back-link" href="../justweb/index.html"><span aria-hidden="true">←</span> SEANWEB COLLECTION</a>
+      </header>
+
+      <main id="workbench">
+        <section class="intro">
+          <div>
+            <p class="eyebrow"><span>AN UNIVERSE, MADE OF YES OR NO</span><i></i><span>EST. 1970</span></p>
+            <h1>Small rules.<br><em>Wild lives.</em></h1>
+            <p class="intro-copy">A quiet canvas for Conway's Game of Life. Place a few cells, start the clock, and see what your tiny world becomes.</p>
+          </div>
+          <div class="intro-note">
+            <span class="note-mark" aria-hidden="true">✳</span>
+            <p><b>TIME IS YOURS TO HOLD.</b><br>Pause. Draw. Begin again.</p>
+          </div>
+        </section>
+
+        <section class="workbench" aria-label="Game of Life editor">
+          <div class="bench-heading">
+            <div class="bench-title"><span aria-hidden="true">⌗</span> THE LIVING GRID <i>/</i> LIVE EXPERIMENT</div>
+            <div class="stats" aria-live="polite">
+              <span><i class="state-light" id="state-light"></i><b id="board-state">PAUSED</b></span>
+              <span>GEN <b id="generation-count">000000</b></span>
+              <span>ALIVE <b id="live-count">0</b></span>
+            </div>
+          </div>
+
+          <div class="editor-layout">
+            <div class="board-column">
+              <div class="board-toolbar">
+                <div class="pattern-tools" role="group" aria-label="Add a starting pattern">
+                  <span class="toolbar-label">SEEDS</span>
+                  <button class="seed-button" data-pattern="glider" type="button">GLIDER</button>
+                  <button class="seed-button" data-pattern="blinker" type="button">BLINKER</button>
+                  <button class="seed-button" data-pattern="random" type="button">RANDOM FIELD</button>
+                </div>
+                <div class="play-tools">
+                  <button class="step-button" id="step-button" type="button" aria-label="Advance one generation">STEP <span aria-hidden="true">›</span></button>
+                  <button class="play-button" id="run-toggle" type="button" aria-pressed="false"><span aria-hidden="true">▶</span> PLAY</button>
+                </div>
+              </div>
+
+              <div class="board-frame" id="board-frame">
+                <span class="board-corner corner-one" aria-hidden="true"></span>
+                <span class="board-corner corner-two" aria-hidden="true"></span>
+                <span class="board-corner corner-three" aria-hidden="true"></span>
+                <span class="board-corner corner-four" aria-hidden="true"></span>
+                <div class="board-hud hud-top-left"><span class="hud-led"></span> TIME <b id="time-label">STOPPED</b></div>
+                <div class="board-hud hud-top-right"><span id="map-size">— × —</span><i>MAP</i></div>
+                <canvas id="life-canvas" tabindex="0" aria-label="Game of Life board. Click or drag to draw while time is stopped."></canvas>
+                <div class="board-hud hud-bottom-left" id="board-message" role="status" aria-live="polite">Time is stopped. Draw a pattern or drop in a seed.</div>
+                <div class="board-hud hud-bottom-right"><span id="cursor-readout">—, —</span><i>DEVICE PX</i></div>
+              </div>
+
+              <div class="board-footer">
+                <span>RULE <b>B3 / S23</b></span>
+                <span>GRID <b id="grid-readout">8 PX</b></span>
+                <span>SIM <b id="speed-readout">12 GEN/S</b></span>
+                <span id="fps-readout">READY</span>
+              </div>
+            </div>
+
+            <aside class="control-deck" aria-label="Grid and brush controls">
+              <section class="control-section">
+                <div class="section-label"><span>01 — DRAWING HAND</span><span class="section-mark">✳</span></div>
+                <div class="mode-switch" role="group" aria-label="Choose a drawing mode">
+                  <button class="mode-button is-active" data-mode="draw" type="button" aria-pressed="true"><span aria-hidden="true">＋</span> DRAW</button>
+                  <button class="mode-button" data-mode="erase" type="button" aria-pressed="false"><span aria-hidden="true">−</span> ERASE</button>
+                </div>
+                <label class="range-heading" for="brush-size-range"><span>BRUSH DIAMETER</span><b id="brush-size-value">24 PX</b></label>
+                <input id="brush-size-range" type="range" min="1" max="256" value="24" aria-describedby="brush-hint">
+                <p class="control-hint" id="brush-hint">1 physical display pixel to the size of your map.</p>
+              </section>
+
+              <section class="control-section">
+                <div class="section-label"><span>02 — MAP SCALE</span><span class="section-mark">⌗</span></div>
+                <label class="range-heading" for="grid-size-range"><span>CELL SIZE</span><b id="grid-size-value">8 PX</b></label>
+                <input id="grid-size-range" type="range" min="1" max="256" value="8" aria-describedby="grid-hint">
+                <p class="control-hint" id="grid-hint">Each cell is measured in physical display pixels, not CSS pixels.</p>
+                <label class="check-row" for="grid-toggle">
+                  <input id="grid-toggle" type="checkbox" checked>
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span>SHOW GRID LINES</span>
+                </label>
+              </section>
+
+              <section class="control-section speed-section">
+                <div class="section-label"><span>03 — TIME CONTROL</span><span class="section-mark">↻</span></div>
+                <label class="range-heading" for="speed-range"><span>GENERATION SPEED</span><b id="speed-value">12 / SEC</b></label>
+                <input id="speed-range" type="range" min="1" max="60" value="12">
+                <div class="time-actions">
+                  <button class="quiet-button" id="clear-button" type="button"><span aria-hidden="true">⌫</span> CLEAR MAP</button>
+                  <button class="quiet-button random-button" id="random-button" type="button"><span aria-hidden="true">⤨</span> FRESH LIFE</button>
+                </div>
+              </section>
+
+              <p class="deck-note"><span>↳</span> DRAWING STOPS TIME AUTOMATICALLY.<br>SPACE TO PLAY / PAUSE.</p>
+            </aside>
+          </div>
+
+          <div class="bench-bottomline">
+            <span>ONE CELL AT A TIME.</span>
+            <span>THE REST IS EMERGENCE.</span>
+            <span>LF — 001</span>
+          </div>
+        </section>
+
+        <section class="quick-guide" aria-label="How to play">
+          <div><span class="guide-index">01</span><p><b>PLACE</b><br>Choose a seed, or draw your own.</p></div>
+          <div><span class="guide-index">02</span><p><b>SET THE SCALE</b><br>Pick your cell size in real pixels.</p></div>
+          <div><span class="guide-index">03</span><p><b>LET IT LIVE</b><br>Press play. Pause anytime to edit.</p></div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <a href="../justweb/index.html">A SMALL WORLD FROM <b>SEANWEB</b> <span aria-hidden="true">↗</span></a>
+        <p>Built for curiosity, one cell at a time.</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111311">
+    <meta name="description" content="A hands-on 2D physics playground. Grab, throw, stack, tether, and nudge a room full of friendly little objects.">
+    <title>Kinetic Cabinet — a little room for physics</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="simulation.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#workbench">Skip to the workbench</a>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Kinetic Cabinet home">
+          <span class="brand-stamp" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>KINETIC<span class="brand-light">CABINET</span><b>.</b></span>
+        </a>
+        <div class="lab-readout"><span class="live-led"></span> FIELD TEST <b>05</b><span class="readout-divider">/</span> PHYSICS PLAYGROUND</div>
+        <a class="back-link" href="../justweb/index.html"><span aria-hidden="true">←</span> BACK TO SEANWEB</a>
+      </header>
+
+      <main id="workbench">
+        <section class="intro">
+          <div class="intro-copy">
+            <p class="eyebrow"><span>THE LITTLE LAWS OF MOTION</span><i></i><span>NO WRONG ANSWERS</span></p>
+            <h1>Make a little<br><em>chaos.</em></h1>
+            <p class="intro-text">A tiny physics room for grabbing, throwing, stacking, and seeing what the world does back.</p>
+          </div>
+          <div class="intro-aside">
+            <span class="aside-mark" aria-hidden="true">↘</span>
+            <p><b>YOUR HANDS ARE THE CONTROLS.</b><br>Nothing to win. Just things to move.</p>
+          </div>
+        </section>
+
+        <section class="workbench" aria-label="Interactive physics workbench">
+          <div class="bench-topline">
+            <div class="bench-name"><span class="bench-icon" aria-hidden="true">✳</span> KINETIC ROOM <i>/</i> LIVE SIMULATION</div>
+            <div class="bench-readouts">
+              <span><i class="tiny-led"></i><b id="run-state">RUNNING</b></span>
+              <span>OBJECTS <b id="object-count">00</b></span>
+              <span>IMPACTS <b id="impact-count">00</b></span>
+            </div>
+          </div>
+
+          <div class="workbench-layout">
+            <div class="stage-column">
+              <div class="stage-toolbar">
+                <div class="scene-tabs" role="group" aria-label="Choose a starting scene">
+                  <button class="scene-tab is-active" data-scene="tower" type="button" aria-pressed="true">THE TOWER</button>
+                  <button class="scene-tab" data-scene="orbit" type="button" aria-pressed="false">ORBITAL</button>
+                  <button class="scene-tab" data-scene="quiet" type="button" aria-pressed="false">FRESH ROOM</button>
+                </div>
+                <div class="stage-actions">
+                  <button class="icon-action" id="pause-button" type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> PAUSE</button>
+                  <button class="icon-action reset-action" id="reset-button" type="button"><span aria-hidden="true">↺</span> RESET</button>
+                </div>
+              </div>
+
+              <div class="canvas-wrap" id="canvas-wrap">
+                <div class="canvas-corner corner-tl" aria-hidden="true"></div>
+                <div class="canvas-corner corner-tr" aria-hidden="true"></div>
+                <div class="canvas-corner corner-bl" aria-hidden="true"></div>
+                <div class="canvas-corner corner-br" aria-hidden="true"></div>
+                <div class="canvas-overlay overlay-top-left"><span class="overlay-led"></span> GRAVITY <b id="gravity-label">ON</b></div>
+                <div class="canvas-overlay overlay-top-right">ROOM 07 <i>×</i> A</div>
+                <canvas id="physics-canvas" tabindex="0" aria-label="2D physics sandbox. Drag objects to throw them, or select a force tool."></canvas>
+                <div class="canvas-overlay overlay-bottom-left" id="canvas-message" role="status" aria-live="polite">Grab something. Give it a little momentum.</div>
+                <div class="canvas-overlay overlay-bottom-right"><span id="cursor-readout">0, 0</span> <i>PX</i></div>
+              </div>
+
+              <div class="canvas-legend">
+                <span><i class="legend-dot dot-coral"></i> LIGHTWEIGHT</span>
+                <span><i class="legend-dot dot-yellow"></i> SPRING LINK</span>
+                <span><i class="legend-dot dot-blue"></i> BOUNCY</span>
+                <span class="legend-hint">TIP: THROW THE BIG ONE AT THE SMALL ONES.</span>
+              </div>
+            </div>
+
+            <aside class="control-deck" aria-label="Physics and object controls">
+              <section class="deck-section tool-section">
+                <div class="deck-heading"><span>01 — HAND TOOLS</span><span class="deck-heading-mark">◉</span></div>
+                <div class="tool-list" role="group" aria-label="Choose an interaction tool">
+                  <button class="tool-button is-selected" data-tool="grab" type="button" aria-pressed="true">
+                    <span class="tool-icon grab-icon" aria-hidden="true">⌖</span>
+                    <span><b>GRAB &amp; THROW</b><small>Hold, drag, let go.</small></span><i class="tool-key">G</i>
+                  </button>
+                  <button class="tool-button" data-tool="push" type="button" aria-pressed="false">
+                    <span class="tool-icon push-icon" aria-hidden="true">✳</span>
+                    <span><b>PUSH FIELD</b><small>Shove nearby things away.</small></span><i class="tool-key">P</i>
+                  </button>
+                  <button class="tool-button" data-tool="pull" type="button" aria-pressed="false">
+                    <span class="tool-icon pull-icon" aria-hidden="true">◎</span>
+                    <span><b>PULL FIELD</b><small>Gather them back in.</small></span><i class="tool-key">L</i>
+                  </button>
+                  <button class="tool-button" data-tool="burst" type="button" aria-pressed="false">
+                    <span class="tool-icon burst-icon" aria-hidden="true">✺</span>
+                    <span><b>POCKET BURST</b><small>One quick, roundabout nudge.</small></span><i class="tool-key">B</i>
+                  </button>
+                  <button class="tool-button" data-tool="link" type="button" aria-pressed="false">
+                    <span class="tool-icon link-icon" aria-hidden="true">⤳</span>
+                    <span><b>SPRING LINK</b><small>Click two things to connect.</small></span><i class="tool-key">S</i>
+                  </button>
+                </div>
+                <label class="range-control" for="force-range"><span>HAND STRENGTH</span><b id="force-value">70%</b></label>
+                <input id="force-range" type="range" min="20" max="100" value="70">
+              </section>
+
+              <section class="deck-section objects-section">
+                <div class="deck-heading"><span>02 — OBJECT DRAWER</span><span class="object-total" id="drawer-count">04 READY</span></div>
+                <div class="object-grid">
+                  <button class="object-button" data-object="block" type="button" aria-pressed="false"><span class="object-preview preview-block" aria-hidden="true"></span><b>BLOCK</b></button>
+                  <button class="object-button" data-object="ball" type="button" aria-pressed="false"><span class="object-preview preview-ball" aria-hidden="true"></span><b>BOUNCY</b></button>
+                  <button class="object-button" data-object="plank" type="button" aria-pressed="false"><span class="object-preview preview-plank" aria-hidden="true"></span><b>PLANK</b></button>
+                  <button class="object-button" data-object="wedge" type="button" aria-pressed="false"><span class="object-preview preview-wedge" aria-hidden="true"></span><b>WEDGE</b></button>
+                </div>
+                <p class="drawer-tip">Drop a toy into the room. You can also click an empty spot in the room to place it there.</p>
+              </section>
+
+              <section class="deck-section world-section">
+                <div class="deck-heading"><span>03 — WORLD SETTINGS</span><span class="deck-heading-mark">⌁</span></div>
+                <button class="gravity-button" id="gravity-button" type="button" aria-pressed="true">
+                  <span class="gravity-symbol" aria-hidden="true">↓</span><span><b>GRAVITY</b><small id="gravity-copy">Objects fall down.</small></span><span class="toggle-switch"><i></i></span>
+                </button>
+                <button class="clear-button" id="clear-button" type="button"><span aria-hidden="true">⌫</span> CLEAR THE ROOM</button>
+              </section>
+
+              <div class="deck-footnote"><span>BUILT TO PLAY NICE.</span><span>0.008 SEC / TICK</span></div>
+            </aside>
+          </div>
+          <div class="bench-footer"><span>NO SCORE. NO RULEBOOK. JUST MOTION.</span><span>MOVE SOMETHING AND SEE.</span><span>KC — 05</span></div>
+        </section>
+
+        <section class="howto" aria-label="Quick controls">
+          <div><span class="howto-number">A</span><p><b>GRAB</b><br>Pull any object. Let go to toss it.</p></div>
+          <div><span class="howto-number">B</span><p><b>MAKE A FIELD</b><br>Hold Push or Pull and sweep around.</p></div>
+          <div><span class="howto-number">C</span><p><b>CONNECT</b><br>Choose Spring Link, then tap two objects.</p></div>
+          <div><span class="howto-number">D</span><p><b>MAKE A MESS</b><br>Drop more toys. Reset whenever.</p></div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <a class="footer-home" href="../justweb/index.html">A SMALL WORLD FROM <b>SEANWEB</b> <span aria-hidden="true">↗</span></a>
+        <p>Little things in motion. Made for curiosity.</p>
+      </footer>
+    </div>
+  </body>
+</html>

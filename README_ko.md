@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="./.github/asset/img/image.png" alt="seanweb 프로젝트 미리보기: Drift, Ultimate Tool for Student, W-axis" width="100%">
+  <img src="./.github/asset/img/image.png" alt="seanweb 프로젝트 미리보기: Drift, Ultimate Tool for Student, W-axis, Starrelay, Kinetic Cabinet, Lifeframe" width="100%">
 </p>
 
 ## 최신 버전: UTS v4.1
@@ -33,6 +33,8 @@ Ultimate Tool for Student에 음성 대화와 연결 기능이 추가로 확장�
 | **Ultimate Tool for Student (UTS)** | 학생을 위한 웹 앱입니다. 데스크톱 실행기와 설정 안내는 `UTSfolder/`에 있습니다. | [UTS 열기](./UTSfolder/web/index.html) · [프로젝트 안내](./UTSfolder/README.md) |
 | **W-axis** | 6개 좌표 평면에서 회전하는 테서랙트를 통해 4차원 기하를 탐험합니다. | [W-axis 열기](./fourthdimension/index.html) · [프로젝트 안내](./fourthdimension/README_W-axis.md) |
 | **Starrelay** | 세 가지 별빛 퍼즐과 브라우저에 맵을 영구 저장하는 에디터를 갖춘 독립형 게임입니다. | [Starrelay 플레이](./starrelay/index.html) · [프로젝트 안내](./starrelay/README.md) |
+| **Kinetic Cabinet** | 물체를 잡고 던지거나 밀고, 스프링으로 연결하는 독립형 2D 물리 놀이터입니다. | [Kinetic Cabinet 열기](./kinetic-lab/index.html) · [프로젝트 안내](./kinetic-lab/README.md) |
+| **Lifeframe** | 실제 화면 픽셀 크기로 셀을 그리고 비트 패킹 엔진으로 실행하는 Conway 생명 게임입니다. | [Lifeframe 플레이](./lifeframe/index.html) · [프로젝트 안내](./lifeframe/README.md) |
 | **seanweb** | 프로젝트 컬렉션을 한곳에서 둘러볼 수 있는 랜딩 페이지입니다. | [컬렉션 열기](./justweb/index.html) · [프로젝트 안내](./justweb/README_seanweb.md) |
 
 ## 시작하기
@@ -53,6 +55,8 @@ npm start
 - [`flowsim/`](./flowsim/) — Drift 유체 시뮬레이션
 - [`fourthdimension/`](./fourthdimension/) — W-axis 4차원 기하 탐험
 - [`starrelay/`](./starrelay/) — 독립 실행형 별빛 경로 퍼즐 게임
+- [`kinetic-lab/`](./kinetic-lab/) — 독립 실행형 2D 물리 놀이터
+- [`lifeframe/`](./lifeframe/) — 독립형 픽셀 단위 Conway 생명 게임 에디터
 - [`justweb/`](./justweb/) — seanweb 프로젝트 컬렉션 랜딩 페이지
 - [`UTSfolder/`](./UTSfolder/) — UTS 웹 앱, 데스크톱 앱, 실행기와 설정 안내
 

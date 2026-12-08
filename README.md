@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="./.github/asset/img/image.png" alt="Preview of the seanweb project collection: Drift, Ultimate Tool for Student, and W-axis" width="100%">
+  <img src="./.github/asset/img/image.png" alt="Preview of the seanweb project collection: Drift, Ultimate Tool for Student, W-axis, Starrelay, Kinetic Cabinet, and Lifeframe" width="100%">
 </p>
 
 ## Latest: UTS v4.1
@@ -33,6 +33,8 @@ Ultimate Tool for Student now includes more complete voice and connection featur
 | **Ultimate Tool for Student (UTS)** | A student-focused web app, with desktop launchers and setup guides in `UTSfolder/`. | [Open UTS](./UTSfolder/web/index.html) · [Project guide](./UTSfolder/README.md) |
 | **W-axis** | An interactive tesseract viewer for exploring rotations across all six coordinate planes. | [Open W-axis](./fourthdimension/index.html) · [Project guide](./fourthdimension/README_W-axis.md) |
 | **Starrelay** | A starlight-routing puzzle game with three transmissions and a persistent, in-browser map editor. | [Play Starrelay](./starrelay/index.html) · [Project guide](./starrelay/README.md) |
+| **Kinetic Cabinet** | A standalone 2D physics playground for grabbing, throwing, pushing, and spring-linking friendly objects. | [Open Kinetic Cabinet](./kinetic-lab/index.html) · [Project guide](./kinetic-lab/README.md) |
+| **Lifeframe** | A pixel-sized, drawable Conway's Game of Life canvas with a bit-packed simulation engine. | [Play Lifeframe](./lifeframe/index.html) · [Project guide](./lifeframe/README.md) |
 | **seanweb** | A landing page that brings the collection together. | [Open the collection](./justweb/index.html) · [Project guide](./justweb/README_seanweb.md) |
 
 ## Get started
@@ -53,6 +55,8 @@ For desktop tests, packaging commands, and deployment notes, see the [UTS projec
 - [`flowsim/`](./flowsim/) — Drift fluid simulation
 - [`fourthdimension/`](./fourthdimension/) — W-axis 4D geometry explorer
 - [`starrelay/`](./starrelay/) — standalone starlight-routing puzzle game
+- [`kinetic-lab/`](./kinetic-lab/) — standalone 2D physics playground
+- [`lifeframe/`](./lifeframe/) — standalone, pixel-sized Game of Life editor
 - [`justweb/`](./justweb/) — seanweb project collection landing page
 - [`UTSfolder/`](./UTSfolder/) — UTS web app, desktop app, launchers, and setup guides
 

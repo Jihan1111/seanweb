@@ -1,6 +1,6 @@
 # seanweb — 프로젝트 컬렉션
 
-호기심에서 시작한 아이디어를 모은 인터랙티브 컬렉션 랜딩 페이지입니다. 네 프로젝트의 궤도 일러스트와 각 프로젝트를 표현한 미니 장면을 둘러보고 바로 열어볼 수 있습니다.
+호기심에서 시작한 아이디어를 모은 인터랙티브 컬렉션 랜딩 페이지입니다. 여섯 프로젝트의 궤도 일러스트와 각 프로젝트를 표현한 미니 장면을 둘러보고 바로 열어볼 수 있습니다.
 
 ## 실행
 
@@ -16,8 +16,10 @@
 - **Ultimate Tool for Student** — `../UTSfolder/web/index.html`
 - **W-axis** — `../fourthdimension/index.html`
 - **Starrelay** — `../starrelay/index.html`
+- **Kinetic Cabinet** — `../kinetic-lab/index.html`
+- **Lifeframe** — `../lifeframe/index.html`
 
 ## 구성 파일
 
 - `index.html` — 소개, 궤도 일러스트, 프로젝트 카드와 컬렉션 노트
-- `styles.css` — 어두운 색상의 시각 디자인, 반응형 레이아웃 및 CSS 장면 애니메이션
+- `styles.css` — 어두운 색상의 시각 디자인, 반응형 레이아웃 및 CSS 장면
